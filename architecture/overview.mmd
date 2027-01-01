@@ -1,0 +1,86 @@
+flowchart TB
+    subgraph L1["L1 表示层 · Presentation"]
+        direction LR
+        WEB["Next.js App Router · React · TypeScript<br/>页面与组件层<br/>组织页面布局、组件交互与页面状态"]
+        COMPONENTS["Monaco · Browser Media APIs<br/>浏览器能力适配<br/>提供代码编辑、录音与语音输入"]
+        CLIENT["hooks/ · lib/<br/>api · sse · ws · demo<br/>前端通信与状态工具<br/>封装请求、连接恢复、本地草稿与演示数据"]
+    end
+    subgraph L2["L2 接口适配层 · Interface Adapters"]
+        direction LR
+        HTTP["FastAPI APIRouter<br/>HTTP JSON · Multipart · Binary<br/>HTTP 接口适配器<br/>接收请求并执行参数与身份校验"]
+        STREAM["interview_ws<br/>interview.submit_answer_stream<br/>流式通信适配器<br/>传输回答与生成片段，返回会话快照"]
+        CHANNEL["feishu_events · feishu_ws<br/>feishu_cli · feishu_dispatch<br/>飞书消息适配器<br/>接收事件、去重并分派入站消息"]
+    end
+    subgraph L3["L3 应用层 · Application"]
+        direction LR
+        COMMAND["api.interview<br/>interview_operations · creation_recovery<br/>会话命令处理<br/>协调创建、提交幂等与状态持久化"]
+        HANDLERS["api.resume · api.minutes<br/>api.recording_replay · api.code<br/>应用请求处理<br/>连接简历、录音、回放与代码执行模块"]
+        ADMIN["admin_*_service · daily_question<br/>api.auth · api.settings · api.meta<br/>应用管理服务<br/>处理账号配置、管理查询与每日题"]
+        CHANNEL_RUNTIME["FeishuInterviewRuntime<br/>飞书运行时适配器<br/>实现通道接口并复用现有会话命令"]
+    end
+    subgraph L4["L4 编排与领域层 · Orchestration and Domain"]
+        direction LR
+        ENGINE["InterviewEngine<br/>RetrievalMixin · PlanningMixin · BaguMixin<br/>RuntimeMixin · ContextMixin · ReportMixin<br/>面试引擎<br/>统筹题单、追问与评分，推进并校验面试状态"]
+        GRAPH["GraphRetrievalRuntime<br/>GraphSeedResolver · GraphRetriever · GraphIndex<br/>图检索运行时<br/>解析检索起点，召回、去重并重排候选题"]
+        FEISHU["FeishuOrchestrator<br/>飞书会话编排器<br/>识别消息意图并分派工具调用"]
+        CHANNEL_PORT["ChannelRuntime<br/>通道运行时接口<br/>约定用户、会话管理与答题能力，供飞书编排器调用"]
+        CORE["code_judger · recording_replay<br/>resume_review · growth<br/>领域规则模块<br/>执行判题与录音定位校验，组装简历结构与成长统计"]
+    end
+    subgraph L5["L5 基础设施适配层 · Infrastructure Adapters"]
+        direction LR
+        LLM["LlmPort<br/>OpenAiLlm · StreamingLlm<br/>模型接口与适配器<br/>统一结构化调用、并行调用与流式输出"]
+        ORM["SQLAlchemy · db<br/>AdminRepository · AdminAnalyticsRepository<br/>数据库访问层<br/>管理数据库连接、查询和事务"]
+        STATE["graph_snapshot · TraceGraphStore<br/>session_checkpoint · MemoryStore · question_bank<br/>状态与文件存储适配器<br/>读取图快照，保存检查点、追问轨迹和通道记忆"]
+        IO["mcp_minutes · feishu_openapi<br/>stt · timed_transcription · tts<br/>code_runner · code_sandbox<br/>report_export · report_pdf<br/>外部资源适配器<br/>接入材料、语音与隔离执行环境，将报告导出为文档"]
+    end
+    subgraph L6["L6 资源层 · Resources"]
+        direction LR
+        SQL[("PostgreSQL / SQLite<br/>持久化用户、会话与作答数据")]
+        REDIS[("Redis<br/>缓存会话视图与检查点序号")]
+        FILES[("ZIP · JSONL · JSON<br/>PDF · Audio · Logs<br/>保存图快照、音频与运行记录")]
+        REMOTE["OpenAI-compatible API<br/>MCP Server · Feishu · Edge TTS<br/>提供模型推理、外部材料、消息与语音服务"]
+        RUNNER["Docker Runner<br/>Python · Java · C++ · Go<br/>隔离代码执行环境<br/>执行用户代码并限制资源使用"]
+    end
+    subgraph CROSS["横切模块 · Cross-cutting"]
+        direction LR
+        CONTRACT["Settings · Pydantic Schemas<br/>InterviewState · PerQuestion<br/>配置与数据契约<br/>统一配置、请求校验与面试状态结构"]
+        POLICY["deps · auth_service · billing<br/>UsageSink · llm_usage_stats<br/>访问控制与用量管理<br/>校验身份与额度，记录模型调用用量"]
+        TRACE["TraceMiddleware · LoadAlertMiddleware<br/>metrics · node_trace · system_log<br/>feishu_notify · alert_throttle<br/>可观测性与告警<br/>关联请求和节点追踪，汇总指标与告警"]
+    end
+    WEB --> COMPONENTS --> CLIENT
+    CLIENT -->|"HTTP / JSON / Multipart"| HTTP
+    CLIENT -->|"SSE / WebSocket"| STREAM
+    HTTP --> COMMAND & HANDLERS & ADMIN
+    STREAM -->|"_submit_answer_command"| COMMAND
+    CHANNEL -->|"handle_inbound"| FEISHU
+    FEISHU --> CHANNEL_PORT
+    CHANNEL_PORT -->|"start_session / submit_answer"| CHANNEL_RUNTIME
+    CHANNEL_RUNTIME -->|"_submit_answer_command"| COMMAND
+    COMMAND -->|"InterviewState"| ENGINE
+    HANDLERS --> CORE
+    ENGINE --> GRAPH
+    ENGINE --> LLM & STATE
+    GRAPH --> LLM & STATE
+    CORE --> LLM & IO
+    HANDLERS --> ORM & IO
+    COMMAND --> ORM & STATE
+    ADMIN --> ORM
+    LLM -->|"Chat Completions"| REMOTE
+    ORM -->|"SQL"| SQL
+    STATE --> REDIS & FILES
+    IO --> REMOTE & RUNNER & FILES
+    CONTRACT -.-> COMMAND & ENGINE
+    POLICY -.-> HTTP & LLM
+    TRACE -.-> COMMAND & ENGINE & LLM
+    classDef presentation fill:#eaf1ff,stroke:#3768b4,color:#172b4d
+    classDef adapters fill:#e8f5f5,stroke:#238484,color:#173c3c
+    classDef application fill:#f0edff,stroke:#7860b8,color:#30234f
+    classDef core fill:#fff2df,stroke:#b47b28,color:#55370f
+    classDef infrastructure fill:#edf5e9,stroke:#5f8c47,color:#29411b
+    classDef resources fill:#f2f4f7,stroke:#778394,color:#29323e
+    class WEB,COMPONENTS,CLIENT presentation
+    class HTTP,STREAM,CHANNEL adapters
+    class COMMAND,HANDLERS,ADMIN,CHANNEL_RUNTIME application
+    class ENGINE,GRAPH,FEISHU,CHANNEL_PORT,CORE core
+    class LLM,ORM,STATE,IO infrastructure
+    class SQL,REDIS,FILES,REMOTE,RUNNER resources

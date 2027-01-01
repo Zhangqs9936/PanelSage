@@ -1,0 +1,246 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2160" height="2110" viewBox="0 0 2160 2110" role="img" aria-labelledby="title desc">
+<title id="title">PanelSage 架构</title><desc id="desc">六层架构、模块职责及接口关系。</desc>
+<rect width="2160" height="2110" fill="#f7f9fc"/>
+<text x='34' y='58' font-family='Microsoft YaHei UI, sans-serif' font-size='36' font-weight='600' fill='#162a45'>PanelSage | 模块分层与接口</text>
+<rect x='28' y='110' width='2104' height='180' rx='9' fill='#eaf1ff' stroke='#8ba9d6' stroke-width='1.5'/>
+<text x='50' y='169' font-family='Microsoft YaHei UI, sans-serif' font-size='26' font-weight='600' fill='#23334b'>L1  表示层</text>
+<text x='50' y='205' font-family='Microsoft YaHei UI, sans-serif' font-size='17' font-weight='400' fill='#506278'>Presentation</text>
+<rect x='300' y='134' width='568.6667' height='132' rx='9' fill='#ffffff' stroke='#8ba9d6' stroke-width='1.5'/>
+<text x='315' y='160' font-family='Microsoft YaHei UI, sans-serif' font-size='20' font-weight='600' fill='#23334b'>页面与组件层</text>
+<text x='315' y='193' font-family='Microsoft YaHei UI, sans-serif' font-size='21' font-weight='400' fill='#23334b'>Next.js App Router</text>
+<text x='315' y='220' font-family='Microsoft YaHei UI, sans-serif' font-size='21' font-weight='400' fill='#23334b'>React Components · TypeScript</text>
+<text x='315' y='253' font-family='Microsoft YaHei UI, sans-serif' font-size='17' font-weight='400' fill='#506278'>组织页面布局、组件交互与页面状态</text>
+<rect x='890.6667' y='134' width='568.6667' height='132' rx='9' fill='#ffffff' stroke='#8ba9d6' stroke-width='1.5'/>
+<text x='905.6667' y='160' font-family='Microsoft YaHei UI, sans-serif' font-size='20' font-weight='600' fill='#23334b'>浏览器能力适配</text>
+<text x='905.6667' y='193' font-family='Microsoft YaHei UI, sans-serif' font-size='21' font-weight='400' fill='#23334b'>Monaco Editor</text>
+<text x='905.6667' y='220' font-family='Microsoft YaHei UI, sans-serif' font-size='21' font-weight='400' fill='#23334b'>MediaRecorder · Web Speech APIs</text>
+<text x='905.6667' y='253' font-family='Microsoft YaHei UI, sans-serif' font-size='17' font-weight='400' fill='#506278'>提供代码编辑、录音与语音输入</text>
+<rect x='1481.333' y='134' width='568.6667' height='132' rx='9' fill='#ffffff' stroke='#8ba9d6' stroke-width='1.5'/>
+<text x='1496.333' y='160' font-family='Microsoft YaHei UI, sans-serif' font-size='20' font-weight='600' fill='#23334b'>前端通信与状态工具</text>
+<text x='1496.333' y='193' font-family='Microsoft YaHei UI, sans-serif' font-size='21' font-weight='400' fill='#23334b'>hooks/ · lib/</text>
+<text x='1496.333' y='220' font-family='Microsoft YaHei UI, sans-serif' font-size='21' font-weight='400' fill='#23334b'>api · sse · ws · demo</text>
+<text x='1496.333' y='253' font-family='Microsoft YaHei UI, sans-serif' font-size='17' font-weight='400' fill='#506278'>封装请求、连接恢复、本地草稿与演示数据</text>
+<rect x='28' y='355' width='2104' height='180' rx='9' fill='#e8f5f5' stroke='#7bb4b4' stroke-width='1.5'/>
+<text x='50' y='414' font-family='Microsoft YaHei UI, sans-serif' font-size='26' font-weight='600' fill='#23334b'>L2  接口适配层</text>
+<text x='50' y='450' font-family='Microsoft YaHei UI, sans-serif' font-size='17' font-weight='400' fill='#506278'>Interface Adapters</text>
+<rect x='300' y='379' width='568.6667' height='132' rx='9' fill='#ffffff' stroke='#7bb4b4' stroke-width='1.5'/>
+<text x='315' y='405' font-family='Microsoft YaHei UI, sans-serif' font-size='20' font-weight='600' fill='#23334b'>HTTP 接口适配器</text>
+<text x='315' y='438' font-family='Microsoft YaHei UI, sans-serif' font-size='21' font-weight='400' fill='#23334b'>FastAPI APIRouter</text>
+<text x='315' y='465' font-family='Microsoft YaHei UI, sans-serif' font-size='21' font-weight='400' fill='#23334b'>HTTP JSON · Multipart · Binary</text>
+<text x='315' y='498' font-family='Microsoft YaHei UI, sans-serif' font-size='17' font-weight='400' fill='#506278'>接收请求并执行参数与身份校验</text>
+<rect x='890.6667' y='379' width='568.6667' height='132' rx='9' fill='#ffffff' stroke='#7bb4b4' stroke-width='1.5'/>
+<text x='905.6667' y='405' font-family='Microsoft YaHei UI, sans-serif' font-size='20' font-weight='600' fill='#23334b'>流式通信适配器</text>
+<text x='905.6667' y='438' font-family='Microsoft YaHei UI, sans-serif' font-size='21' font-weight='400' fill='#23334b'>interview_ws</text>
+<text x='905.6667' y='465' font-family='Microsoft YaHei UI, sans-serif' font-size='21' font-weight='400' fill='#23334b'>interview.submit_answer_stream</text>
+<text x='905.6667' y='498' font-family='Microsoft YaHei UI, sans-serif' font-size='17' font-weight='400' fill='#506278'>传输回答与生成片段，返回会话快照</text>
+<rect x='1481.333' y='379' width='568.6667' height='132' rx='9' fill='#ffffff' stroke='#7bb4b4' stroke-width='1.5'/>
+<text x='1496.333' y='405' font-family='Microsoft YaHei UI, sans-serif' font-size='20' font-weight='600' fill='#23334b'>飞书消息适配器</text>
+<text x='1496.333' y='438' font-family='Microsoft YaHei UI, sans-serif' font-size='21' font-weight='400' fill='#23334b'>feishu_events · feishu_ws</text>
+<text x='1496.333' y='465' font-family='Microsoft YaHei UI, sans-serif' font-size='21' font-weight='400' fill='#23334b'>feishu_cli · feishu_dispatch</text>
+<text x='1496.333' y='498' font-family='Microsoft YaHei UI, sans-serif' font-size='17' font-weight='400' fill='#506278'>接收事件、去重并分派入站消息</text>
+<rect x='28' y='605' width='2104' height='230' rx='9' fill='#f0edff' stroke='#aa9aca' stroke-width='1.5'/>
+<text x='50' y='664' font-family='Microsoft YaHei UI, sans-serif' font-size='26' font-weight='600' fill='#23334b'>L3  应用层</text>
+<text x='50' y='700' font-family='Microsoft YaHei UI, sans-serif' font-size='17' font-weight='400' fill='#506278'>Application</text>
+<rect x='300' y='629' width='421' height='182' rx='9' fill='#ffffff' stroke='#aa9aca' stroke-width='1.5'/>
+<text x='315' y='654.5' font-family='Microsoft YaHei UI, sans-serif' font-size='20' font-weight='600' fill='#23334b'>会话命令处理</text>
+<text x='315' y='684.5' font-family='Microsoft YaHei UI, sans-serif' font-size='18' font-weight='400' fill='#23334b'>api.interview</text>
+<text x='315' y='711.5' font-family='Microsoft YaHei UI, sans-serif' font-size='18' font-weight='400' fill='#23334b'>interview_operations</text>
+<text x='315' y='738.5' font-family='Microsoft YaHei UI, sans-serif' font-size='18' font-weight='400' fill='#23334b'>creation_recovery</text>
+<text x='315' y='774.5' font-family='Microsoft YaHei UI, sans-serif' font-size='17' font-weight='400' fill='#506278'>协调创建、提交幂等</text>
+<text x='315' y='798.5' font-family='Microsoft YaHei UI, sans-serif' font-size='17' font-weight='400' fill='#506278'>与状态持久化</text>
+<rect x='743' y='629' width='421' height='182' rx='9' fill='#ffffff' stroke='#aa9aca' stroke-width='1.5'/>
+<text x='758' y='654.5' font-family='Microsoft YaHei UI, sans-serif' font-size='20' font-weight='600' fill='#23334b'>应用请求处理</text>
+<text x='758' y='684.5' font-family='Microsoft YaHei UI, sans-serif' font-size='18' font-weight='400' fill='#23334b'>api.resume · api.minutes</text>
+<text x='758' y='711.5' font-family='Microsoft YaHei UI, sans-serif' font-size='18' font-weight='400' fill='#23334b'>api.recording_replay</text>
+<text x='758' y='738.5' font-family='Microsoft YaHei UI, sans-serif' font-size='18' font-weight='400' fill='#23334b'>api.code</text>
+<text x='758' y='774.5' font-family='Microsoft YaHei UI, sans-serif' font-size='17' font-weight='400' fill='#506278'>连接简历、录音、回放</text>
+<text x='758' y='798.5' font-family='Microsoft YaHei UI, sans-serif' font-size='17' font-weight='400' fill='#506278'>与代码执行模块</text>
+<rect x='1186' y='629' width='421' height='182' rx='9' fill='#ffffff' stroke='#aa9aca' stroke-width='1.5'/>
+<text x='1201' y='654.5' font-family='Microsoft YaHei UI, sans-serif' font-size='20' font-weight='600' fill='#23334b'>应用管理服务</text>
+<text x='1201' y='684.5' font-family='Microsoft YaHei UI, sans-serif' font-size='18' font-weight='400' fill='#23334b'>admin_*_service</text>
+<text x='1201' y='711.5' font-family='Microsoft YaHei UI, sans-serif' font-size='18' font-weight='400' fill='#23334b'>api.auth · api.settings</text>
+<text x='1201' y='738.5' font-family='Microsoft YaHei UI, sans-serif' font-size='18' font-weight='400' fill='#23334b'>api.meta · daily_question</text>
+<text x='1201' y='774.5' font-family='Microsoft YaHei UI, sans-serif' font-size='17' font-weight='400' fill='#506278'>处理账号配置、管理查询</text>
+<text x='1201' y='798.5' font-family='Microsoft YaHei UI, sans-serif' font-size='17' font-weight='400' fill='#506278'>与每日题</text>
+<rect x='1629' y='629' width='421' height='182' rx='9' fill='#ffffff' stroke='#aa9aca' stroke-width='1.5'/>
+<text x='1644' y='681.5' font-family='Microsoft YaHei UI, sans-serif' font-size='20' font-weight='600' fill='#23334b'>飞书运行时适配器</text>
+<text x='1644' y='711.5' font-family='Microsoft YaHei UI, sans-serif' font-size='18' font-weight='400' fill='#23334b'>FeishuInterviewRuntime</text>
+<text x='1644' y='747.5' font-family='Microsoft YaHei UI, sans-serif' font-size='17' font-weight='400' fill='#506278'>实现通道接口并复用会话命令</text>
+<text x='1644' y='771.5' font-family='Microsoft YaHei UI, sans-serif' font-size='17' font-weight='400' fill='#506278'>对接现有用户、简历与面试状态</text>
+<rect x='28' y='905' width='2104' height='290' rx='9' fill='#fff2df' stroke='#cfaa72' stroke-width='1.5'/>
+<text x='50' y='964' font-family='Microsoft YaHei UI, sans-serif' font-size='26' font-weight='600' fill='#23334b'>L4  编排与领域层</text>
+<text x='50' y='1000' font-family='Microsoft YaHei UI, sans-serif' font-size='17' font-weight='400' fill='#506278'>Orchestration / Domain</text>
+<rect x='300' y='929' width='332.4' height='242' rx='9' fill='#ffffff' stroke='#cfaa72' stroke-width='1.5'/>
+<text x='315' y='971' font-family='Microsoft YaHei UI, sans-serif' font-size='20' font-weight='600' fill='#23334b'>面试引擎</text>
+<text x='315' y='1001' font-family='Microsoft YaHei UI, sans-serif' font-size='18' font-weight='400' fill='#23334b'>InterviewEngine</text>
+<text x='315' y='1028' font-family='Microsoft YaHei UI, sans-serif' font-size='18' font-weight='400' fill='#23334b'>RetrievalMixin · PlanningMixin</text>
+<text x='315' y='1055' font-family='Microsoft YaHei UI, sans-serif' font-size='18' font-weight='400' fill='#23334b'>BaguMixin · RuntimeMixin</text>
+<text x='315' y='1082' font-family='Microsoft YaHei UI, sans-serif' font-size='18' font-weight='400' fill='#23334b'>ContextMixin · ReportMixin</text>
+<text x='315' y='1118' font-family='Microsoft YaHei UI, sans-serif' font-size='17' font-weight='400' fill='#506278'>统筹题单、追问与评分</text>
+<text x='315' y='1142' font-family='Microsoft YaHei UI, sans-serif' font-size='17' font-weight='400' fill='#506278'>推进并校验面试状态</text>
+<rect x='654.4' y='929' width='332.4' height='242' rx='9' fill='#ffffff' stroke='#cfaa72' stroke-width='1.5'/>
+<text x='669.4' y='984.5' font-family='Microsoft YaHei UI, sans-serif' font-size='20' font-weight='600' fill='#23334b'>图检索运行时</text>
+<text x='669.4' y='1014.5' font-family='Microsoft YaHei UI, sans-serif' font-size='18' font-weight='400' fill='#23334b'>GraphRetrievalRuntime</text>
+<text x='669.4' y='1041.5' font-family='Microsoft YaHei UI, sans-serif' font-size='18' font-weight='400' fill='#23334b'>GraphSeedResolver</text>
+<text x='669.4' y='1068.5' font-family='Microsoft YaHei UI, sans-serif' font-size='18' font-weight='400' fill='#23334b'>GraphRetriever · GraphIndex</text>
+<text x='669.4' y='1104.5' font-family='Microsoft YaHei UI, sans-serif' font-size='17' font-weight='400' fill='#506278'>解析项目检索起点</text>
+<text x='669.4' y='1128.5' font-family='Microsoft YaHei UI, sans-serif' font-size='17' font-weight='400' fill='#506278'>召回、去重并重排候选题</text>
+<rect x='1008.8' y='929' width='332.4' height='242' rx='9' fill='#ffffff' stroke='#cfaa72' stroke-width='1.5'/>
+<text x='1023.8' y='1011.5' font-family='Microsoft YaHei UI, sans-serif' font-size='20' font-weight='600' fill='#23334b'>飞书会话编排器</text>
+<text x='1023.8' y='1041.5' font-family='Microsoft YaHei UI, sans-serif' font-size='18' font-weight='400' fill='#23334b'>FeishuOrchestrator</text>
+<text x='1023.8' y='1077.5' font-family='Microsoft YaHei UI, sans-serif' font-size='17' font-weight='400' fill='#506278'>识别消息意图并分派工具</text>
+<text x='1023.8' y='1101.5' font-family='Microsoft YaHei UI, sans-serif' font-size='17' font-weight='400' fill='#506278'>将作答交给同一面试引擎</text>
+<rect x='1363.2' y='929' width='332.4' height='242' rx='9' fill='#ffffff' stroke='#cfaa72' stroke-width='1.5'/>
+<text x='1378.2' y='1011.5' font-family='Microsoft YaHei UI, sans-serif' font-size='20' font-weight='600' fill='#23334b'>通道运行时接口</text>
+<text x='1378.2' y='1041.5' font-family='Microsoft YaHei UI, sans-serif' font-size='18' font-weight='400' fill='#23334b'>ChannelRuntime</text>
+<text x='1378.2' y='1077.5' font-family='Microsoft YaHei UI, sans-serif' font-size='17' font-weight='400' fill='#506278'>约定用户、会话管理与答题能力</text>
+<text x='1378.2' y='1101.5' font-family='Microsoft YaHei UI, sans-serif' font-size='17' font-weight='400' fill='#506278'>供飞书编排器调用</text>
+<rect x='1717.6' y='929' width='332.4' height='242' rx='9' fill='#ffffff' stroke='#cfaa72' stroke-width='1.5'/>
+<text x='1732.6' y='998' font-family='Microsoft YaHei UI, sans-serif' font-size='20' font-weight='600' fill='#23334b'>领域规则模块</text>
+<text x='1732.6' y='1028' font-family='Microsoft YaHei UI, sans-serif' font-size='18' font-weight='400' fill='#23334b'>code_judger · recording_replay</text>
+<text x='1732.6' y='1055' font-family='Microsoft YaHei UI, sans-serif' font-size='18' font-weight='400' fill='#23334b'>resume_review · growth</text>
+<text x='1732.6' y='1091' font-family='Microsoft YaHei UI, sans-serif' font-size='17' font-weight='400' fill='#506278'>执行判题与录音定位校验</text>
+<text x='1732.6' y='1115' font-family='Microsoft YaHei UI, sans-serif' font-size='17' font-weight='400' fill='#506278'>组装简历结构与成长统计</text>
+<rect x='28' y='1265' width='2104' height='280' rx='9' fill='#edf5e9' stroke='#94b57d' stroke-width='1.5'/>
+<text x='50' y='1324' font-family='Microsoft YaHei UI, sans-serif' font-size='26' font-weight='600' fill='#23334b'>L5  基础设施适配层</text>
+<text x='50' y='1360' font-family='Microsoft YaHei UI, sans-serif' font-size='17' font-weight='400' fill='#506278'>Infrastructure Adapters</text>
+<rect x='300' y='1289' width='421' height='232' rx='9' fill='#ffffff' stroke='#94b57d' stroke-width='1.5'/>
+<text x='315' y='1353' font-family='Microsoft YaHei UI, sans-serif' font-size='20' font-weight='600' fill='#23334b'>模型接口与适配器</text>
+<text x='315' y='1383' font-family='Microsoft YaHei UI, sans-serif' font-size='18' font-weight='400' fill='#23334b'>LlmPort</text>
+<text x='315' y='1410' font-family='Microsoft YaHei UI, sans-serif' font-size='18' font-weight='400' fill='#23334b'>OpenAiLlm · StreamingLlm</text>
+<text x='315' y='1446' font-family='Microsoft YaHei UI, sans-serif' font-size='17' font-weight='400' fill='#506278'>统一结构化调用、并行调用</text>
+<text x='315' y='1470' font-family='Microsoft YaHei UI, sans-serif' font-size='17' font-weight='400' fill='#506278'>与流式输出</text>
+<rect x='743' y='1289' width='421' height='232' rx='9' fill='#ffffff' stroke='#94b57d' stroke-width='1.5'/>
+<text x='758' y='1351.5' font-family='Microsoft YaHei UI, sans-serif' font-size='20' font-weight='600' fill='#23334b'>数据库访问层</text>
+<text x='758' y='1381.5' font-family='Microsoft YaHei UI, sans-serif' font-size='18' font-weight='400' fill='#23334b'>SQLAlchemy · db</text>
+<text x='758' y='1408.5' font-family='Microsoft YaHei UI, sans-serif' font-size='18' font-weight='400' fill='#23334b'>AdminRepository</text>
+<text x='758' y='1435.5' font-family='Microsoft YaHei UI, sans-serif' font-size='18' font-weight='400' fill='#23334b'>AdminAnalyticsRepository</text>
+<text x='758' y='1471.5' font-family='Microsoft YaHei UI, sans-serif' font-size='17' font-weight='400' fill='#506278'>管理数据库连接、查询和事务</text>
+<rect x='1186' y='1289' width='421' height='232' rx='9' fill='#ffffff' stroke='#94b57d' stroke-width='1.5'/>
+<text x='1201' y='1339.5' font-family='Microsoft YaHei UI, sans-serif' font-size='20' font-weight='600' fill='#23334b'>状态与文件存储适配器</text>
+<text x='1201' y='1369.5' font-family='Microsoft YaHei UI, sans-serif' font-size='18' font-weight='400' fill='#23334b'>graph_snapshot · TraceGraphStore</text>
+<text x='1201' y='1396.5' font-family='Microsoft YaHei UI, sans-serif' font-size='18' font-weight='400' fill='#23334b'>session_checkpoint · redis_client</text>
+<text x='1201' y='1423.5' font-family='Microsoft YaHei UI, sans-serif' font-size='18' font-weight='400' fill='#23334b'>MemoryStore · question_bank</text>
+<text x='1201' y='1459.5' font-family='Microsoft YaHei UI, sans-serif' font-size='17' font-weight='400' fill='#506278'>读取图快照，保存检查点与追问轨迹</text>
+<text x='1201' y='1483.5' font-family='Microsoft YaHei UI, sans-serif' font-size='17' font-weight='400' fill='#506278'>管理通道记忆与本地题库</text>
+<rect x='1629' y='1289' width='421' height='232' rx='9' fill='#ffffff' stroke='#94b57d' stroke-width='1.5'/>
+<text x='1644' y='1312.5' font-family='Microsoft YaHei UI, sans-serif' font-size='20' font-weight='600' fill='#23334b'>外部资源适配器</text>
+<text x='1644' y='1342.5' font-family='Microsoft YaHei UI, sans-serif' font-size='18' font-weight='400' fill='#23334b'>mcp_minutes · feishu_openapi</text>
+<text x='1644' y='1369.5' font-family='Microsoft YaHei UI, sans-serif' font-size='18' font-weight='400' fill='#23334b'>stt · timed_transcription · tts</text>
+<text x='1644' y='1396.5' font-family='Microsoft YaHei UI, sans-serif' font-size='18' font-weight='400' fill='#23334b'>code_runner · code_sandbox</text>
+<text x='1644' y='1423.5' font-family='Microsoft YaHei UI, sans-serif' font-size='18' font-weight='400' fill='#23334b'>report_export · report_pdf</text>
+<text x='1644' y='1450.5' font-family='Microsoft YaHei UI, sans-serif' font-size='18' font-weight='400' fill='#23334b'>resume_analysis_export</text>
+<text x='1644' y='1486.5' font-family='Microsoft YaHei UI, sans-serif' font-size='17' font-weight='400' fill='#506278'>接入材料、语音与隔离执行环境</text>
+<text x='1644' y='1510.5' font-family='Microsoft YaHei UI, sans-serif' font-size='17' font-weight='400' fill='#506278'>将已有报告导出为文档</text>
+<rect x='28' y='1615' width='2104' height='190' rx='9' fill='#f0f3f7' stroke='#9da8b6' stroke-width='1.5'/>
+<text x='50' y='1674' font-family='Microsoft YaHei UI, sans-serif' font-size='26' font-weight='600' fill='#23334b'>L6  资源层</text>
+<text x='50' y='1710' font-family='Microsoft YaHei UI, sans-serif' font-size='17' font-weight='400' fill='#506278'>Resources</text>
+<rect x='300' y='1639' width='332.4' height='142' rx='9' fill='#ffffff' stroke='#9da8b6' stroke-width='1.5'/>
+<text x='315' y='1697.5' font-family='Microsoft YaHei UI, sans-serif' font-size='18' font-weight='400' fill='#23334b'>OpenAI-compatible API</text>
+<text x='315' y='1733.5' font-family='Microsoft YaHei UI, sans-serif' font-size='17' font-weight='400' fill='#506278'>承载项目中的模型推理请求</text>
+<rect x='654.4' y='1639' width='332.4' height='142' rx='9' fill='#ffffff' stroke='#9da8b6' stroke-width='1.5'/>
+<text x='669.4' y='1697.5' font-family='Microsoft YaHei UI, sans-serif' font-size='18' font-weight='400' fill='#23334b'>PostgreSQL / SQLite</text>
+<text x='669.4' y='1733.5' font-family='Microsoft YaHei UI, sans-serif' font-size='17' font-weight='400' fill='#506278'>持久化用户、会话与作答数据</text>
+<rect x='1008.8' y='1639' width='332.4' height='142' rx='9' fill='#ffffff' stroke='#9da8b6' stroke-width='1.5'/>
+<text x='1023.8' y='1658.5' font-family='Microsoft YaHei UI, sans-serif' font-size='18' font-weight='400' fill='#23334b'>Redis · Filesystem</text>
+<text x='1023.8' y='1685.5' font-family='Microsoft YaHei UI, sans-serif' font-size='18' font-weight='400' fill='#23334b'>ZIP · JSONL · JSON</text>
+<text x='1023.8' y='1712.5' font-family='Microsoft YaHei UI, sans-serif' font-size='18' font-weight='400' fill='#23334b'>PDF · Audio · Logs</text>
+<text x='1023.8' y='1748.5' font-family='Microsoft YaHei UI, sans-serif' font-size='17' font-weight='400' fill='#506278'>缓存会话视图</text>
+<text x='1023.8' y='1772.5' font-family='Microsoft YaHei UI, sans-serif' font-size='17' font-weight='400' fill='#506278'>保存图快照、音频与运行记录</text>
+<rect x='1363.2' y='1639' width='332.4' height='142' rx='9' fill='#ffffff' stroke='#9da8b6' stroke-width='1.5'/>
+<text x='1378.2' y='1684' font-family='Microsoft YaHei UI, sans-serif' font-size='18' font-weight='400' fill='#23334b'>MCP Server</text>
+<text x='1378.2' y='1711' font-family='Microsoft YaHei UI, sans-serif' font-size='18' font-weight='400' fill='#23334b'>Feishu · Edge TTS</text>
+<text x='1378.2' y='1747' font-family='Microsoft YaHei UI, sans-serif' font-size='17' font-weight='400' fill='#506278'>提供外部材料、消息与语音服务</text>
+<rect x='1717.6' y='1639' width='332.4' height='142' rx='9' fill='#ffffff' stroke='#9da8b6' stroke-width='1.5'/>
+<text x='1732.6' y='1670' font-family='Microsoft YaHei UI, sans-serif' font-size='20' font-weight='600' fill='#23334b'>隔离代码执行环境</text>
+<text x='1732.6' y='1700' font-family='Microsoft YaHei UI, sans-serif' font-size='18' font-weight='400' fill='#23334b'>Docker Runner</text>
+<text x='1732.6' y='1727' font-family='Microsoft YaHei UI, sans-serif' font-size='18' font-weight='400' fill='#23334b'>Python · Java · C++ · Go</text>
+<text x='1732.6' y='1763' font-family='Microsoft YaHei UI, sans-serif' font-size='17' font-weight='400' fill='#506278'>执行用户代码并限制资源使用</text>
+<rect x='28' y='1875' width='2104' height='200' rx='9' fill='#edf1f7' stroke='#a1adbf' stroke-width='1.5'/>
+<text x='50' y='1934' font-family='Microsoft YaHei UI, sans-serif' font-size='26' font-weight='600' fill='#23334b'>横切模块</text>
+<text x='50' y='1970' font-family='Microsoft YaHei UI, sans-serif' font-size='17' font-weight='400' fill='#506278'>Cross-cutting</text>
+<rect x='300' y='1899' width='568.6667' height='152' rx='9' fill='#ffffff' stroke='#a1adbf' stroke-width='1.5'/>
+<text x='315' y='1935' font-family='Microsoft YaHei UI, sans-serif' font-size='20' font-weight='600' fill='#23334b'>配置与数据契约</text>
+<text x='315' y='1968' font-family='Microsoft YaHei UI, sans-serif' font-size='21' font-weight='400' fill='#23334b'>Settings · Pydantic Schemas</text>
+<text x='315' y='1995' font-family='Microsoft YaHei UI, sans-serif' font-size='21' font-weight='400' fill='#23334b'>InterviewState · PerQuestion</text>
+<text x='315' y='2028' font-family='Microsoft YaHei UI, sans-serif' font-size='17' font-weight='400' fill='#506278'>统一配置、请求校验与面试状态结构</text>
+<rect x='890.6667' y='1899' width='568.6667' height='152' rx='9' fill='#ffffff' stroke='#a1adbf' stroke-width='1.5'/>
+<text x='905.6667' y='1935' font-family='Microsoft YaHei UI, sans-serif' font-size='20' font-weight='600' fill='#23334b'>访问控制与用量管理</text>
+<text x='905.6667' y='1968' font-family='Microsoft YaHei UI, sans-serif' font-size='21' font-weight='400' fill='#23334b'>deps · auth_service · billing</text>
+<text x='905.6667' y='1995' font-family='Microsoft YaHei UI, sans-serif' font-size='21' font-weight='400' fill='#23334b'>UsageSink · llm_usage_stats</text>
+<text x='905.6667' y='2028' font-family='Microsoft YaHei UI, sans-serif' font-size='17' font-weight='400' fill='#506278'>校验身份与额度，记录模型调用用量</text>
+<rect x='1481.333' y='1899' width='568.6667' height='152' rx='9' fill='#ffffff' stroke='#a1adbf' stroke-width='1.5'/>
+<text x='1496.333' y='1921.5' font-family='Microsoft YaHei UI, sans-serif' font-size='20' font-weight='600' fill='#23334b'>可观测性与告警</text>
+<text x='1496.333' y='1954.5' font-family='Microsoft YaHei UI, sans-serif' font-size='21' font-weight='400' fill='#23334b'>TraceMiddleware · LoadAlertMiddleware</text>
+<text x='1496.333' y='1981.5' font-family='Microsoft YaHei UI, sans-serif' font-size='21' font-weight='400' fill='#23334b'>metrics · node_trace · system_log</text>
+<text x='1496.333' y='2008.5' font-family='Microsoft YaHei UI, sans-serif' font-size='21' font-weight='400' fill='#23334b'>feishu_notify · alert_throttle</text>
+<text x='1496.333' y='2041.5' font-family='Microsoft YaHei UI, sans-serif' font-size='17' font-weight='400' fill='#506278'>关联请求和节点追踪，汇总指标与告警</text>
+<polyline points='1765.66666666667,266 1765.66666666667,316 584.333333333333,316 584.333333333333,379' fill='none' stroke='#536b88' stroke-width='2.4'/>
+<polygon points='584.3333,379 578.792,368.356 589.8747,368.356' fill='#536b88'/>
+<polyline points='1765.66666666667,266 1765.66666666667,334 1175,334 1175,379' fill='none' stroke='#536b88' stroke-width='2.4'/>
+<polygon points='1175,379 1169.459,368.356 1180.541,368.356' fill='#536b88'/>
+<polyline points='584.333333333333,511 584.333333333333,560 510.5,560 510.5,629' fill='none' stroke='#536b88' stroke-width='2.4'/>
+<polygon points='510.5,629 504.9586,618.3561 516.0413,618.3561' fill='#536b88'/>
+<polyline points='584.333333333333,511 584.333333333333,560 953.5,560 953.5,629' fill='none' stroke='#536b88' stroke-width='2.4'/>
+<polygon points='953.5,629 947.9587,618.3561 959.0413,618.3561' fill='#536b88'/>
+<polyline points='584.333333333333,511 584.333333333333,560 1396.5,560 1396.5,629' fill='none' stroke='#536b88' stroke-width='2.4'/>
+<polygon points='1396.5,629 1390.959,618.3561 1402.041,618.3561' fill='#536b88'/>
+<polyline points='1175,511 1175,582 510.5,582 510.5,629' fill='none' stroke='#536b88' stroke-width='2.4'/>
+<polygon points='510.5,629 504.9586,618.3561 516.0413,618.3561' fill='#536b88'/>
+<polyline points='510.5,811 510.5,869 466.2,869 466.2,929' fill='none' stroke='#536b88' stroke-width='2.4'/>
+<polygon points='466.2,929 460.6587,918.3561 471.7414,918.3561' fill='#536b88'/>
+<polyline points='953.5,811 953.5,859 1883.8,859 1883.8,929' fill='none' stroke='#536b88' stroke-width='2.4'/>
+<polygon points='1883.8,929 1878.259,918.3561 1889.341,918.3561' fill='#536b88'/>
+<polyline points='1341.2,1050 1363.2,1050' fill='none' stroke='#536b88' stroke-width='2.4'/>
+<polygon points='1363.2,1050 1352.556,1055.541 1352.556,1044.459' fill='#536b88'/>
+<polyline points='1529.4,929 1529.4,887 1839.5,887 1839.5,811' fill='none' stroke='#536b88' stroke-width='2.4'/>
+<polygon points='1839.5,811 1845.041,821.6439 1833.959,821.6439' fill='#536b88'/>
+<polyline points='2050,445 2098,445 2098,897 1175,897 1175,929' fill='none' stroke='#536b88' stroke-width='2.4'/>
+<polygon points='1175,929 1169.459,918.3561 1180.541,918.3561' fill='#536b88'/>
+<polyline points='466.2,1171 466.2,1233 510.5,1233 510.5,1289' fill='none' stroke='#536b88' stroke-width='2.4'/>
+<polygon points='510.5,1289 504.9586,1278.356 516.0413,1278.356' fill='#536b88'/>
+<polyline points='820.6,1171 820.6,1225 1396.5,1225 1396.5,1289' fill='none' stroke='#536b88' stroke-width='2.4'/>
+<polygon points='1396.5,1289 1390.959,1278.356 1402.041,1278.356' fill='#536b88'/>
+<polyline points='1883.8,1171 1883.8,1243 1839.5,1243 1839.5,1289' fill='none' stroke='#536b88' stroke-width='2.4'/>
+<polygon points='1839.5,1289 1833.959,1278.356 1845.041,1278.356' fill='#536b88'/>
+<polyline points='510.5,1521 510.5,1585 466.2,1585 466.2,1639' fill='none' stroke='#536b88' stroke-width='2.4'/>
+<polygon points='466.2,1639 460.6587,1628.356 471.7414,1628.356' fill='#536b88'/>
+<polyline points='953.5,1521 953.5,1585 820.6,1585 820.6,1639' fill='none' stroke='#536b88' stroke-width='2.4'/>
+<polygon points='820.6,1639 815.0587,1628.356 826.1414,1628.356' fill='#536b88'/>
+<polyline points='1396.5,1521 1396.5,1585 1175,1585 1175,1639' fill='none' stroke='#536b88' stroke-width='2.4'/>
+<polygon points='1175,1639 1169.459,1628.356 1180.541,1628.356' fill='#536b88'/>
+<polyline points='1839.5,1521 1839.5,1567 1529.4,1567 1529.4,1639' fill='none' stroke='#536b88' stroke-width='2.4'/>
+<polygon points='1529.4,1639 1523.859,1628.356 1534.941,1628.356' fill='#536b88'/>
+<polyline points='1839.5,1521 1839.5,1595 1883.8,1595 1883.8,1639' fill='none' stroke='#536b88' stroke-width='2.4'/>
+<polygon points='1883.8,1639 1878.259,1628.356 1889.341,1628.356' fill='#536b88'/>
+<rect x='716' y='293' width='217.019195556641' height='25.71533203125' fill='#f7f9fc'/>
+<text x='720' y='311' font-family='Microsoft YaHei UI, sans-serif' font-size='17' font-weight='400' fill='#405570'>HTTP / JSON / Multipart</text>
+<rect x='1316' y='327' width='156.282379150391' height='25.71533203125' fill='#f7f9fc'/>
+<text x='1320' y='345' font-family='Microsoft YaHei UI, sans-serif' font-size='17' font-weight='400' fill='#405570'>SSE / WebSocket</text>
+<rect x='266' y='536' width='178.005523681641' height='25.71533203125' fill='#f7f9fc'/>
+<text x='270' y='554' font-family='Microsoft YaHei UI, sans-serif' font-size='17' font-weight='400' fill='#405570'>Command handlers</text>
+<rect x='1056' y='536' width='238.310699462891' height='25.71533203125' fill='#f7f9fc'/>
+<text x='1060' y='554' font-family='Microsoft YaHei UI, sans-serif' font-size='17' font-weight='400' fill='#405570'>_submit_answer_command</text>
+<rect x='266' y='872' width='133.123199462891' height='25.71533203125' fill='#f7f9fc'/>
+<text x='270' y='890' font-family='Microsoft YaHei UI, sans-serif' font-size='17' font-weight='400' fill='#405570'>InterviewState</text>
+<rect x='996' y='868' width='139.066558837891' height='25.71533203125' fill='#f7f9fc'/>
+<text x='1000' y='886' font-family='Microsoft YaHei UI, sans-serif' font-size='17' font-weight='400' fill='#405570'>dict / dataclass</text>
+<rect x='1526' y='863' width='262.225250244141' height='25.71533203125' fill='#f7f9fc'/>
+<text x='1530' y='881' font-family='Microsoft YaHei UI, sans-serif' font-size='17' font-weight='400' fill='#405570'>start_session / submit_answer</text>
+<rect x='1896' y='842' width='149.102203369141' height='25.71533203125' fill='#f7f9fc'/>
+<text x='1900' y='860' font-family='Microsoft YaHei UI, sans-serif' font-size='17' font-weight='400' fill='#405570'>handle_inbound</text>
+<rect x='296' y='1231' width='78.7779846191406' height='25.71533203125' fill='#f7f9fc'/>
+<text x='300' y='1249' font-family='Microsoft YaHei UI, sans-serif' font-size='17' font-weight='400' fill='#405570'>LlmPort</text>
+<rect x='1026' y='1231' width='216.687164306641' height='25.71533203125' fill='#f7f9fc'/>
+<text x='1030' y='1249' font-family='Microsoft YaHei UI, sans-serif' font-size='17' font-weight='400' fill='#405570'>read_snapshot / retrieve</text>
+<rect x='323' y='1556' width='163.777984619141' height='25.71533203125' fill='#f7f9fc'/>
+<text x='327' y='1574' font-family='Microsoft YaHei UI, sans-serif' font-size='17' font-weight='400' fill='#405570'>Chat Completions</text>
+<rect x='776' y='1556' width='47.0275039672852' height='25.71533203125' fill='#f7f9fc'/>
+<text x='780' y='1574' font-family='Microsoft YaHei UI, sans-serif' font-size='17' font-weight='400' fill='#405570'>SQL</text>
+<rect x='1146' y='1556' width='198.765777587891' height='25.71533203125' fill='#f7f9fc'/>
+<text x='1150' y='1574' font-family='Microsoft YaHei UI, sans-serif' font-size='17' font-weight='400' fill='#405570'>JSON / Redis protocol</text>
+<rect x='1541' y='1545' width='172.917144775391' height='25.71533203125' fill='#f7f9fc'/>
+<text x='1545' y='1563' font-family='Microsoft YaHei UI, sans-serif' font-size='17' font-weight='400' fill='#405570'>JSON-RPC / HTTPS</text>
+<rect x='1861' y='1569' width='177.764801025391' height='25.71533203125' fill='#f7f9fc'/>
+<text x='1865' y='1587' font-family='Microsoft YaHei UI, sans-serif' font-size='17' font-weight='400' fill='#405570'>stdin / stdout JSON</text>
+</svg>

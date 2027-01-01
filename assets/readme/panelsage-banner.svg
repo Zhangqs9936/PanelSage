@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="360" viewBox="0 0 1280 360" fill="none" role="img" aria-labelledby="title desc">
+  <title id="title">PanelSage · 智面</title>
+  <desc id="desc">基于多智能体协作与 GraphRAG 的智能面试系统。简历、面试与复盘形成连续训练路径。</desc>
+  <defs>
+    <linearGradient id="background" x1="0" y1="0" x2="1280" y2="360" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#F1F5FF"/>
+      <stop offset="0.52" stop-color="#FAFBFF"/>
+      <stop offset="1" stop-color="#EAF9F8"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="50" y1="45" x2="114" y2="109" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#4F46E5"/>
+      <stop offset="1" stop-color="#0891B2"/>
+    </linearGradient>
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M32 0H0V32" stroke="#CBD5E1" stroke-opacity="0.25"/>
+    </pattern>
+    <marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+      <path d="M1 1L6 4L1 7" stroke="#94A3B8" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+  </defs>
+  <rect x="1" y="1" width="1278" height="358" rx="24" fill="url(#background)" stroke="#DCE4EF"/>
+  <rect x="1" y="1" width="1278" height="358" rx="24" fill="url(#grid)"/>
+  <rect x="50" y="45" width="64" height="64" rx="19" fill="url(#accent)"/>
+  <path d="M67 66H97V84H85L76 92V84H67V66Z" stroke="white" stroke-width="2.5" stroke-linejoin="round"/>
+  <path d="M74 75H90M74 70H85" stroke="white" stroke-width="2" stroke-linecap="round"/>
+  <text x="132" y="86" fill="#172554" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="34" font-weight="700" letter-spacing="-1">PanelSage</text>
+  <text x="333" y="85" fill="#475569" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="24" font-weight="600">智面</text>
+  <text x="52" y="163" fill="#0F172A" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="30" font-weight="700">让每一轮面试，都有迹可循。</text>
+  <text x="52" y="200" fill="#475569" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="17">从简历出发，用追问检验理解，用复盘积累经验。</text>
+  <g font-family="Inter, Segoe UI, Arial, sans-serif" font-size="12" font-weight="600">
+    <rect x="52" y="235" width="110" height="29" rx="8" fill="#E8EAFF"/>
+    <text x="70" y="254" fill="#4338CA">Multi-Agent</text>
+    <rect x="172" y="235" width="98" height="29" rx="8" fill="#E0F2FE"/>
+    <text x="187" y="254" fill="#0369A1">GraphRAG</text>
+    <rect x="280" y="235" width="63" height="29" rx="8" fill="#DDF5EF"/>
+    <text x="297" y="254" fill="#0F766E">MCP</text>
+  </g>
+  <text x="52" y="311" fill="#64748B" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="12" letter-spacing="2">PREPARE WITH CONTEXT. PRACTICE WITH FEEDBACK.</text>
+  <g font-family="Inter, Segoe UI, Arial, sans-serif">
+    <path d="M829 177H862" stroke="#94A3B8" stroke-width="1.5" marker-end="url(#arrow)"/>
+    <path d="M1024 177H1057" stroke="#94A3B8" stroke-width="1.5" marker-end="url(#arrow)"/>
+    <rect x="674" y="111" width="154" height="137" rx="17" fill="white" stroke="#DCE4EF"/>
+    <rect x="869" y="111" width="154" height="137" rx="17" fill="white" stroke="#C7D2FE"/>
+    <rect x="1064" y="111" width="154" height="137" rx="17" fill="white" stroke="#B9E5DE"/>
+    <text x="694" y="142" fill="#94A3B8" font-size="12" font-weight="600">01 / RESUME</text>
+    <text x="889" y="142" fill="#6366F1" font-size="12" font-weight="600">02 / INTERVIEW</text>
+    <text x="1084" y="142" fill="#0F766E" font-size="12" font-weight="600">03 / REVIEW</text>
+    <g stroke="#94A3B8" stroke-width="2" stroke-linecap="round">
+      <path d="M695 164H784M695 174H765M695 184H774"/>
+      <path d="M890 164H985M890 174H965"/>
+    </g>
+    <circle cx="892" cy="188" r="3" fill="#6366F1"/>
+    <circle cx="903" cy="188" r="3" fill="#818CF8"/>
+    <circle cx="914" cy="188" r="3" fill="#A5B4FC"/>
+    <path d="M1085 185L1105 174L1123 180L1144 160L1165 166L1194 151" stroke="#0D9488" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <g font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="14" font-weight="600">
+      <text x="694" y="223" fill="#334155">项目画像与定向备题</text>
+      <text x="889" y="223" fill="#334155">多轮追问与在线编程</text>
+      <text x="1084" y="223" fill="#334155">逐题定位与复盘提升</text>
+    </g>
+  </g>
+  <path d="M752 266C834 311 1064 311 1141 266" stroke="#CBD5E1" stroke-width="1.5" stroke-dasharray="4 5"/>
+</svg>

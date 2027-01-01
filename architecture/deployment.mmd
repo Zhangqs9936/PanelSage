@@ -1,0 +1,50 @@
+flowchart TB
+    BROWSER["Browser<br/>浏览器<br/>发起页面访问与交互请求"]
+    subgraph COMPOSE["Docker Compose"]
+        direction TB
+        NGINX["nginx · :80<br/>宿主机端口由 HTTP_PORT 配置<br/>转发页面、API 与 WebSocket 请求"]
+        NEXT["frontend · Next.js :3000<br/>前端应用<br/>渲染页面并提供客户端交互代码"]
+        subgraph BACKEND["后端应用 · backend · Uvicorn :8001"]
+            FASTAPI["FastAPI<br/>注册接口并装配应用依赖"]
+            TASKS["BackgroundTasks · Threads<br/>asyncio recovery_loop<br/>后台任务与恢复任务<br/>执行会话规划、流式响应和过期操作回收"]
+            FEISHU["lark-oapi WebSocket Client<br/>飞书长连接客户端<br/>接收事件并交给统一消息分派器"]
+        end
+        PG[("postgres:16<br/>bundled-db profile<br/>保存用户、会话、作答与报告")]
+        REDIS[("redis:7<br/>缓存会话检查点")]
+        DATA[("backend_data<br/>后端数据卷<br/>保存音频、题库与通道记忆")]
+        LOGS[("backend_logs<br/>后端日志卷<br/>保存追踪记录与文件检查点")]
+        PGDATA[("pgdata<br/>数据库数据卷<br/>保存 PostgreSQL 持久化数据")]
+    end
+    BROWSER -->|"HTTP / WS（基础 Compose）"| NGINX
+    NGINX -->|"/"| NEXT
+    NGINX -->|"/api/ · /ws/"| FASTAPI
+    FASTAPI --> TASKS
+    FASTAPI -->|"DATABASE_URL / SQL"| PG
+    FASTAPI -->|"REDIS_URL / checkpoint"| REDIS
+    FASTAPI --> DATA & LOGS
+    PG --> PGDATA
+    LLM["OpenAI-compatible API<br/>执行各模型角色的推理请求"]
+    MCP["MCP Server / OAuth Server<br/>外部材料与授权服务<br/>提供工具发现、材料读取与授权"]
+    PLATFORM["Feishu OpenAPI / WebSocket<br/>提供飞书消息收发与用户身份接入"]
+    EDGE["Edge TTS<br/>将文本合成为语音"]
+    FASTAPI -->|"HTTPS Chat Completions"| LLM
+    FASTAPI -->|"JSON-RPC / Streamable HTTP"| MCP
+    FASTAPI -->|"HTTPS"| EDGE
+    FASTAPI -->|"HTTPS"| PLATFORM
+    FEISHU -->|"WSS"| PLATFORM
+    ROOTLESS["Docker Daemon / Rootless Docker<br/>创建并管理一次性判题容器"]
+    CONTAINER["code_worker<br/>Python · Java · C++ · Go<br/>判题工作进程<br/>编译运行代码并返回结构化结果"]
+    FASTAPI -.->|"Docker CLI / DOCKER_HOST"| ROOTLESS
+    ROOTLESS -->|"stdin / stdout JSON"| CONTAINER
+    subgraph DEV["源码开发环境 · Source Development"]
+        DEVNEXT["Next.js :3000 / rewrites<br/>将本地 API 请求转发至后端"]
+        DEVAPI["Uvicorn :8001<br/>运行本地后端应用"]
+        SQLITE[("SQLite<br/>保存本地开发数据")]
+        DEVNEXT -->|"/api/:path*"| DEVAPI
+        DEVAPI --> SQLITE
+    end
+    subgraph STATIC["GitHub Pages"]
+        EXPORT["Next.js output:export<br/>NEXT_PUBLIC_DEMO_MODE=1<br/>静态演示构建<br/>生成可独立访问的静态演示页面"]
+        DEMO["lib/demo.ts · assets/guide<br/>演示数据与使用指南<br/>提供固定样例和静态说明页面"]
+        EXPORT --> DEMO
+    end

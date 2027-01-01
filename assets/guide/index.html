@@ -1,0 +1,5096 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>PanelSage · 项目使用提示词与简历参考文案</title>
+  <meta name="description" content="PanelSage 独立求职辅助页：先用 Step 01 提示词做轻量二开，再用 Step 02 一键复制简历参考文案。" />
+  <link rel="icon" href="./panelsage.svg" type="image/svg+xml" />
+  <style>
+    :root {
+      color-scheme: light;
+      --bg-base: #f5f8ff;
+      --surface: rgba(255, 255, 255, 0.94);
+      --surface-solid: #ffffff;
+      --line: #dce6f7;
+      --line-strong: #c3d5f5;
+      --text-main: #0f172a;
+      --text-sub: #475569;
+      --text-muted: #64748b;
+      --primary: #2563eb;
+      --indigo: #4f46e5;
+      --cyan: #0ea5e9;
+      --brand-gradient: linear-gradient(135deg, #2563eb 0%, #4f46e5 54%, #0ea5e9 100%);
+      --shadow-sm: 0 2px 10px -2px rgba(37, 99, 235, 0.08), 0 1px 3px rgba(15, 23, 42, 0.04);
+      --shadow-md: 0 16px 40px -16px rgba(37, 99, 235, 0.16), 0 4px 12px -4px rgba(15, 23, 42, 0.05);
+      --shadow-lg: 0 28px 70px -16px rgba(5, 10, 28, 0.65);
+      --font-sans: "Inter", "PingFang SC", "HarmonyOS Sans SC", "Microsoft YaHei", "Segoe UI", system-ui, -apple-system, sans-serif;
+      --font-mono: ui-monospace, "JetBrains Mono", "Cascadia Code", "SFMono-Regular", Consolas, monospace;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      color: var(--text-main);
+      font-family: var(--font-sans);
+      line-height: 1.68;
+      -webkit-font-smoothing: antialiased;
+      background:
+        radial-gradient(64rem 38rem at 8% -10%, rgba(56, 189, 248, 0.18), transparent 60%),
+        radial-gradient(54rem 34rem at 94% 2%, rgba(99, 102, 241, 0.15), transparent 58%),
+        radial-gradient(48rem 30rem at 52% 100%, rgba(14, 165, 233, 0.10), transparent 60%),
+        linear-gradient(160deg, #f8fbff 0%, #f1f6ff 52%, #f8faff 100%);
+    }
+
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; }
+
+    .container {
+      width: min(1100px, calc(100% - 32px));
+      margin-inline: auto;
+    }
+
+    /* ---------- Clean Top Header (No duplicate jump buttons) ---------- */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      border-bottom: 1px solid rgba(220, 230, 247, 0.9);
+      background: rgba(255, 255, 255, 0.88);
+      backdrop-filter: blur(14px);
+    }
+
+    .header-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-block: 12px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 750;
+      font-size: 16.5px;
+      letter-spacing: -0.02em;
+    }
+
+    .brand img {
+      width: 32px;
+      height: 32px;
+      border-radius: 9px;
+      box-shadow: 0 4px 12px rgba(76, 99, 220, 0.25);
+    }
+
+    .brand-tag {
+      padding: 2px 10px;
+      border-radius: 999px;
+      border: 1px solid #bfdbfe;
+      background: #eff6ff;
+      color: #1d4ed8;
+      font-size: 11.5px;
+      font-weight: 700;
+    }
+
+    .header-actions {
+      display: inline-flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 9px;
+    }
+
+    /* ---------- Buttons ---------- */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 9px 16px;
+      border-radius: 11px;
+      border: 1px solid var(--line);
+      background: #ffffff;
+      color: #1e293b;
+      font-size: 13.5px;
+      font-weight: 650;
+      cursor: pointer;
+      transition: transform 150ms ease, border-color 150ms ease, background-color 150ms ease, box-shadow 150ms ease, color 150ms ease;
+    }
+
+    .btn:hover {
+      border-color: #93c5fd;
+      background: #f0f7ff;
+      color: #1d4ed8;
+      transform: translateY(-1px);
+    }
+
+    .btn:active { transform: translateY(0); }
+
+    .btn-primary {
+      border-color: transparent;
+      background: var(--brand-gradient);
+      color: #ffffff;
+      box-shadow: 0 8px 20px -6px rgba(37, 99, 235, 0.48);
+    }
+
+    .btn-primary:hover {
+      color: #ffffff;
+      filter: brightness(1.06);
+      box-shadow: 0 12px 24px -6px rgba(37, 99, 235, 0.58);
+    }
+
+    .btn-step-outline {
+      border-color: #c7d2fe;
+      background: #f5f7ff;
+      color: #3730a3;
+    }
+
+    .btn-step-outline:hover {
+      border-color: #818cf8;
+      background: #eef2ff;
+      color: #312e81;
+    }
+
+    .btn-star-header {
+      border-color: #f59e0b;
+      background: linear-gradient(135deg, #fffbeb 0%, #fef08a 100%);
+      color: #78350f;
+      font-weight: 750;
+      box-shadow: 0 6px 16px -6px rgba(245, 158, 11, 0.5);
+    }
+
+    .btn-star-header:hover {
+      border-color: #d97706;
+      background: linear-gradient(135deg, #fef08a 0%, #fde047 100%);
+      color: #451a03;
+    }
+
+    .btn-copy.copied {
+      background: linear-gradient(135deg, #059669 0%, #10b981 100%) !important;
+      border-color: transparent !important;
+      color: #ffffff !important;
+      box-shadow: 0 8px 18px -6px rgba(5, 150, 105, 0.48) !important;
+    }
+
+    .icon {
+      width: 16px;
+      height: 16px;
+      flex-shrink: 0;
+    }
+
+    /* ---------- Main ---------- */
+    .page-main {
+      padding-top: 26px;
+      padding-bottom: 64px;
+    }
+
+    /* ---------- Hero ---------- */
+    .hero {
+      position: relative;
+      overflow: hidden;
+      padding: 30px 34px;
+      border-radius: 24px;
+      border: 1px solid var(--line);
+      background:
+        radial-gradient(36rem 18rem at 92% -10%, rgba(56, 189, 248, 0.18), transparent 60%),
+        radial-gradient(24rem 14rem at 6% 112%, rgba(79, 70, 229, 0.12), transparent 62%),
+        var(--surface);
+      box-shadow: var(--shadow-md);
+    }
+
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 5px 13px;
+      border-radius: 999px;
+      border: 1px solid #bfdbfe;
+      background: #eff6ff;
+      color: #1d4ed8;
+      font-size: 12.5px;
+      font-weight: 700;
+    }
+
+    .hero-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 999px;
+      background: #2563eb;
+      box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.18);
+    }
+
+    .hero h1 {
+      margin: 14px 0 0;
+      font-size: clamp(24px, 3.2vw, 35px);
+      line-height: 1.24;
+      letter-spacing: -0.025em;
+    }
+
+    .hero-story {
+      margin-top: 14px;
+      max-width: 860px;
+      display: grid;
+      gap: 8px;
+      font-size: 15px;
+      line-height: 1.82;
+      color: var(--text-sub);
+    }
+
+    .hero-story p {
+      margin: 0;
+    }
+
+    .hero-story strong {
+      color: var(--text-main);
+    }
+
+    .hero-jump-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+      margin-top: 22px;
+    }
+
+    .step-jump-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      padding: 10px 18px;
+      border-radius: 13px;
+      font-size: 14px;
+      font-weight: 700;
+      transition: transform 150ms ease, box-shadow 150ms ease, filter 150ms ease;
+    }
+
+    .step-jump-chip:hover {
+      transform: translateY(-2px);
+    }
+
+    .step-jump-chip.s1 {
+      background: var(--brand-gradient);
+      color: #ffffff;
+      box-shadow: 0 10px 24px -8px rgba(37, 99, 235, 0.55);
+    }
+
+    .step-jump-chip.s2 {
+      border: 1.5px solid #93c5fd;
+      background: #ffffff;
+      color: #1d4ed8;
+      box-shadow: 0 6px 16px -8px rgba(37, 99, 235, 0.25);
+    }
+
+    .step-jump-chip.s2:hover {
+      background: #eff6ff;
+      border-color: #2563eb;
+    }
+
+    .chip-num {
+      padding: 2px 8px;
+      border-radius: 7px;
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+    }
+
+    .s1 .chip-num {
+      background: rgba(255, 255, 255, 0.22);
+      color: #ffffff;
+    }
+
+    .s2 .chip-num {
+      background: #dbeafe;
+      color: #1d4ed8;
+    }
+
+    /* ---------- Pain-Point Hook Box (Why Resume Projects Fail Screening) ---------- */
+    .truth-hook-section {
+      position: relative;
+      margin-top: 22px;
+      padding: 24px 28px;
+      border-radius: 22px;
+      border: 1.5px solid #c7d9fb;
+      background:
+        radial-gradient(30rem 14rem at 96% 0%, rgba(251, 146, 60, 0.11), transparent 62%),
+        radial-gradient(28rem 14rem at 4% 100%, rgba(37, 99, 235, 0.09), transparent 62%),
+        #ffffff;
+      box-shadow: var(--shadow-md);
+      overflow: hidden;
+    }
+
+    .truth-hook-section::before {
+      content: "";
+      position: absolute;
+      inset: 0 0 auto 0;
+      height: 4px;
+      background: linear-gradient(90deg, #f97316 0%, #ef4444 38%, #2563eb 72%, #10b981 100%);
+    }
+
+    .truth-hook-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 11px;
+      border-radius: 999px;
+      border: 1px solid #fed7aa;
+      background: #fff7ed;
+      color: #c2410c;
+      font-size: 12px;
+      font-weight: 750;
+    }
+
+    .truth-hook-title {
+      margin: 11px 0 0;
+      font-size: clamp(19px, 2.35vw, 24px);
+      font-weight: 850;
+      line-height: 1.32;
+      letter-spacing: -0.02em;
+      color: #0f172a;
+    }
+
+    .truth-hook-lead {
+      margin: 8px 0 0;
+      font-size: 14.5px;
+      line-height: 1.75;
+      color: #334155;
+    }
+
+    .truth-hook-lead strong {
+      color: #0f172a;
+    }
+
+    .truth-compare-grid {
+      margin-top: 16px;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .truth-col {
+      padding: 15px 17px;
+      border-radius: 15px;
+      border: 1.5px solid var(--line);
+    }
+
+    .truth-col.bad {
+      border-color: #fecdd3;
+      background: linear-gradient(180deg, #fff8f8 0%, #fff1f2 100%);
+    }
+
+    .truth-col.good {
+      border-color: #93c5fd;
+      background: linear-gradient(180deg, #f5faff 0%, #eef6ff 100%);
+    }
+
+    .truth-col-head {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      margin: 0 0 10px;
+      font-size: 14.5px;
+      font-weight: 800;
+    }
+
+    .truth-col.bad .truth-col-head {
+      color: #be123c;
+    }
+
+    .truth-col.good .truth-col-head {
+      color: #1d4ed8;
+    }
+
+    .truth-list {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      display: grid;
+      gap: 9px;
+      font-size: 13.5px;
+      line-height: 1.66;
+      color: #334155;
+    }
+
+    .truth-list li {
+      position: relative;
+      padding-left: 16px;
+    }
+
+    .truth-list li::before {
+      content: "•";
+      position: absolute;
+      left: 0;
+      top: 0;
+      font-weight: 900;
+    }
+
+    .truth-col.bad .truth-list li::before {
+      color: #e11d48;
+    }
+
+    .truth-col.good .truth-list li::before {
+      color: #2563eb;
+    }
+
+    .truth-list strong {
+      color: #0f172a;
+    }
+
+    .truth-foot {
+      margin-top: 16px;
+      padding: 13px 16px;
+      border-radius: 14px;
+      border: 1px solid #bfdbfe;
+      background: linear-gradient(135deg, #eff6ff 0%, #f5f3ff 100%);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px 16px;
+    }
+
+    .truth-foot-text {
+      flex: 1 1 420px;
+      margin: 0;
+      font-size: 13.5px;
+      line-height: 1.65;
+      color: #1e293b;
+      font-weight: 600;
+    }
+
+    .truth-foot-text strong {
+      color: #1d4ed8;
+    }
+
+    .truth-foot-actions {
+      display: inline-flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .share-card-section.share-highlight {
+      border-color: #2563eb;
+      box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.16), var(--shadow-md);
+    }
+
+    .share-mobilize-steps {
+      margin-top: 10px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 14px;
+      font-size: 12.5px;
+      font-weight: 650;
+      color: #334155;
+    }
+
+    .share-mobilize-steps span {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .share-step-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 18px;
+      height: 18px;
+      border-radius: 999px;
+      background: #dbeafe;
+      color: #1d4ed8;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 800;
+    }
+
+    @media (max-width: 760px) {
+      .truth-hook-section {
+        padding: 18px 16px;
+      }
+      .truth-compare-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* ---------- CYBERPUNK NEON DOT-MATRIX STAR BANNER ---------- */
+    .cyber-star-wrap {
+      position: relative;
+      margin-top: 24px;
+      padding: 3px;
+      border-radius: 22px;
+      background: linear-gradient(
+        115deg,
+        #facc15 0%,
+        #ff2a85 24%,
+        #00f0ff 50%,
+        #a855f7 76%,
+        #facc15 100%
+      );
+      background-size: 260% 260%;
+      animation: neonBorderFlow 4.2s linear infinite;
+      box-shadow:
+        0 0 28px rgba(0, 240, 255, 0.28),
+        0 0 42px rgba(250, 204, 21, 0.26),
+        0 20px 44px -18px rgba(9, 11, 28, 0.65);
+    }
+
+    .cyber-star-board {
+      position: relative;
+      overflow: hidden;
+      border-radius: 19px;
+      background:
+        radial-gradient(circle at 2px 2px, rgba(56, 189, 248, 0.16) 1.1px, transparent 1.3px),
+        radial-gradient(28rem 16rem at 12% 18%, rgba(250, 204, 21, 0.18), transparent 62%),
+        radial-gradient(28rem 16rem at 88% 85%, rgba(255, 42, 133, 0.22), transparent 62%),
+        radial-gradient(24rem 14rem at 54% 50%, rgba(0, 240, 255, 0.12), transparent 65%),
+        linear-gradient(135deg, #070a17 0%, #0d1328 52%, #130b24 100%);
+      background-size: 7px 7px, 100% 100%, 100% 100%, 100% 100%, 100% 100%;
+    }
+
+    /* Animated scanline beam */
+    .cyber-star-board::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        105deg,
+        transparent 0%,
+        transparent 38%,
+        rgba(255, 255, 255, 0.08) 49%,
+        rgba(0, 240, 255, 0.14) 51%,
+        transparent 62%,
+        transparent 100%
+      );
+      transform: translateX(-100%);
+      animation: scanSweep 3.8s ease-in-out infinite;
+      pointer-events: none;
+    }
+
+    .cyber-marquee-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 8px 22px;
+      border-bottom: 1px solid rgba(56, 189, 248, 0.28);
+      background: rgba(5, 8, 20, 0.72);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      color: #67e8f9;
+      text-transform: uppercase;
+    }
+
+    .led-bulb-group {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .led-bulb {
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      display: inline-block;
+    }
+
+    .led-bulb.yellow {
+      background: #fde047;
+      box-shadow: 0 0 10px #facc15, 0 0 18px #facc15;
+      animation: ledPulse 1.1s steps(2, start) infinite;
+    }
+
+    .led-bulb.cyan {
+      background: #22d3ee;
+      box-shadow: 0 0 10px #06b6d4, 0 0 18px #06b6d4;
+      animation: ledPulse 1.1s steps(2, start) 0.35s infinite;
+    }
+
+    .led-bulb.pink {
+      background: #ff2a85;
+      box-shadow: 0 0 10px #ff2a85, 0 0 18px #ff2a85;
+      animation: ledPulse 1.1s steps(2, start) 0.7s infinite;
+    }
+
+    .cyber-marquee-tag {
+      padding: 2px 10px;
+      border-radius: 4px;
+      border: 1px solid rgba(250, 204, 21, 0.65);
+      background: rgba(250, 204, 21, 0.14);
+      color: #fde047;
+      text-shadow: 0 0 8px rgba(250, 204, 21, 0.8);
+    }
+
+    .cyber-star-content {
+      position: relative;
+      z-index: 1;
+      padding: 24px 28px 26px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .cyber-star-left {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      flex: 1 1 560px;
+      min-width: 0;
+    }
+
+    .cyber-star-emblem {
+      position: relative;
+      width: 64px;
+      height: 64px;
+      border-radius: 16px;
+      flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 32px;
+      color: #18181b;
+      background: linear-gradient(135deg, #fef08a 0%, #facc15 55%, #f59e0b 100%);
+      border: 2px solid #fffbeb;
+      box-shadow:
+        0 0 22px rgba(250, 204, 21, 0.85),
+        0 0 46px rgba(245, 158, 11, 0.45);
+      animation: starBounce 2.2s ease-in-out infinite;
+    }
+
+    /* LED pixel dot-matrix headline */
+    .cyber-led-headline {
+      margin: 0;
+      font-size: clamp(19px, 2.3vw, 25px);
+      font-weight: 900;
+      line-height: 1.38;
+      letter-spacing: 0.04em;
+      color: #fef08a;
+      text-shadow:
+        0 0 10px rgba(250, 204, 21, 0.85),
+        0 0 24px rgba(245, 158, 11, 0.55),
+        0 0 38px rgba(255, 42, 133, 0.35);
+      -webkit-mask-image: radial-gradient(circle, #000000 66%, rgba(0, 0, 0, 0.36) 84%);
+      mask-image: radial-gradient(circle, #000000 66%, rgba(0, 0, 0, 0.36) 84%);
+      -webkit-mask-size: 3px 3px;
+      mask-size: 3px 3px;
+    }
+
+    .cyber-led-sub {
+      margin: 8px 0 0;
+      font-size: 15px;
+      font-weight: 600;
+      line-height: 1.65;
+      color: #e0f2fe;
+      text-shadow: 0 0 12px rgba(56, 189, 248, 0.45);
+    }
+
+    .cyber-led-sub strong {
+      color: #67e8f9;
+      text-shadow: 0 0 10px rgba(34, 211, 238, 0.7);
+    }
+
+    .cyber-star-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+      flex-shrink: 0;
+    }
+
+    .btn-neon-star {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      padding: 14px 26px;
+      border-radius: 14px;
+      border: 2px solid #fef08a;
+      background: linear-gradient(135deg, #fde047 0%, #f59e0b 52%, #ff2a85 100%);
+      background-size: 180% 180%;
+      color: #090b16;
+      font-size: 16px;
+      font-weight: 900;
+      letter-spacing: 0.03em;
+      cursor: pointer;
+      box-shadow:
+        0 0 20px rgba(250, 204, 21, 0.78),
+        0 0 38px rgba(255, 42, 133, 0.45);
+      animation: btnGlowPulse 2s ease-in-out infinite;
+      transition: transform 150ms ease, filter 150ms ease;
+    }
+
+    .btn-neon-star:hover {
+      transform: translateY(-2px) scale(1.03);
+      filter: brightness(1.08);
+    }
+
+    .btn-neon-fork {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 13px 18px;
+      border-radius: 14px;
+      border: 1.5px solid rgba(34, 211, 238, 0.75);
+      background: rgba(6, 182, 212, 0.14);
+      color: #67e8f9;
+      font-size: 14px;
+      font-weight: 750;
+      box-shadow: 0 0 16px rgba(6, 182, 212, 0.28);
+      transition: all 150ms ease;
+    }
+
+    .btn-neon-fork:hover {
+      background: rgba(6, 182, 212, 0.28);
+      color: #ffffff;
+      transform: translateY(-2px);
+      box-shadow: 0 0 24px rgba(34, 211, 238, 0.52);
+    }
+
+    /* ---------- Horizontal 3-Step Usage Flow (Main Page) ---------- */
+    .workflow-section {
+      margin-top: 28px;
+    }
+
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .section-head h2 {
+      margin: 0;
+      font-size: 20px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--text-main);
+    }
+
+    .section-head p {
+      margin: 0;
+      font-size: 13.5px;
+      color: var(--text-muted);
+    }
+
+    .horizontal-steps {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .h-step-card {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      padding: 20px 22px;
+      border-radius: 18px;
+      border: 1.5px solid var(--line);
+      background: var(--surface);
+      box-shadow: var(--shadow-sm);
+      transition: transform 160ms ease, border-color 160ms ease, box-shadow 160ms ease;
+    }
+
+    .h-step-card:hover {
+      transform: translateY(-2px);
+      border-color: #93c5fd;
+      box-shadow: var(--shadow-md);
+    }
+
+    /* Horizontal arrow connector between cards on desktop */
+    .h-step-card:not(:last-child)::after {
+      content: "→";
+      position: absolute;
+      right: -15px;
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 2;
+      width: 24px;
+      height: 24px;
+      border-radius: 999px;
+      border: 1px solid #bfdbfe;
+      background: #ffffff;
+      color: #2563eb;
+      font-size: 13px;
+      font-weight: 900;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 3px 8px rgba(37, 99, 235, 0.16);
+    }
+
+    .h-step-top {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .h-step-badge {
+      padding: 4px 11px;
+      border-radius: 9px;
+      background: var(--brand-gradient);
+      color: #ffffff;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+    }
+
+    .h-step-label {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: #2563eb;
+    }
+
+    .h-step-card h3 {
+      margin: 0;
+      font-size: 15.5px;
+      font-weight: 750;
+      color: var(--text-main);
+    }
+
+    .h-step-card p {
+      margin: 8px 0 0;
+      font-size: 13.5px;
+      line-height: 1.76;
+      color: var(--text-sub);
+    }
+
+    .h-step-card strong {
+      color: #1e3a8a;
+    }
+
+    /* ---------- Two Separated Copy Windows: Step 01 (Prompt) -> Step 02 (Resume) ---------- */
+    .windows-grid {
+      margin-top: 24px;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 22px;
+      align-items: stretch;
+    }
+
+    .copy-window {
+      scroll-margin-top: 84px;
+      display: flex;
+      flex-direction: column;
+      border-radius: 22px;
+      border: 1.5px solid var(--line);
+      background: var(--surface-solid);
+      box-shadow: var(--shadow-md);
+      overflow: hidden;
+      transition: border-color 220ms ease, box-shadow 220ms ease;
+    }
+
+    .copy-window:hover {
+      border-color: #93c5fd;
+    }
+
+    .copy-window.focused {
+      border-color: #2563eb;
+      box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.15), var(--shadow-md);
+    }
+
+    .window-chrome {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 16px 20px;
+      border-bottom: 1px solid var(--line);
+      background: linear-gradient(180deg, #fafcff 0%, #f2f7ff 100%);
+    }
+
+    .window-title-group {
+      display: flex;
+      align-items: center;
+      gap: 13px;
+      min-width: 0;
+    }
+
+    /* Clean numeric Step badge (no robot/memo emoji) */
+    .step-num-badge {
+      width: 42px;
+      height: 42px;
+      border-radius: 13px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      font-family: var(--font-mono);
+      font-size: 16px;
+      font-weight: 900;
+      letter-spacing: -0.02em;
+      color: #ffffff;
+    }
+
+    .step-num-badge.step1 {
+      background: linear-gradient(135deg, #4f46e5 0%, #2563eb 100%);
+      box-shadow: 0 8px 18px -6px rgba(79, 70, 229, 0.55);
+    }
+
+    .step-num-badge.step2 {
+      background: linear-gradient(135deg, #2563eb 0%, #0ea5e9 100%);
+      box-shadow: 0 8px 18px -6px rgba(14, 165, 233, 0.55);
+    }
+
+    .step-kicker {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: #4f46e5;
+    }
+
+    .step-kicker.s2 {
+      color: #0284c7;
+    }
+
+    .window-title {
+      margin: 1px 0 0;
+      font-size: 18.5px;
+      font-weight: 800;
+      letter-spacing: -0.015em;
+      color: var(--text-main);
+    }
+
+    .window-subbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 11px 20px;
+      border-bottom: 1px solid #eef3fc;
+      background: #fcfdff;
+      font-size: 12.5px;
+      color: var(--text-muted);
+    }
+
+    .segment {
+      display: inline-flex;
+      padding: 3px;
+      border-radius: 9px;
+      border: 1px solid var(--line);
+      background: #eef4ff;
+    }
+
+    .segment-btn {
+      padding: 4px 11px;
+      border: 0;
+      border-radius: 6px;
+      background: transparent;
+      color: var(--text-sub);
+      font-size: 12px;
+      font-weight: 650;
+      cursor: pointer;
+      transition: all 140ms ease;
+    }
+
+    .segment-btn.active {
+      background: #ffffff;
+      color: var(--primary);
+      box-shadow: 0 1px 4px rgba(15, 23, 42, 0.08);
+    }
+
+    .window-body {
+      flex: 1;
+      padding: 20px 22px;
+      background: #ffffff;
+    }
+
+    .copy-surface {
+      height: 100%;
+      padding: 20px 22px;
+      border-radius: 15px;
+      border: 1px solid #dbe7fb;
+      background: #f8fbff;
+    }
+
+    .resume-doc {
+      font-size: 14px;
+      line-height: 1.84;
+      color: #1e293b;
+    }
+
+    .resume-doc h3 {
+      margin: 0 0 10px;
+      padding-bottom: 9px;
+      border-bottom: 1.5px solid #dce6f7;
+      font-size: 16.5px;
+      font-weight: 750;
+      color: #0f172a;
+    }
+
+    .resume-doc p { margin: 0 0 10px; }
+    .resume-doc ul { margin: 12px 0 0; padding-left: 19px; }
+    .resume-doc li { margin-bottom: 10px; }
+    .resume-doc li:last-child { margin-bottom: 0; }
+
+    .xx-pill {
+      display: inline-block;
+      padding: 0 5px;
+      border-radius: 5px;
+      background: #fef3c7;
+      color: #92400e;
+      font-weight: 750;
+    }
+
+    .raw-pre,
+    .prompt-pre {
+      margin: 0;
+      font-family: var(--font-mono);
+      font-size: 13px;
+      line-height: 1.8;
+      color: #0f172a;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+
+    .window-footer {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 13px 20px;
+      border-top: 1px solid var(--line);
+      background: #fafcff;
+      font-size: 12.5px;
+      color: var(--text-muted);
+    }
+
+    /* ---------- Opening Star-Appeal Modal (Heartfelt + Neon Header) ---------- */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      background: rgba(7, 10, 23, 0.68);
+      backdrop-filter: blur(7px);
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+      animation: fadeIn 180ms ease-out;
+    }
+
+    .modal-shell {
+      width: min(590px, 100%);
+      max-height: min(90vh, 760px);
+      padding: 3px;
+      border-radius: 24px;
+      background: linear-gradient(125deg, #facc15 0%, #ff2a85 32%, #00f0ff 68%, #facc15 100%);
+      background-size: 240% 240%;
+      animation: neonBorderFlow 4s linear infinite, modalPop 240ms cubic-bezier(0.21, 1.02, 0.73, 1);
+      box-shadow:
+        0 0 36px rgba(250, 204, 21, 0.34),
+        0 0 46px rgba(0, 240, 255, 0.22),
+        var(--shadow-lg);
+    }
+
+    .modal-dialog {
+      display: flex;
+      flex-direction: column;
+      max-height: calc(min(90vh, 760px) - 6px);
+      overflow: hidden;
+      border-radius: 21px;
+      background: #ffffff;
+    }
+
+    .modal-neon-header {
+      position: relative;
+      padding: 22px 24px 20px;
+      background:
+        radial-gradient(circle at 2px 2px, rgba(56, 189, 248, 0.16) 1px, transparent 1.2px),
+        radial-gradient(24rem 12rem at 85% 20%, rgba(255, 42, 133, 0.22), transparent 60%),
+        linear-gradient(135deg, #070a17 0%, #101730 58%, #160c29 100%);
+      background-size: 6px 6px, 100% 100%, 100% 100%;
+      color: #ffffff;
+    }
+
+    .modal-head-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .modal-led-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 4px 12px;
+      border-radius: 999px;
+      border: 1px solid rgba(250, 204, 21, 0.65);
+      background: rgba(250, 204, 21, 0.14);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      color: #fde047;
+      text-shadow: 0 0 8px rgba(250, 204, 21, 0.75);
+    }
+
+    .modal-close {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      background: rgba(255, 255, 255, 0.08);
+      color: #e2e8f0;
+      font-size: 20px;
+      line-height: 1;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 140ms ease;
+    }
+
+    .modal-close:hover {
+      background: rgba(255, 255, 255, 0.2);
+      color: #ffffff;
+    }
+
+    .modal-title-row {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .modal-star-icon {
+      width: 52px;
+      height: 52px;
+      border-radius: 15px;
+      flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 28px;
+      background: linear-gradient(135deg, #fef08a 0%, #facc15 55%, #f59e0b 100%);
+      color: #18181b;
+      box-shadow: 0 0 22px rgba(250, 204, 21, 0.8);
+      animation: starBounce 2.2s ease-in-out infinite;
+    }
+
+    .modal-title {
+      margin: 0;
+      font-size: 22px;
+      font-weight: 900;
+      line-height: 1.3;
+      color: #fef08a;
+      text-shadow:
+        0 0 10px rgba(250, 204, 21, 0.75),
+        0 0 22px rgba(245, 158, 11, 0.45);
+    }
+
+    .modal-subtitle {
+      margin: 4px 0 0;
+      font-size: 13.5px;
+      color: #bae6fd;
+    }
+
+    .modal-body {
+      padding: 18px 24px 14px;
+      overflow-y: auto;
+    }
+
+    .modal-greeting {
+      margin: 0 0 10px;
+      font-size: 16px;
+      font-weight: 800;
+      line-height: 1.4;
+      color: #0f172a;
+    }
+
+    .modal-greeting strong {
+      color: #1e3a8a;
+    }
+
+    .modal-body .star-milestone-card {
+      margin-top: 0;
+    }
+
+    .heart-letter-box {
+      margin-top: 12px;
+      padding: 13px 16px;
+      border-radius: 14px;
+      border: 1.5px solid #dbe7fb;
+      background: linear-gradient(180deg, #f8fbff 0%, #f3f7ff 100%);
+      display: grid;
+      gap: 9px;
+      font-size: 13.5px;
+      line-height: 1.65;
+      color: #1e293b;
+    }
+
+    .heart-letter-box p {
+      margin: 0;
+    }
+
+    .heart-letter-box strong {
+      color: #1e3a8a;
+    }
+
+    .star-plea-highlight {
+      padding: 10px 13px;
+      border-radius: 11px;
+      border: 1.5px solid #fcd34d;
+      background: linear-gradient(135deg, #fffdf4 0%, #fef9c3 100%);
+      color: #78350f;
+      font-size: 13.5px;
+      font-weight: 700;
+      line-height: 1.6;
+    }
+
+    .wish-line {
+      margin: 10px 0 0;
+      text-align: center;
+      font-size: 13.5px;
+      font-weight: 650;
+      line-height: 1.6;
+      color: #2563eb;
+    }
+
+    .modal-footer {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 16px 24px 18px;
+      border-top: 1px solid #eaf0fb;
+      background: #fafcff;
+    }
+
+    .modal-btn-star {
+      min-width: 248px;
+      padding: 12px 26px;
+      font-size: 15.5px;
+    }
+
+    /* ---------- Live Star Achievement Track (Game Pass Style) ---------- */
+    .star-milestone-card {
+      margin-top: 14px;
+      padding: 15px 16px 14px;
+      border: 1.5px solid #93c5fd;
+      border-radius: 16px;
+      background: linear-gradient(180deg, #f8fbff 0%, #eff6ff 100%);
+      box-shadow: 0 8px 20px -14px rgba(37, 99, 235, 0.35);
+    }
+
+    .star-milestone-card.dark {
+      margin: 0 24px 22px;
+      padding: 20px 22px 18px;
+      border: 1.5px solid rgba(250, 204, 21, 0.45);
+      background: linear-gradient(180deg, rgba(15, 23, 42, 0.92) 0%, rgba(17, 24, 39, 0.96) 100%);
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.08),
+        0 12px 30px -16px rgba(250, 204, 21, 0.3);
+    }
+
+    .star-milestone-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px 12px;
+      line-height: 1.4;
+      color: #0f172a;
+    }
+
+    .star-milestone-card.dark .star-milestone-top {
+      color: #f8fafc;
+    }
+
+    .star-count-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 13px;
+      border-radius: 999px;
+      background: linear-gradient(180deg, #fef08a 0%, #facc15 100%);
+      border: 1.5px solid #ca8a04;
+      color: #422006;
+      font-weight: 800;
+      font-size: 14px;
+      letter-spacing: 0.01em;
+      white-space: nowrap;
+      box-shadow: 0 2px 8px rgba(250, 204, 21, 0.35);
+    }
+
+    .star-milestone-card.dark .star-count-pill {
+      background: linear-gradient(90deg, rgba(250, 204, 21, 0.25) 0%, rgba(245, 158, 11, 0.22) 100%);
+      border-color: rgba(250, 204, 21, 0.85);
+      color: #fde047;
+      font-size: 15.5px;
+      padding: 6px 15px;
+      box-shadow: 0 0 18px rgba(250, 204, 21, 0.22);
+    }
+
+    .star-milestone-goal {
+      font-size: 13.5px;
+      font-weight: 800;
+      color: #1d4ed8;
+    }
+
+    .star-milestone-card.dark .star-milestone-goal {
+      font-size: 15.5px;
+      color: #7dd3fc;
+    }
+
+    .star-track-wrap {
+      position: relative;
+      margin: 22px 0 16px;
+      padding: 0 2px;
+    }
+
+    .star-progress-track {
+      position: relative;
+      height: 14px;
+      border-radius: 999px;
+      background: #dbeafe;
+      border: 1px solid #bfdbfe;
+      overflow: hidden;
+    }
+
+    .star-milestone-card.dark .star-progress-track {
+      height: 16px;
+      background: rgba(148, 163, 184, 0.22);
+      border-color: rgba(148, 163, 184, 0.32);
+    }
+
+    .star-progress-fill {
+      position: relative;
+      height: 100%;
+      width: 14%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #facc15 0%, #fb923c 45%, #ec4899 78%, #38bdf8 100%);
+      box-shadow: 0 0 14px rgba(250, 204, 21, 0.55);
+      transition: width 650ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .star-track-nodes {
+      position: absolute;
+      inset: 50% 0 auto 0;
+      transform: translateY(-50%);
+      pointer-events: none;
+    }
+
+    .star-track-node {
+      position: absolute;
+      top: 50%;
+      transform: translate(-50%, -50%);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 34px;
+      height: 26px;
+      padding: 0 6px;
+      border-radius: 999px;
+      border: 2px solid #94a3b8;
+      background: #ffffff;
+      color: #475569;
+      font-size: 11px;
+      font-weight: 800;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.14);
+      white-space: nowrap;
+    }
+
+    .star-milestone-card.dark .star-track-node {
+      min-width: 40px;
+      height: 28px;
+      background: #0f172a;
+      border-color: #475569;
+      color: #cbd5e1;
+      font-size: 12px;
+    }
+
+    .star-track-node.unlocked {
+      border-color: #16a34a;
+      background: #22c55e;
+      color: #ffffff;
+      box-shadow: 0 0 12px rgba(34, 197, 94, 0.55);
+    }
+
+    .star-track-node.next {
+      border-color: #f59e0b;
+      background: linear-gradient(180deg, #fef08a 0%, #facc15 100%);
+      color: #422006;
+      animation: nodePulse 1.8s ease-in-out infinite;
+    }
+
+    @keyframes nodePulse {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(250, 204, 21, 0.65); }
+      50% { box-shadow: 0 0 0 7px rgba(250, 204, 21, 0); }
+    }
+
+    .star-reward-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 9px;
+      margin-top: 8px;
+    }
+
+    .star-reward-item {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      padding: 10px 10px 11px;
+      border-radius: 12px;
+      border: 1.5px solid #e2e8f0;
+      background: #ffffff;
+      transition: transform 160ms ease, border-color 160ms ease, box-shadow 160ms ease;
+    }
+
+    .star-milestone-card.dark .star-reward-item {
+      padding: 12px 12px 13px;
+      border-color: rgba(148, 163, 184, 0.25);
+      background: rgba(30, 41, 59, 0.72);
+    }
+
+    .star-reward-item.unlocked {
+      border-color: #22c55e;
+      background: linear-gradient(180deg, #f0fdf4 0%, #dcfce7 100%);
+    }
+
+    .star-milestone-card.dark .star-reward-item.unlocked {
+      border-color: #4ade80;
+      background: linear-gradient(180deg, rgba(20, 83, 45, 0.65) 0%, rgba(22, 101, 52, 0.45) 100%);
+    }
+
+    .star-reward-item.next {
+      border-color: #f59e0b;
+      background: linear-gradient(180deg, #fefce8 0%, #fef3c7 100%);
+      box-shadow: 0 6px 16px -10px rgba(245, 158, 11, 0.55);
+      transform: translateY(-2px);
+    }
+
+    .star-milestone-card.dark .star-reward-item.next {
+      border-color: #facc15;
+      background: linear-gradient(180deg, rgba(113, 63, 18, 0.52) 0%, rgba(69, 26, 3, 0.46) 100%);
+      box-shadow: 0 0 22px -6px rgba(250, 204, 21, 0.45);
+    }
+
+    .star-reward-badge {
+      display: inline-flex;
+      align-items: center;
+      align-self: flex-start;
+      gap: 4px;
+      padding: 2px 7px;
+      border-radius: 6px;
+      font-size: 11px;
+      font-weight: 800;
+      background: #f1f5f9;
+      color: #64748b;
+    }
+
+    .star-milestone-card.dark .star-reward-badge {
+      background: rgba(148, 163, 184, 0.16);
+      color: #cbd5e1;
+      font-size: 11.5px;
+    }
+
+    .star-reward-item.unlocked .star-reward-badge {
+      background: #16a34a;
+      color: #ffffff;
+    }
+
+    .star-reward-item.next .star-reward-badge {
+      background: #f59e0b;
+      color: #111827;
+    }
+
+    .star-reward-target {
+      font-size: 15px;
+      font-weight: 900;
+      color: #0f172a;
+      letter-spacing: -0.01em;
+    }
+
+    .star-milestone-card.dark .star-reward-target {
+      font-size: 17px;
+      color: #fde047;
+    }
+
+    .star-reward-title {
+      font-size: 12.5px;
+      font-weight: 700;
+      line-height: 1.4;
+      color: #334155;
+    }
+
+    .star-milestone-card.dark .star-reward-title {
+      font-size: 14px;
+      color: #f8fafc;
+    }
+
+    .star-milestone-note {
+      margin: 10px 0 0;
+      font-size: 12.5px;
+      font-weight: 600;
+      line-height: 1.5;
+      color: #475569;
+      text-align: center;
+    }
+
+    .star-milestone-card.dark .star-milestone-note {
+      font-size: 13.5px;
+      color: #cbd5e1;
+    }
+
+    .modal-mobile-tip {
+      display: none;
+      width: 100%;
+      padding: 7px 11px;
+      border-radius: 9px;
+      border: 1px solid #fcd34d;
+      background: #fffbeb;
+      color: #92400e;
+      font-size: 12px;
+      line-height: 1.45;
+      text-align: center;
+    }
+
+    .modal-mobile-tip.show {
+      display: block;
+    }
+
+    .modal-btn-copy-link {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 7px 14px;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      background: #ffffff;
+      color: #334155;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: border-color 140ms ease, background-color 140ms ease, color 140ms ease;
+    }
+
+    .modal-btn-copy-link:hover {
+      border-color: #2563eb;
+      background: #eff6ff;
+      color: #1d4ed8;
+    }
+
+    /* ---------- Copy-Success Star Nudge ---------- */
+    .copy-nudge {
+      position: fixed;
+      left: 50%;
+      bottom: 20px;
+      z-index: 90;
+      width: min(500px, calc(100% - 24px));
+      padding: 14px 16px;
+      border: 1.5px solid #0f172a;
+      border-radius: 16px;
+      background: linear-gradient(135deg, #0b1120 0%, #172554 100%);
+      color: #f8fafc;
+      box-shadow:
+        0 20px 44px -12px rgba(2, 6, 23, 0.58),
+        0 0 0 1px rgba(250, 204, 21, 0.28);
+      transform: translate(-50%, 24px);
+      opacity: 0;
+      pointer-events: none;
+      transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1), opacity 200ms ease;
+    }
+
+    .copy-nudge.show {
+      transform: translate(-50%, 0);
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .copy-nudge-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .copy-nudge-title {
+      margin: 0;
+      font-size: 13.5px;
+      font-weight: 700;
+      line-height: 1.45;
+      color: #fde047;
+    }
+
+    .copy-nudge-desc {
+      margin: 3px 0 0;
+      font-size: 12.5px;
+      line-height: 1.5;
+      color: #e2e8f0;
+    }
+
+    .copy-nudge-close {
+      flex-shrink: 0;
+      width: 26px;
+      height: 26px;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      border-radius: 7px;
+      background: rgba(255, 255, 255, 0.08);
+      color: #f8fafc;
+      font-size: 16px;
+      line-height: 1;
+      cursor: pointer;
+    }
+
+    .copy-nudge-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin-top: 11px;
+    }
+
+    .copy-nudge-star {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      padding: 8px 14px;
+      border-radius: 10px;
+      background: linear-gradient(90deg, #facc15 0%, #f59e0b 100%);
+      color: #111827;
+      font-size: 13px;
+      font-weight: 800;
+      text-decoration: none;
+    }
+
+    .copy-nudge-copy {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 8px 12px;
+      border: 1px solid rgba(226, 232, 240, 0.36);
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.08);
+      color: #f1f5f9;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    /* ---------- Footer ---------- */
+    .site-footer {
+      margin-top: 38px;
+      padding-top: 20px;
+      border-top: 1px solid var(--line);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    .site-footer a {
+      color: var(--primary);
+      font-weight: 650;
+    }
+
+    .site-footer a:hover {
+      text-decoration: underline;
+    }
+
+    /* ---------- Toast ---------- */
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 26px;
+      z-index: 120;
+      transform: translateX(-50%) translateY(14px);
+      opacity: 0;
+      pointer-events: none;
+      padding: 10px 20px;
+      border-radius: 999px;
+      background: #0f172a;
+      color: #ffffff;
+      font-size: 13.5px;
+      font-weight: 650;
+      box-shadow: 0 14px 30px -8px rgba(15, 23, 42, 0.45);
+      transition: opacity 180ms ease, transform 180ms ease;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* ---------- Animations ---------- */
+    @keyframes neonBorderFlow {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    @keyframes scanSweep {
+      0% { transform: translateX(-110%); }
+      55%, 100% { transform: translateX(120%); }
+    }
+
+    @keyframes ledPulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.32; transform: scale(0.84); }
+    }
+
+    @keyframes starBounce {
+      0%, 100% { transform: translateY(0) rotate(0deg); }
+      50% { transform: translateY(-4px) rotate(6deg); }
+    }
+
+    @keyframes btnGlowPulse {
+      0%, 100% {
+        box-shadow: 0 0 18px rgba(250, 204, 21, 0.78), 0 0 34px rgba(255, 42, 133, 0.42);
+      }
+      50% {
+        box-shadow: 0 0 28px rgba(250, 204, 21, 1), 0 0 50px rgba(0, 240, 255, 0.62);
+      }
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    @keyframes modalPop {
+      from { opacity: 0; transform: translateY(12px) scale(0.97); }
+      to { opacity: 1; transform: none; }
+    }
+
+    /* ---------- Responsive ---------- */
+    @media (max-width: 1020px) {
+      .horizontal-steps {
+        grid-template-columns: 1fr;
+      }
+
+      .h-step-card:not(:last-child)::after {
+        content: "↓";
+        right: auto;
+        left: 50%;
+        top: auto;
+        bottom: -15px;
+        transform: translateX(-50%);
+      }
+
+      .windows-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .hero { padding: 22px 18px; }
+      .cyber-star-content { padding: 20px 18px; }
+      .star-milestone-card.dark { margin: 0 14px 16px; padding: 15px 14px 14px; }
+      .star-reward-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+      .star-reward-target { font-size: 15.5px; }
+      .star-milestone-card.dark .star-reward-target { font-size: 16px; }
+      .star-reward-title { font-size: 13px; }
+      .star-milestone-card.dark .star-reward-title { font-size: 13px; }
+      .star-milestone-goal { font-size: 13px; }
+      .star-milestone-card.dark .star-milestone-goal { font-size: 13.5px; }
+      .cyber-star-emblem { width: 52px; height: 52px; font-size: 26px; }
+      .window-chrome,
+      .window-body,
+      .window-footer,
+      .window-subbar { padding-inline: 15px; }
+      .copy-surface { padding: 15px; }
+      .modal-backdrop { padding: 10px; }
+      .modal-shell { max-height: calc(100dvh - 20px); border-radius: 20px; }
+      .modal-dialog { max-height: calc(100dvh - 26px); border-radius: 17px; }
+      .modal-neon-header { padding: 12px 14px 10px; }
+      .modal-head-top { margin-bottom: 8px; }
+      .modal-led-pill { font-size: 10px; padding: 3px 9px; letter-spacing: 0.08em; }
+      .modal-close { width: 30px; height: 30px; font-size: 18px; }
+      .modal-title { font-size: 17px; }
+      .modal-subtitle { font-size: 12px; margin-top: 2px; }
+      .modal-star-icon { width: 38px; height: 38px; font-size: 19px; border-radius: 12px; }
+      .modal-body { padding: 12px 14px 10px; overflow-y: auto; -webkit-overflow-scrolling: touch; }
+      .modal-greeting { margin-bottom: 8px; font-size: 14.5px; }
+      .modal-body .star-milestone-card { padding: 11px 11px 10px; border-radius: 13px; }
+      .modal-body .star-milestone-top { gap: 5px 8px; }
+      .modal-body .star-count-pill { font-size: 12px; padding: 3px 10px; }
+      .modal-body .star-milestone-goal { font-size: 12px; }
+      .modal-body .star-track-wrap { margin: 16px 8px 12px; padding: 0; }
+      .modal-body .star-progress-track { height: 11px; }
+      .modal-body .star-track-node { min-width: 30px; height: 22px; font-size: 10px; }
+      .modal-body .star-reward-grid { gap: 6px; margin-top: 6px; }
+      .modal-body .star-reward-item { padding: 7px 8px 8px; gap: 2px; border-radius: 10px; }
+      .modal-body .star-reward-badge { font-size: 10px; padding: 1px 6px; }
+      .modal-body .star-reward-target { font-size: 13.5px; }
+      .modal-body .star-reward-title { font-size: 11.5px; line-height: 1.3; }
+      .modal-body .star-milestone-note { margin-top: 7px; font-size: 11.5px; line-height: 1.4; }
+      .heart-letter-box { margin-top: 10px; padding: 10px 12px; gap: 7px; font-size: 12.5px; line-height: 1.55; }
+      .star-plea-highlight { padding: 8px 10px; font-size: 12.5px; line-height: 1.5; }
+      .wish-line { margin-top: 8px; font-size: 12px; line-height: 1.45; }
+      .modal-footer { padding: 10px 14px 12px; gap: 7px; }
+      .modal-mobile-tip { padding: 5px 9px; font-size: 11px; line-height: 1.35; }
+      .modal-btn-star { width: 100%; min-width: 0; padding: 10px 16px; font-size: 14px; }
+      .modal-btn-copy-link { width: 100%; padding: 6px 12px; font-size: 12px; }
+      .copy-nudge { bottom: max(12px, env(safe-area-inset-bottom)); padding: 13px 14px; }
+      .copy-nudge-star, .copy-nudge-copy { flex: 1 1 auto; }
+    }
+
+    /* ---------- S-Curve 8-Stage Pixel Snake Route ---------- */
+    .px-route-scroll {
+      overflow-x: auto;
+      padding: 10px 18px 6px 4px;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .px-snake {
+      display: flex;
+      flex-direction: column;
+      min-width: 300px;
+    }
+
+    .px-snake-row {
+      position: relative;
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 4px;
+    }
+
+    .px-snake-row.row-bottom {
+      margin-top: 14px;
+    }
+
+    /* Row 1 rail: from LV.1 center (12.5%) straight out to right U-turn */
+    .px-snake-row.row-top .px-route-rail {
+      position: absolute;
+      left: 12.5%;
+      right: -2px;
+      top: 33px;
+      height: 6px;
+      border-radius: 4px 0 0 4px;
+      background: rgba(148, 163, 184, 0.28);
+      overflow: hidden;
+      pointer-events: none;
+    }
+
+    /* Row 2 rail: from LV.8 center (12.5%) straight out to right U-turn */
+    .px-snake-row.row-bottom .px-route-rail {
+      position: absolute;
+      left: 12.5%;
+      right: -2px;
+      top: 27px;
+      height: 5px;
+      border-radius: 4px 0 0 4px;
+      background: rgba(148, 163, 184, 0.22);
+      overflow: hidden;
+      pointer-events: none;
+    }
+
+    .px-snake.light .px-route-rail {
+      background: #e2e8f0;
+    }
+
+    /* Exact pixel-aligned Right U-turn S-Curve connecting Row 1 rail (y=36) to Row 2 rail (y=H1+14+30) */
+    .px-s-uturn {
+      position: absolute;
+      top: 34px;
+      right: -16px;
+      width: 18px;
+      height: calc(100% + 10px);
+      border: 4px solid rgba(148, 163, 184, 0.34);
+      border-left: 0;
+      border-radius: 0 18px 18px 0;
+      pointer-events: none;
+    }
+
+    .px-snake.light .px-s-uturn {
+      border-color: #cbd5e1;
+    }
+
+    .px-s-uturn.active {
+      border-color: #4ade80;
+    }
+
+    .px-route-fill {
+      height: 100%;
+      width: 24%;
+      background: repeating-linear-gradient(
+        90deg,
+        #facc15 0px,
+        #facc15 10px,
+        #4ade80 10px,
+        #4ade80 20px
+      );
+      transition: width 460ms ease;
+    }
+
+    .px-route-fill.rtl {
+      margin-left: auto;
+    }
+
+    .px-route-node {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 5px;
+      padding: 0 2px 4px;
+      border: 0;
+      border-radius: 10px;
+      background: transparent;
+      color: #e2e8f0;
+      cursor: pointer;
+      text-align: center;
+      font-family: var(--font-mono), var(--font-sans);
+      transition: transform 130ms ease, background-color 130ms ease;
+    }
+
+    /* Row 2 nodes: slightly smaller & tighter so 8 stages stay compact */
+    .px-route-node.compact {
+      gap: 4px;
+      opacity: 0.92;
+    }
+
+    .px-route-node:hover {
+      background: rgba(255, 255, 255, 0.06);
+      transform: translateY(-2px);
+      opacity: 1;
+    }
+
+    .px-snake.light .px-route-node {
+      color: #334155;
+    }
+
+    .px-snake.light .px-route-node:hover,
+    .px-snake.light .px-route-node.selected {
+      background: #f1f5f9;
+      opacity: 1;
+    }
+
+    .px-route-node.locked-shake {
+      animation: pxLockShake 300ms steps(4, end);
+    }
+
+    @keyframes pxLockShake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-4px); }
+      50% { transform: translateX(4px); }
+      75% { transform: translateX(-2px); }
+    }
+
+    .px-node-top {
+      height: 16px;
+      line-height: 16px;
+      font-size: 11px;
+      font-weight: 800;
+      color: #94a3b8;
+      white-space: nowrap;
+    }
+
+    .px-route-node.compact .px-node-top {
+      height: 14px;
+      line-height: 14px;
+      font-size: 10px;
+    }
+
+    .px-route-node.unlocked .px-node-top { color: #86efac; }
+    .px-snake.light .px-route-node.unlocked .px-node-top { color: #166534; }
+    .px-route-node.next .px-node-top { color: #fde047; }
+    .px-snake.light .px-route-node.next .px-node-top { color: #b45309; }
+
+    .px-node-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 30px;
+      height: 30px;
+      border: 2px solid #475569;
+      border-radius: 8px;
+      background: #1e293b;
+      box-shadow: 2px 2px 0 rgba(2, 6, 23, 0.7);
+    }
+
+    .px-route-node.compact .px-node-badge {
+      width: 24px;
+      height: 24px;
+      border-radius: 7px;
+    }
+
+    .px-snake.light .px-node-badge {
+      border-color: #94a3b8;
+      background: #f8fafc;
+      box-shadow: 2px 2px 0 #cbd5e1;
+    }
+
+    .px-route-node.unlocked .px-node-badge {
+      border-color: #16a34a;
+      background: #22c55e;
+      box-shadow: 2px 2px 0 #052e16, 0 0 12px rgba(74, 222, 128, 0.45);
+    }
+
+    .px-route-node.next .px-node-badge {
+      border-color: #d97706;
+      background: #fde047;
+      box-shadow: 2px 2px 0 #451a03;
+    }
+
+    .px-node-icon {
+      width: 17px;
+      height: 17px;
+      shape-rendering: crispEdges;
+    }
+
+    .px-route-node.compact .px-node-icon {
+      width: 13px;
+      height: 13px;
+    }
+
+    /* Special Gift Tier Nodes: LV.5 Small Gift Box & LV.8 Mega Gift Box */
+    .px-route-node.gift-small {
+      opacity: 1;
+    }
+
+    .px-route-node.gift-small .px-node-top {
+      color: #fcd34d;
+    }
+
+    .px-snake.light .px-route-node.gift-small .px-node-top {
+      color: #c2410c;
+    }
+
+    .px-route-node.gift-small .px-node-badge {
+      width: 28px;
+      height: 28px;
+      margin: -2px 0;
+      border-color: #f59e0b;
+      background: linear-gradient(135deg, #431407 0%, #7c2d12 100%);
+      box-shadow: 2px 2px 0 rgba(2, 6, 23, 0.75), 0 0 11px rgba(251, 146, 60, 0.48);
+    }
+
+    .px-snake.light .px-route-node.gift-small .px-node-badge {
+      border-color: #f59e0b;
+      background: linear-gradient(135deg, #fff7ed 0%, #ffedd5 100%);
+      box-shadow: 2px 2px 0 #fed7aa, 0 0 9px rgba(245, 158, 11, 0.25);
+    }
+
+    .px-route-node.gift-small .px-node-icon {
+      width: 18px;
+      height: 18px;
+    }
+
+    .px-route-node.gift-small .px-node-name {
+      color: #fef3c7;
+    }
+
+    .px-snake.light .px-route-node.gift-small .px-node-name {
+      color: #9a3412;
+    }
+
+    .px-route-node.gift-mega {
+      opacity: 1;
+    }
+
+    .px-route-node.gift-mega .px-node-top {
+      color: #fde047;
+      text-shadow: 0 0 8px rgba(250, 204, 21, 0.45);
+    }
+
+    .px-snake.light .px-route-node.gift-mega .px-node-top {
+      color: #be123c;
+      text-shadow: none;
+    }
+
+    .px-route-node.gift-mega .px-node-badge {
+      width: 34px;
+      height: 32px;
+      margin: -3px 0 -5px;
+      border-color: #fde047;
+      border-radius: 9px;
+      background: linear-gradient(135deg, #500724 0%, #9f1239 58%, #be123c 100%);
+      box-shadow: 2px 2px 0 rgba(2, 6, 23, 0.8), 0 0 14px rgba(250, 204, 21, 0.58), 0 0 22px rgba(244, 63, 94, 0.42);
+      animation: megaGiftPulse 2.4s ease-in-out infinite;
+    }
+
+    .px-snake.light .px-route-node.gift-mega .px-node-badge {
+      border-color: #e11d48;
+      background: linear-gradient(135deg, #fff1f2 0%, #ffe4e6 55%, #fef3c7 100%);
+      box-shadow: 2px 2px 0 #fda4af, 0 0 12px rgba(225, 29, 72, 0.26);
+    }
+
+    .px-route-node.gift-mega .px-node-icon {
+      width: 23px;
+      height: 23px;
+    }
+
+    .px-route-node.gift-mega .px-node-name {
+      color: #fde047;
+      font-weight: 800;
+    }
+
+    .px-snake.light .px-route-node.gift-mega .px-node-name {
+      color: #be123c;
+    }
+
+    @keyframes megaGiftPulse {
+      0%, 100% {
+        box-shadow: 2px 2px 0 rgba(2, 6, 23, 0.8), 0 0 12px rgba(250, 204, 21, 0.5), 0 0 18px rgba(244, 63, 94, 0.35);
+      }
+      50% {
+        box-shadow: 2px 2px 0 rgba(2, 6, 23, 0.8), 0 0 18px rgba(250, 204, 21, 0.82), 0 0 28px rgba(244, 63, 94, 0.6);
+      }
+    }
+
+    .px-node-name {
+      font-family: var(--font-sans);
+      font-size: 11.5px;
+      font-weight: 700;
+      color: #f1f5f9;
+      max-width: 100%;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .px-route-node.compact .px-node-name {
+      font-size: 10.5px;
+      color: #cbd5e1;
+    }
+
+    .px-snake.light .px-node-name {
+      color: #0f172a;
+    }
+
+    .px-snake.light .px-route-node.compact .px-node-name {
+      color: #475569;
+    }
+
+    /* Big clear rounded-rectangle status box: 可领取(绿底蓝字) / 不可领取(红底白字) */
+    .px-status-box {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 4px 10px;
+      border-radius: 8px;
+      font-family: var(--font-sans);
+      font-size: 11.5px;
+      font-weight: 800;
+      line-height: 1.25;
+      white-space: nowrap;
+      box-shadow: 0 2px 0 rgba(15, 23, 42, 0.35);
+    }
+
+    .px-route-node.compact .px-status-box {
+      padding: 2px 7px;
+      border-radius: 6px;
+      font-size: 10px;
+    }
+
+    .px-status-box.claimable {
+      background: #bbf7d0;
+      border: 1.5px solid #22c55e;
+      color: #1d4ed8;
+    }
+
+    .px-status-box.locked {
+      background: #ef4444;
+      border: 1.5px solid #dc2626;
+      color: #ffffff;
+    }
+
+    .px-status-box.gift-small {
+      background: #fef3c7;
+      border: 1.5px solid #f59e0b;
+      color: #9a3412;
+    }
+
+    .px-status-box.gift-mega {
+      background: linear-gradient(135deg, #fde047 0%, #fb7185 100%);
+      border: 1.5px solid #fef08a;
+      color: #0f172a;
+    }
+
+    .px-banner-foot {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 12px;
+      padding-top: 10px;
+      border-top: 1px dashed rgba(148, 163, 184, 0.3);
+    }
+
+    .px-banner-tip {
+      font-size: 12px;
+      font-weight: 600;
+      color: #cbd5e1;
+    }
+
+    .px-open-map-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 7px 14px;
+      border: 2px solid #0f172a;
+      border-radius: 9px;
+      background: #bbf7d0;
+      color: #1d4ed8;
+      font-size: 12.5px;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 2.5px 2.5px 0 #0f172a;
+      transition: transform 120ms ease, background-color 120ms ease;
+    }
+
+    .px-open-map-btn:hover {
+      background: #86efac;
+      transform: translate(-1px, -1px);
+    }
+
+    /* Slim single-line progress bar inside opening modal (zero modal bloat!) */
+    .modal-slim-track {
+      padding: 12px 14px;
+      border: 1.5px solid #dbe7fb;
+      border-radius: 14px;
+      background: #f8fbff;
+    }
+
+    .modal-slim-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 13px;
+      font-weight: 750;
+      color: #0f172a;
+    }
+
+    .modal-slim-bar {
+      position: relative;
+      height: 9px;
+      margin: 12px 0 10px;
+      border-radius: 999px;
+      background: #e2e8f0;
+    }
+
+    .modal-slim-fill {
+      height: 100%;
+      width: 24%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #f59e0b 0%, #22c55e 100%);
+      transition: width 420ms ease;
+    }
+
+    .modal-slim-dots {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+    }
+
+    .modal-slim-dot {
+      position: absolute;
+      top: 50%;
+      width: 13px;
+      height: 13px;
+      transform: translate(-50%, -50%);
+      border: 2px solid #94a3b8;
+      border-radius: 999px;
+      background: #ffffff;
+    }
+
+    .modal-slim-dot.done {
+      border-color: #16a34a;
+      background: #22c55e;
+    }
+
+    .modal-slim-foot {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      font-size: 12px;
+      color: #475569;
+      font-weight: 600;
+    }
+
+    /* Standalone Share Card directly on /guide/ page */
+    .share-card-section {
+      margin-top: 26px;
+      padding: 20px 24px;
+      border: 1.5px solid #bfdbfe;
+      border-radius: 20px;
+      background: linear-gradient(135deg, #ffffff 0%, #f4f8ff 100%);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .share-card-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px 14px;
+    }
+
+    .share-card-title {
+      margin: 0;
+      font-size: 17px;
+      font-weight: 800;
+      color: #0f172a;
+    }
+
+    .share-card-sub {
+      margin: 3px 0 0;
+      font-size: 13px;
+      color: #475569;
+    }
+
+    .share-tabs {
+      display: inline-flex;
+      gap: 6px;
+    }
+
+    .share-tab {
+      padding: 5px 12px;
+      border: 1px solid #cbd5e1;
+      border-radius: 999px;
+      background: #ffffff;
+      color: #475569;
+      font-size: 12.5px;
+      font-weight: 650;
+      cursor: pointer;
+    }
+
+    .share-tab.active {
+      border-color: #2563eb;
+      background: #2563eb;
+      color: #ffffff;
+    }
+
+    .share-preview-box {
+      margin-top: 12px;
+      padding: 12px 14px;
+      border: 1px solid #dbe7fb;
+      border-radius: 12px;
+      background: #ffffff;
+      color: #1e293b;
+      font-size: 13.5px;
+      line-height: 1.7;
+      white-space: pre-wrap;
+    }
+
+    .share-card-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    /* Compact Soft-Pixel Gift Progress & Claim Modal (#gift-map-modal) */
+    .gm-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 105;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+      padding-bottom: max(14px, env(safe-area-inset-bottom));
+      background: rgba(15, 23, 42, 0.62);
+      backdrop-filter: blur(5px);
+    }
+
+    .gm-backdrop.open {
+      display: flex;
+      animation: fadeIn 150ms ease-out;
+    }
+
+    .gm-window {
+      display: flex;
+      flex-direction: column;
+      width: min(640px, 100%);
+      max-height: min(88dvh, 720px);
+      overflow: hidden;
+      border: 2.5px solid #0f172a;
+      border-radius: 16px;
+      background: #ffffff;
+      color: #0f172a;
+      box-shadow: 6px 6px 0 rgba(15, 23, 42, 0.28), 0 24px 60px -16px rgba(15, 23, 42, 0.45);
+      animation: modalPop 180ms ease-out;
+    }
+
+    .gm-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 13px 16px;
+      border-bottom: 2.5px solid #0f172a;
+      background: #0f172a;
+      color: #f8fafc;
+      flex-shrink: 0;
+    }
+
+    .gm-head-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .gm-title {
+      margin: 0;
+      font-family: var(--font-mono), var(--font-sans);
+      font-size: 15.5px;
+      font-weight: 800;
+      color: #fde047;
+    }
+
+    .gm-pill {
+      padding: 2px 9px;
+      border: 1.5px solid #fde047;
+      border-radius: 6px;
+      background: rgba(250, 204, 21, 0.16);
+      color: #fde047;
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+
+    .gm-close {
+      width: 30px;
+      height: 30px;
+      flex-shrink: 0;
+      border: 2px solid #334155;
+      border-radius: 8px;
+      background: #1e293b;
+      color: #e2e8f0;
+      font-size: 18px;
+      line-height: 1;
+      cursor: pointer;
+    }
+
+    .gm-close:hover { background: #334155; color: #ffffff; }
+
+    .gm-body {
+      flex: 1;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      padding: 12px 16px 16px;
+    }
+
+    /* Pixel Claim Celebration Burst (Game Delight!) */
+    .gm-burst {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 220px;
+      padding: 24px 16px;
+      overflow: hidden;
+      border: 2px solid #22c55e;
+      border-radius: 14px;
+      background: radial-gradient(circle at 50% 42%, #dcfce7 0%, #f8fbff 70%);
+      text-align: center;
+    }
+
+    .gm-burst-particles {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    .gm-particle {
+      position: absolute;
+      left: 50%;
+      top: 44%;
+      width: 9px;
+      height: 9px;
+      border: 1.5px solid #0f172a;
+      border-radius: 2px;
+      opacity: 0;
+      animation: gmConfetti 720ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    @keyframes gmConfetti {
+      0% { transform: translate(-50%, -50%) scale(0.4) rotate(0deg); opacity: 1; }
+      75% { opacity: 1; }
+      100% { transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))) scale(1.1) rotate(var(--rot)); opacity: 0; }
+    }
+
+    .gm-burst-icon {
+      position: relative;
+      z-index: 1;
+      font-size: 50px;
+      line-height: 1;
+      animation: gmChestPop 480ms cubic-bezier(0.22, 1.5, 0.36, 1) forwards;
+    }
+
+    @keyframes gmChestPop {
+      0% { transform: scale(0.35) rotate(-10deg); }
+      65% { transform: scale(1.2) rotate(5deg); }
+      100% { transform: scale(1) rotate(0deg); }
+    }
+
+    .gm-burst-title {
+      position: relative;
+      z-index: 1;
+      margin: 12px 0 4px;
+      font-family: var(--font-mono), var(--font-sans);
+      font-size: 20px;
+      font-weight: 900;
+      color: #166534;
+    }
+
+    .gm-burst-sub {
+      position: relative;
+      z-index: 1;
+      margin: 0;
+      font-size: 13px;
+      font-weight: 700;
+      color: #1d4ed8;
+    }
+
+    /* Single selected stage detail panel inside modal */
+    .gm-detail {
+      margin-top: 12px;
+      padding: 14px 16px;
+      border: 2px solid #cbd5e1;
+      border-radius: 12px;
+      background: #f8fafc;
+    }
+
+    .gm-detail.unlocked {
+      border-color: #22c55e;
+      background: linear-gradient(135deg, #f0fdf4 0%, #eff6ff 100%);
+    }
+
+    .gm-detail-title {
+      margin: 6px 0 3px;
+      font-size: 16px;
+      font-weight: 800;
+      color: #0f172a;
+    }
+
+    .gm-detail-meta {
+      font-size: 12px;
+      font-weight: 600;
+      color: #64748b;
+    }
+
+    .gm-detail-desc {
+      margin-top: 8px;
+      padding: 8px 10px;
+      border-radius: 8px;
+      border: 1px dashed #cbd5e1;
+      background: #ffffff;
+      font-size: 12.5px;
+      line-height: 1.65;
+      color: #334155;
+    }
+
+    .gm-detail-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .gm-btn-download {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      min-height: 40px;
+      padding: 8px 18px;
+      border: 2px solid #0f172a;
+      border-radius: 10px;
+      background: #bbf7d0;
+      color: #1d4ed8;
+      font-size: 13.5px;
+      font-weight: 850;
+      text-decoration: none;
+      cursor: pointer;
+      box-shadow: 2.5px 2.5px 0 #0f172a;
+    }
+
+    .gm-btn-download:hover { background: #86efac; }
+
+    .gm-btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      min-height: 40px;
+      padding: 8px 14px;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 10px;
+      background: #ffffff;
+      color: #334155;
+      font-size: 13px;
+      font-weight: 650;
+      text-decoration: none;
+      cursor: pointer;
+    }
+
+    .gm-btn-secondary:hover { border-color: #2563eb; color: #1d4ed8; }
+
+    .gm-preview {
+      margin-top: 12px;
+      padding: 12px 14px;
+      max-height: 300px;
+      overflow-y: auto;
+      border: 1px solid #dbe7fb;
+      border-radius: 10px;
+      background: #ffffff;
+      font-size: 13px;
+      line-height: 1.72;
+      color: #1e293b;
+      overflow-wrap: break-word;
+    }
+
+    .gm-preview h1 { margin: 0 0 8px; font-size: 16.5px; }
+    .gm-preview h2 { margin: 14px 0 6px; padding-bottom: 4px; border-bottom: 1px solid #e2e8f0; font-size: 14.5px; color: #1e3a8a; }
+    .gm-preview h3 { margin: 10px 0 4px; font-size: 13.5px; }
+    .gm-preview p { margin: 0 0 7px; }
+    .gm-preview blockquote { margin: 6px 0 8px; padding: 6px 10px; border-left: 3px solid #2563eb; background: #eff6ff; border-radius: 0 6px 6px 0; }
+    .gm-preview pre { padding: 10px; border-radius: 8px; background: #0f172a; color: #e2e8f0; overflow-x: auto; font-family: var(--font-mono); font-size: 11.5px; }
+    .gm-preview code { padding: 1px 4px; border-radius: 4px; background: #f1f5f9; font-family: var(--font-mono); font-size: 11.5px; }
+    .gm-preview pre code { background: transparent; padding: 0; color: inherit; }
+    .gm-preview ul { margin: 4px 0 8px; padding-left: 18px; }
+    .gm-preview table { width: 100%; border-collapse: collapse; margin: 8px 0; font-size: 12px; display: block; overflow-x: auto; }
+    .gm-preview th, .gm-preview td { border: 1px solid #e2e8f0; padding: 5px 8px; text-align: left; }
+    .gm-preview th { background: #f8fafc; }
+
+    /* ---------- PDF Spread Teaser Previews & Lightbox ---------- */
+    .pdf-teaser-section {
+      margin-top: 20px;
+      padding: 18px 22px 20px;
+      border: 1.5px solid #dbe7fb;
+      border-radius: 20px;
+      background: #ffffff;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .pdf-teaser-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 6px 12px;
+      margin-bottom: 13px;
+    }
+
+    .pdf-teaser-title {
+      margin: 0;
+      font-size: 16.5px;
+      font-weight: 800;
+      color: #0f172a;
+    }
+
+    .pdf-teaser-sub {
+      margin: 0;
+      font-size: 12.5px;
+      color: #64748b;
+    }
+
+    .pdf-teaser-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .pdf-teaser-card {
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      border: 1.5px solid #dbe7fb;
+      border-radius: 14px;
+      background: #f8fbff;
+      transition: transform 150ms ease, border-color 150ms ease, box-shadow 150ms ease;
+    }
+
+    .pdf-teaser-card:hover {
+      transform: translateY(-2px);
+      border-color: #93c5fd;
+      box-shadow: var(--shadow-md);
+    }
+
+    .pdf-teaser-img-btn {
+      position: relative;
+      display: block;
+      width: 100%;
+      padding: 0;
+      border: 0;
+      background: #eef4ff;
+      cursor: zoom-in;
+      overflow: hidden;
+    }
+
+    .pdf-teaser-img-btn img {
+      display: block;
+      width: 100%;
+      height: auto;
+      aspect-ratio: 1152 / 816;
+      object-fit: cover;
+    }
+
+    .pdf-zoom-chip {
+      position: absolute;
+      right: 10px;
+      bottom: 10px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.78);
+      color: #ffffff;
+      font-size: 11px;
+      font-weight: 700;
+      pointer-events: none;
+    }
+
+    .pdf-teaser-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 10px 13px;
+      border-top: 1px solid #dbe7fb;
+      background: #ffffff;
+    }
+
+    .pdf-teaser-name {
+      font-size: 13px;
+      font-weight: 750;
+      color: #0f172a;
+      min-width: 0;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .pdf-teaser-tag {
+      flex-shrink: 0;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: #eff6ff;
+      border: 1px solid #bfdbfe;
+      color: #1d4ed8;
+      font-size: 11px;
+      font-weight: 750;
+    }
+
+    .gm-teaser-box {
+      margin-top: 12px;
+      border: 1px solid #dbe7fb;
+      border-radius: 12px;
+      overflow: hidden;
+      background: #ffffff;
+    }
+
+    .gm-teaser-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 8px 12px;
+      border-bottom: 1px solid #eef2f7;
+      font-size: 12px;
+      font-weight: 700;
+      color: #334155;
+    }
+
+    .gm-teaser-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+      padding: 10px;
+      background: #f8fbff;
+    }
+
+    .gm-teaser-mini {
+      display: flex;
+      flex-direction: column;
+      border: 1px solid #dbe7fb;
+      border-radius: 9px;
+      overflow: hidden;
+      background: #ffffff;
+      padding: 0;
+      cursor: zoom-in;
+      text-align: left;
+    }
+
+    .gm-teaser-mini img {
+      display: block;
+      width: 100%;
+      height: auto;
+      aspect-ratio: 1152 / 816;
+    }
+
+    .gm-teaser-mini span {
+      padding: 5px 8px;
+      font-size: 11px;
+      font-weight: 700;
+      color: #1e3a8a;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* Fullscreen Lightbox for PDF Preview Zoom */
+    .img-lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 140;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+      background: rgba(7, 10, 23, 0.84);
+      backdrop-filter: blur(6px);
+    }
+
+    .img-lightbox.open {
+      display: flex;
+      animation: fadeIn 140ms ease-out;
+    }
+
+    .img-lightbox-inner {
+      display: flex;
+      flex-direction: column;
+      width: min(980px, 100%);
+      max-height: calc(100dvh - 28px);
+      overflow: hidden;
+      border-radius: 14px;
+      background: #0f172a;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.55);
+    }
+
+    .img-lightbox-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 14px;
+      color: #f8fafc;
+      font-size: 13px;
+      font-weight: 700;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .img-lightbox-body {
+      overflow: auto;
+      -webkit-overflow-scrolling: touch;
+      background: #eef4ff;
+    }
+
+    .img-lightbox-body img {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    @media (max-width: 640px) {
+      .pdf-teaser-section { padding: 14px 14px 16px; border-radius: 16px; }
+      .pdf-teaser-grid { grid-template-columns: 1fr; gap: 12px; }
+      .gm-teaser-grid { grid-template-columns: 1fr; }
+      .pdf-teaser-meta { padding: 9px 11px; }
+      .pdf-teaser-name { font-size: 12.5px; }
+    }
+
+    @media (max-width: 640px) {
+      .px-status-box { padding: 3px 7px; font-size: 10.5px; }
+      .px-node-name { font-size: 11px; }
+      .share-card-section { padding: 16px 15px; border-radius: 16px; }
+      .share-card-actions .btn,
+      .share-card-actions .px-open-map-btn { width: 100%; min-height: 42px; }
+      .gm-backdrop { padding: 8px; padding-bottom: max(8px, env(safe-area-inset-bottom)); }
+      .gm-window { max-height: calc(100dvh - 16px); border-radius: 14px; }
+      .gm-head { padding: 11px 13px; }
+      .gm-body { padding: 10px 13px 14px; }
+      .gm-detail-actions .gm-btn-download,
+      .gm-detail-actions .gm-btn-secondary,
+      .gm-detail-actions .btn-primary { width: 100%; min-height: 44px; }
+    }
+
+    /* ---------- Bottom-Right Pixel Code Agent Floating Promo ---------- */
+    .ca-float {
+      position: fixed;
+      right: 14px;
+      bottom: 18px;
+      z-index: 65;
+      width: 182px;
+      user-select: none;
+      font-family: var(--font-mono), "Microsoft YaHei", sans-serif;
+    }
+
+    .ca-close-btn {
+      position: absolute;
+      top: -9px;
+      right: -9px;
+      z-index: 6;
+      width: 22px;
+      height: 22px;
+      padding: 0;
+      border: 2px solid #09090b;
+      border-radius: 5px;
+      background: #ffffff;
+      color: #09090b;
+      font-family: var(--font-mono);
+      font-size: 13px;
+      font-weight: 900;
+      line-height: 1;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 2px 2px 0 #09090b;
+      transition: transform 120ms ease, background-color 120ms ease, color 120ms ease;
+    }
+
+    .ca-close-btn:hover {
+      background: #ff2a85;
+      color: #ffffff;
+      transform: translate(-1px, -1px);
+    }
+
+    .ca-card-link {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      text-decoration: none;
+      color: inherit;
+      cursor: pointer;
+      transition: transform 140ms cubic-bezier(0.22, 1, 0.36, 1);
+      animation: caCardTap 4.4s ease-in-out infinite;
+    }
+
+    .ca-card-link:hover {
+      animation-play-state: paused;
+      transform: translate(-2px, -4px);
+    }
+
+    .ca-card-link:active {
+      transform: translate(3px, 3px) !important;
+    }
+
+    /* Floating hover tooltip */
+    .ca-hover-tip {
+      position: absolute;
+      right: 0;
+      bottom: calc(100% + 10px);
+      transform: translateY(6px);
+      opacity: 0;
+      pointer-events: none;
+      white-space: nowrap;
+      padding: 5px 10px;
+      border: 2px solid #09090b;
+      border-radius: 6px;
+      background: #09090b;
+      color: #fde047;
+      font-size: 11.5px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      box-shadow: 3px 3px 0 #7c3aed;
+      transition: opacity 160ms ease, transform 160ms ease;
+    }
+
+    .ca-card-link:hover .ca-hover-tip {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Tier 1: Pixel CRT Computer Monitor */
+    .ca-monitor-wrap {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .ca-monitor {
+      position: relative;
+      width: 100%;
+      padding: 7px 7px 8px;
+      border: 2.5px solid #09090b;
+      border-radius: 10px;
+      background: linear-gradient(160deg, #27273f 0%, #161626 100%);
+      box-shadow:
+        4px 4px 0 #09090b,
+        0 0 22px rgba(0, 240, 255, 0.28),
+        0 0 34px rgba(124, 58, 237, 0.22);
+      transition: box-shadow 180ms ease;
+    }
+
+    .ca-card-link:hover .ca-monitor {
+      box-shadow:
+        5px 5px 0 #09090b,
+        0 0 26px rgba(0, 240, 255, 0.52),
+        0 0 42px rgba(255, 42, 133, 0.3);
+    }
+
+    .ca-card-link:active .ca-monitor {
+      box-shadow: 1px 1px 0 #09090b;
+    }
+
+    .ca-bezel-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 5px;
+      padding-inline: 2px;
+    }
+
+    .ca-bezel-dots {
+      display: inline-flex;
+      gap: 4px;
+    }
+
+    .ca-bezel-dots i {
+      width: 5px;
+      height: 5px;
+      display: block;
+      border-radius: 1px;
+    }
+
+    .ca-bezel-dots i:nth-child(1) { background: #ff2a85; box-shadow: 0 0 5px #ff2a85; }
+    .ca-bezel-dots i:nth-child(2) { background: #fde047; box-shadow: 0 0 5px #fde047; }
+    .ca-bezel-dots i:nth-child(3) { background: #4ade80; box-shadow: 0 0 5px #4ade80; }
+
+    .ca-bezel-tag {
+      font-size: 8.5px;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      color: #94a3b8;
+    }
+
+    .ca-screen {
+      position: relative;
+      height: 102px;
+      overflow: hidden;
+      border: 2px solid #09090b;
+      border-radius: 6px;
+      background:
+        repeating-linear-gradient(
+          0deg,
+          rgba(0, 240, 255, 0.06) 0px,
+          rgba(0, 240, 255, 0.06) 1px,
+          transparent 1px,
+          transparent 3px
+        ),
+        repeating-linear-gradient(
+          90deg,
+          rgba(139, 92, 246, 0.05) 0px,
+          rgba(139, 92, 246, 0.05) 1px,
+          transparent 1px,
+          transparent 4px
+        ),
+        radial-gradient(circle at 26% 24%, rgba(34, 211, 238, 0.24), transparent 54%),
+        radial-gradient(circle at 74% 78%, rgba(244, 114, 182, 0.24), transparent 56%),
+        radial-gradient(circle at 52% 50%, rgba(99, 102, 241, 0.16), transparent 64%),
+        linear-gradient(155deg, #060919 0%, #0d102b 52%, #180b2a 100%);
+      box-shadow:
+        inset 0 0 18px rgba(0, 0, 0, 0.92),
+        inset 0 1px 0 rgba(255, 255, 255, 0.14);
+    }
+
+    /* True 16-bit 3D Pixel-Art SVG Stage */
+    .ca-pixel-svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+      shape-rendering: crispEdges;
+    }
+
+    .ca-pix-coder {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: caPopC 4.4s cubic-bezier(0.22, 1.35, 0.36, 1) infinite;
+    }
+
+    .ca-pix-agent {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: caPopA 4.4s cubic-bezier(0.22, 1.35, 0.36, 1) infinite;
+    }
+
+    .ca-pix-blink {
+      animation: caBlink 0.9s steps(2, start) infinite;
+    }
+
+    .ca-pix-spark {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: caSparkle 2s steps(2, start) infinite;
+    }
+
+    .ca-pix-spark-2 {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: caSparkle 2s steps(2, start) 1s infinite;
+    }
+
+    /* Monitor stand */
+    .ca-stand-neck {
+      width: 28px;
+      height: 7px;
+      background: linear-gradient(90deg, #1e1b4b 0%, #334155 50%, #1e1b4b 100%);
+      border-inline: 2.5px solid #09090b;
+    }
+
+    .ca-stand-base {
+      width: 84px;
+      height: 8px;
+      border: 2.5px solid #09090b;
+      border-radius: 3px;
+      background: linear-gradient(180deg, #475569 0%, #1e293b 100%);
+      box-shadow: 3px 3px 0 #09090b;
+    }
+
+    /* Animated Pixel Mouse Cursor + Click Ripple */
+    .ca-cursor {
+      position: absolute;
+      right: 12px;
+      bottom: 12px;
+      width: 24px;
+      height: 24px;
+      z-index: 5;
+      pointer-events: none;
+      filter: drop-shadow(2px 2px 0 rgba(9, 9, 11, 0.85));
+      animation: caCursorClick 4.4s ease-in-out infinite;
+    }
+
+    .ca-click-ring {
+      position: absolute;
+      left: 58%;
+      top: 52%;
+      width: 14px;
+      height: 14px;
+      border: 2px solid #00f0ff;
+      border-radius: 2px;
+      pointer-events: none;
+      opacity: 0;
+      z-index: 4;
+      transform: translate(-50%, -50%) scale(0.4);
+      animation: caAutoRipple 4.4s ease-out infinite;
+    }
+
+    /* Real-click pixel burst ring */
+    .ca-burst-ring {
+      position: absolute;
+      width: 16px;
+      height: 16px;
+      border: 2.5px solid #fde047;
+      border-radius: 3px;
+      pointer-events: none;
+      z-index: 8;
+      transform: translate(-50%, -50%) scale(0.3);
+      animation: caBurstOut 480ms ease-out forwards;
+    }
+
+    /* Tier 2: White-background, Black-text, Crisp Border Box */
+    .ca-title-box {
+      position: relative;
+      padding: 8px 12px;
+      border: 2.5px solid #09090b;
+      border-radius: 8px;
+      background: #ffffff;
+      color: #09090b;
+      text-align: center;
+      font-family: var(--font-mono), "Inter", sans-serif;
+      font-size: 13.5px;
+      font-weight: 900;
+      letter-spacing: 0.03em;
+      line-height: 1.25;
+      box-shadow: 4px 4px 0 #09090b;
+      transition: box-shadow 140ms ease, background-color 140ms ease;
+    }
+
+    .ca-title-sub {
+      display: block;
+      margin-top: 2px;
+      font-size: 10.5px;
+      font-weight: 700;
+      color: #475569;
+      letter-spacing: 0.02em;
+    }
+
+    .ca-title-box::before {
+      content: "";
+      position: absolute;
+      left: 6px;
+      top: 50%;
+      width: 5px;
+      height: 18px;
+      transform: translateY(-50%);
+      border-radius: 1px;
+      background: linear-gradient(180deg, #00f0ff 0%, #7c3aed 100%);
+    }
+
+    .ca-card-link:active .ca-title-box {
+      box-shadow: 1px 1px 0 #09090b;
+    }
+
+    /* Tier 3: Bottom Pixel-Font "开始练习" Box (3D arcade gradient) */
+    .ca-new-box {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 9px 12px;
+      border: 2.5px solid #09090b;
+      border-radius: 8px;
+      background:
+        repeating-linear-gradient(
+          0deg,
+          rgba(255, 255, 255, 0.04) 0px,
+          rgba(255, 255, 255, 0.04) 1px,
+          transparent 1px,
+          transparent 3px
+        ),
+        linear-gradient(135deg, #0b0d21 0%, #24124a 52%, #3b0d3f 100%);
+      box-shadow:
+        inset 0 2px 0 rgba(255, 255, 255, 0.16),
+        inset 0 -2px 0 rgba(0, 0, 0, 0.5),
+        4px 4px 0 #7c3aed,
+        0 0 20px rgba(244, 114, 182, 0.32);
+      overflow: hidden;
+    }
+
+    .ca-new-arrow {
+      font-size: 11px;
+      color: #22d3ee;
+      text-shadow: 1.5px 1.5px 0 #1d4ed8, 0 0 8px #22d3ee;
+      animation: caBlink 0.9s steps(2, start) infinite;
+    }
+
+    .ca-new-pixel-text {
+      font-family: var(--font-mono), "Microsoft YaHei", sans-serif;
+      font-size: 15px;
+      font-weight: 900;
+      letter-spacing: 0.14em;
+      background: linear-gradient(180deg, #fefce8 0%, #fde047 45%, #fb923c 82%, #f472b6 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      filter: drop-shadow(1.5px 1.5px 0 #7e22ce) drop-shadow(0 0 8px rgba(250, 204, 21, 0.65));
+      -webkit-mask-image: radial-gradient(circle, #000000 62%, rgba(0, 0, 0, 0.25) 82%);
+      mask-image: radial-gradient(circle, #000000 62%, rgba(0, 0, 0, 0.25) 82%);
+      -webkit-mask-size: 3px 3px;
+      mask-size: 3px 3px;
+    }
+
+    /* Minimized mini dock button */
+    .ca-mini-dock {
+      display: none;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 12px;
+      border: 2.5px solid #09090b;
+      border-radius: 9px;
+      background: #09090b;
+      color: #fde047;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 900;
+      letter-spacing: 0.06em;
+      cursor: pointer;
+      box-shadow: 3.5px 3.5px 0 #7c3aed, 0 0 18px rgba(0, 240, 255, 0.35);
+      transition: transform 140ms ease;
+    }
+
+    .ca-mini-dock:hover {
+      transform: translate(-1px, -2px);
+    }
+
+    .ca-float.collapsed {
+      width: auto;
+    }
+
+    .ca-float.collapsed .ca-card-link,
+    .ca-float.collapsed .ca-close-btn {
+      display: none;
+    }
+
+    .ca-float.collapsed .ca-mini-dock {
+      display: inline-flex;
+    }
+
+    @keyframes caPopC {
+      0%, 6% { opacity: 0; transform: translateY(10px) scale(0.35); }
+      15% { opacity: 1; transform: translateY(-3px) scale(1.14); }
+      21%, 84% { opacity: 1; transform: translateY(0) scale(1); }
+      92%, 100% { opacity: 0; transform: translateY(-4px) scale(0.82); }
+    }
+
+    @keyframes caPopA {
+      0%, 20% { opacity: 0; transform: translateY(10px) scale(0.35); }
+      31% { opacity: 1; transform: translateY(-3px) scale(1.14); }
+      38%, 84% { opacity: 1; transform: translateY(0) scale(1); }
+      92%, 100% { opacity: 0; transform: translateY(-4px) scale(0.82); }
+    }
+
+    @keyframes caCursorClick {
+      0%, 44% { opacity: 0; transform: translate(26px, 28px) scale(1); }
+      54% { opacity: 1; transform: translate(-8px, -22px) scale(1); }
+      60% { opacity: 1; transform: translate(-8px, -22px) scale(0.82); }
+      65% { opacity: 1; transform: translate(-8px, -22px) scale(1.04); }
+      78% { opacity: 1; transform: translate(-8px, -22px) scale(1); }
+      88%, 100% { opacity: 0; transform: translate(16px, 18px) scale(0.9); }
+    }
+
+    @keyframes caAutoRipple {
+      0%, 58% { opacity: 0; transform: translate(-50%, -50%) scale(0.3); }
+      61% { opacity: 1; transform: translate(-50%, -50%) scale(0.8); }
+      74% { opacity: 0; transform: translate(-50%, -50%) scale(3.4); }
+      100% { opacity: 0; transform: translate(-50%, -50%) scale(3.4); }
+    }
+
+    @keyframes caCardTap {
+      0%, 57%, 66%, 100% { transform: translate(0, 0); }
+      61% { transform: translate(2px, 2px); }
+    }
+
+    @keyframes caBurstOut {
+      0% { opacity: 1; transform: translate(-50%, -50%) scale(0.35); }
+      100% { opacity: 0; transform: translate(-50%, -50%) scale(4.2); }
+    }
+
+    @keyframes caBlink {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0; }
+    }
+
+    @keyframes caSparkle {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.35; transform: scale(0.7); }
+    }
+
+    @media (max-width: 640px) {
+      .ca-float {
+        right: 12px;
+        bottom: 12px;
+        width: 136px;
+      }
+      .ca-screen { height: 76px; }
+      .ca-title-box { font-size: 13px; padding: 5px 8px; }
+      .ca-new-pixel-text { font-size: 12.5px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="https://github.com/Zhangqs9936/PanelSage" target="_blank" rel="noreferrer">
+        <img src="./panelsage.svg" alt="PanelSage Logo" />
+        <span>PanelSage</span>
+        <span class="brand-tag">求职实战助手</span>
+      </a>
+
+      <div class="header-actions">
+        <button type="button" class="btn" id="open-star-modal-btn">
+          💌 开发者寄语
+        </button>
+        <a class="btn btn-star-header" href="https://github.com/Zhangqs9936/PanelSage" target="_blank" rel="noreferrer">
+          ⭐ 前往 GitHub 点亮 Star
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container page-main">
+    <!-- Hero Intro -->
+    <section class="hero" aria-labelledby="hero-title">
+      <span class="hero-eyebrow">
+        <span class="hero-dot" aria-hidden="true"></span>
+        PanelSage · 独立求职辅助页
+      </span>
+      <h1 id="hero-title">把 PanelSage 变成你的高含金量求职项目</h1>
+      <div class="hero-story">
+        <p>
+          <strong>PanelSage</strong> 是基于 <strong>Multi-Agent + GraphRAG + MCP</strong> 构建的开源 AI 技术面试与实战复盘系统 🚀
+        </p>
+        <p>
+          这个项目历时数月潜心打磨、工程量与架构难度都非常大——从 23,000+ 真题三图知识引擎、多智能体动态追问状态机，到独立 Docker 判题沙箱与钉钉闪记 MCP 复盘，每一条链路都是实打实啃下来的硬核工程 💡
+        </p>
+        <p>
+          如果这个开源项目对你的技术成长或求职准备有帮助，恳请动动手指为我们点亮一颗 <strong>Star ⭐</strong> 支持持续维护，真心感谢每一位认可和陪伴 PanelSage 的朋友 🙏✨
+        </p>
+      </div>
+
+      <div class="hero-jump-row">
+        <a class="step-jump-chip s1" href="#prompt" data-jump="prompt">
+          <span class="chip-num">STEP 01</span>
+          <span>先看：使用项目的提示词 ↓</span>
+        </a>
+        <a class="step-jump-chip s2" href="#resume" data-jump="resume">
+          <span class="chip-num">STEP 02</span>
+          <span>再看：写简历的文案 ↓</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- Pain-Point Hook Box: Why Resume Projects Fail Screening & Why PanelSage Stands Out -->
+    <section class="truth-hook-section" id="why-panelsage" aria-labelledby="truth-hook-title">
+      <span class="truth-hook-eyebrow">💡 面试官视角 · 找工作前一定要看明白</span>
+      <h2 class="truth-hook-title" id="truth-hook-title">
+        为什么明明简历上放满了项目，但是就是通不过初筛或面试？
+      </h2>
+      <p class="truth-hook-lead">
+        真不是你不够努力，而是面试官每天刷几百份简历，早就对同质化项目免疫了——<strong>简历里塞满没含金量的项目，不仅加不了分，反而会拉低整份简历的技术可信度。</strong>
+      </p>
+
+      <div class="truth-compare-grid">
+        <div class="truth-col bad">
+          <h3 class="truth-col-head">❌ 为什么花钱买的项目和传统小 Demo 很难过关？</h3>
+          <ul class="truth-list">
+            <li>
+              <strong>花钱买的打包/培训项目严重撞车：</strong>动辄几百上千份简历写着一模一样的项目，面试官一眼识破，稍微深挖两句架构取舍和线上异常就露馅。
+            </li>
+            <li>
+              <strong>传统的翻译器 / 套壳聊天 / 增删改查 Demo 太单薄：</strong>停留在调接口、写基础页面的练习级别，既脱离真实业务场景，也没有复杂工程链路可讲。
+            </li>
+            <li>
+              <strong>缺少可落地的工程闭环：</strong>没有状态持久化、容错兜底、沙箱隔离和可观测指标，面试官很难判断你能不能直接扛真实生产需求。
+            </li>
+          </ul>
+        </div>
+
+        <div class="truth-col good">
+          <h3 class="truth-col-head">✅ 为什么 PanelSage 在面试过程中更亮眼、更靠谱？</h3>
+          <ul class="truth-list">
+            <li>
+              <strong>企业级架构深度，绝非玩具 Demo：</strong>完整整合 Multi-Agent 动态追问、23,000+ 真题 GraphRAG 三图引擎、Docker 判题沙箱与 MCP 实战复盘，技术含金量一眼拉满。
+            </li>
+            <li>
+              <strong>贴近真实业务场景，且真正可以落地：</strong>从简历解析、流式追问、断点续练到线上 Trace 追踪全链路可运行，不是停留在文档里的空架子。
+            </li>
+            <li>
+              <strong>比花钱买的项目和传统翻译器更扛深挖：</strong>开源透明、自己亲手跑通并做轻量二开后，进初筛更吸睛，进面试场被连环追问时也能讲清每一个设计取舍。
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="truth-foot">
+        <p class="truth-foot-text">
+          📣 觉得戳中了痛点？<strong>好项目别只自己收藏</strong>——欢迎发一条小红书，或在求职帖评论区分享给更多正在找工作的同学，让大家少踩烂大街项目的坑，也一起点亮 Star 加速解锁全套求职资料！
+        </p>
+        <div class="truth-foot-actions">
+          <button type="button" class="btn btn-primary" id="jump-share-btn">
+            📣 复制小红书 / 评论区安利文案 ↓
+          </button>
+          <a class="btn btn-star-header" href="https://github.com/Zhangqs9936/PanelSage" target="_blank" rel="noreferrer">
+            ⭐ 点亮 Star 支持
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- CYBERPUNK NEON DOT-MATRIX STAR BANNER -->
+    <section class="cyber-star-wrap" aria-label="点亮 Star 支持开源">
+      <div class="cyber-star-board">
+        <div class="cyber-marquee-bar">
+          <span class="led-bulb-group">
+            <span class="led-bulb yellow"></span>
+            <span class="led-bulb cyan"></span>
+            <span class="led-bulb pink"></span>
+            <span>OPEN SOURCE SIGNAL // PANELSAGE</span>
+          </span>
+          <span class="cyber-marquee-tag">★ LIGHT UP A STAR ★</span>
+        </div>
+
+        <div class="cyber-star-content">
+          <div class="cyber-star-left">
+            <div class="cyber-star-emblem" aria-hidden="true">★</div>
+            <div>
+              <h2 class="cyber-led-headline">
+                如果 PanelSage 帮助到了你<br>
+                欢迎支持这个 开源项目<br>
+                顺手点亮一颗⭐ Star ⭐
+              </h2>
+              <p class="cyber-led-sub">
+                你们的每一颗 Star<br>
+                都是作者持续迭代 <strong>求职好项目</strong> 的最大动力！🚀
+              </p>
+            </div>
+          </div>
+
+          <div class="cyber-star-actions">
+            <a class="btn-neon-star" href="https://github.com/Zhangqs9936/PanelSage" target="_blank" rel="noreferrer">
+              ⭐ 立即点亮 Star 支持项目
+            </a>
+            <a class="btn-neon-fork" href="https://github.com/Zhangqs9936/PanelSage/fork" target="_blank" rel="noreferrer">
+              Fork 到我的仓库 →
+            </a>
+          </div>
+        </div>
+
+        <div class="star-milestone-card dark" data-star-milestone>
+          <div class="star-milestone-top">
+            <span class="star-count-pill" data-star-count>⭐ 正在同步 Star 数…</span>
+            <span class="star-milestone-goal" data-star-goal>点亮 Star，领取更多实用就业资料</span>
+          </div>
+
+          <div class="px-route-scroll">
+            <div class="px-snake" data-snake-route="dark"></div>
+          </div>
+
+          <div class="px-banner-foot">
+            <span class="px-banner-tip" id="banner-claim-tip">共 8 关求职资料，已解锁可直接点右侧按钮领取</span>
+            <button type="button" class="px-open-map-btn" id="banner-claim-btn" data-claim-now>
+              🎁 点击领取已解锁资料
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Standalone Share Card right below the Star Banner -->
+    <section class="share-card-section" id="share-boost" aria-label="分享加速解锁就业资料">
+      <div class="share-card-head">
+        <div>
+          <h2 class="share-card-title">📣 去小红书发帖 / 评论区分享，推荐给更多找工作的同学</h2>
+          <p class="share-card-sub" id="share-card-sub">帮更多求职同学避开花钱买的项目和传统翻译器 Demo，换上企业级能落地的开源好项目 · 小红书/评论区版已去外链防吞评</p>
+        </div>
+        <div class="share-tabs" role="tablist" aria-label="分享平台">
+          <button type="button" class="share-tab active" data-share-ch="xhs">小红书发帖</button>
+          <button type="button" class="share-tab" data-share-ch="dy">小红书/抖音评论区</button>
+          <button type="button" class="share-tab" data-share-ch="group">技术求职群</button>
+        </div>
+      </div>
+
+      <div class="share-mobilize-steps" aria-hidden="true">
+        <span><i class="share-step-num">1</i>选场景一键复制</span>
+        <span><i class="share-step-num">2</i>发小红书笔记或求职帖评论区安利</span>
+        <span><i class="share-step-num">3</i>一起冲高 Star 解锁大礼包资料</span>
+      </div>
+
+      <div class="share-preview-box" id="share-preview-text"></div>
+
+      <div class="share-card-actions">
+        <button type="button" class="btn btn-primary" id="copy-share-btn">
+          📋 一键复制安利文案
+        </button>
+        <button type="button" class="px-open-map-btn" data-claim-now>
+          🎁 点击领取已解锁资料
+        </button>
+      </div>
+    </section>
+
+    <!-- Stitched 2-Page PDF Preview Showcase (Shows real quality of LV.2 & LV.4 PDFs!) -->
+    <section class="pdf-teaser-section" aria-label="后续精美 PDF 资料预览">
+      <div class="pdf-teaser-head">
+        <h2 class="pdf-teaser-title">精美 PDF 资料实拍预览（封面 + 内页精选）</h2>
+        <p class="pdf-teaser-sub">点击图片可放大查看排版质量，点亮 Star 达标即自动开放下载</p>
+      </div>
+      <div class="pdf-teaser-grid">
+        <article class="pdf-teaser-card">
+          <button
+            type="button"
+            class="pdf-teaser-img-btn"
+            data-zoom-img="./previews/lv2-preview.webp"
+            data-zoom-title="LV.2（60★ 解锁）· 81页技术面试项目深挖话术与追问拆解卡"
+          >
+            <img src="./previews/lv2-preview.webp" alt="LV.2 81页项目深挖话术与追问拆解卡 封面与内页预览" loading="lazy" />
+            <span class="pdf-zoom-chip">点击放大</span>
+          </button>
+          <div class="pdf-teaser-meta">
+            <span class="pdf-teaser-name">LV.2 · 81页项目深挖话术与追问拆解卡</span>
+            <span class="pdf-teaser-tag">60★ 解锁</span>
+          </div>
+        </article>
+
+        <article class="pdf-teaser-card">
+          <button
+            type="button"
+            class="pdf-teaser-img-btn"
+            data-zoom-img="./previews/lv4-preview.webp"
+            data-zoom-title="LV.4（150★ 解锁）· AI 面试官 & 复盘 Prompt 实战宝典"
+          >
+            <img src="./previews/lv4-preview.webp" alt="LV.4 AI面试官与复盘Prompt实战宝典 封面与内页预览" loading="lazy" />
+            <span class="pdf-zoom-chip">点击放大</span>
+          </button>
+          <div class="pdf-teaser-meta">
+            <span class="pdf-teaser-name">LV.4 · AI 面试官 &amp; 复盘 Prompt 实战宝典</span>
+            <span class="pdf-teaser-tag">150★ 解锁</span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Horizontal 3-Step Usage Flow (Left -> Middle -> Right) -->
+    <section class="workflow-section" aria-labelledby="workflow-title">
+      <div class="section-head">
+        <h2 id="workflow-title">怎么把 PanelSage 正确改造成自己的求职经历？（三步走）</h2>
+        <p>遵循「Fork 隔离 → 轻量增量 → 实测落简历」，主干稳定、面试能扛深挖</p>
+      </div>
+
+      <div class="horizontal-steps">
+        <div class="h-step-card">
+          <div class="h-step-top">
+            <span class="h-step-badge">01</span>
+            <span class="h-step-label">第一步 · Fork 与跑通</span>
+          </div>
+          <h3>先把项目 Fork 到你自己的仓库</h3>
+          <p>
+            点击 GitHub 右上角 <strong>Fork</strong> 复制到自己账号并克隆到本地，按 README 一键跑通全流程，亲身体验 Multi-Agent 追问、GraphRAG 选题、判题与实战复盘，先彻底摸清架构。
+          </p>
+        </div>
+
+        <div class="h-step-card">
+          <div class="h-step-top">
+            <span class="h-step-badge">02</span>
+            <span class="h-step-label">第二步 · 轻量加功能</span>
+          </div>
+          <h3>添加轻量额外功能，绝不影响主干运行</h3>
+          <p>
+            切出独立分支，以独立模块/页面/脚本补充 <strong>1~2 个不太复杂的额外小功能</strong>（如耗时与 Token 统计面板、错题导出或本地压测脚本），严格保证<strong>不影响原有主干程序正常运行</strong>。
+          </p>
+        </div>
+
+        <div class="h-step-card">
+          <div class="h-step-top">
+            <span class="h-step-badge">03</span>
+            <span class="h-step-label">第三步 · 实测写简历</span>
+          </div>
+          <h3>先复制 Step 01 提示词，再填 Step 02 简历</h3>
+          <p>
+            先用下方 <strong>Step 01</strong> 提示词让 AI 辅助完成安全二开与回归验收、拿到真实指标，再一键复制 <strong>Step 02</strong> 简历文案并将 <code>XX%</code> 替换为你的实测数据即可放心投递。
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Two Separated Copy Windows: Step 01 (Prompt) FIRST, Step 02 (Resume) SECOND -->
+    <section class="windows-grid" aria-label="Step 01 使用提示词与 Step 02 写简历文案">
+      <!-- STEP 01: Project Usage Prompt -->
+      <article class="copy-window" id="prompt" aria-labelledby="prompt-window-title">
+        <div class="window-chrome">
+          <div class="window-title-group">
+            <div class="step-num-badge step1" aria-hidden="true">01</div>
+            <div>
+              <span class="step-kicker">STEP 01 · 先做轻量二开</span>
+              <h2 class="window-title" id="prompt-window-title">使用项目的提示词</h2>
+            </div>
+          </div>
+          <button type="button" class="btn btn-primary btn-copy" id="copy-prompt-btn">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="9" y="9" width="13" height="13" rx="2" />
+              <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+            </svg>
+            一键复制提示词
+          </button>
+        </div>
+
+        <div class="window-subbar">
+          <span>直接粘贴给 Cursor / Claude Code / Codex 等 AI 编程助手，安全完成轻量扩展</span>
+          <span>Step 01 / 02</span>
+        </div>
+
+        <div class="window-body">
+          <div class="copy-surface">
+            <pre class="prompt-pre" id="prompt-content"></pre>
+          </div>
+        </div>
+
+        <div class="window-footer">
+          <span>内置「Fork 独立分支 + 不影响主干运行 + 控制复杂度」工程约束</span>
+          <button type="button" class="btn btn-copy" id="copy-prompt-btn-bottom">
+            复制 Step 01 提示词
+          </button>
+        </div>
+      </article>
+
+      <!-- STEP 02: Resume Copywriting -->
+      <article class="copy-window" id="resume" aria-labelledby="resume-window-title">
+        <div class="window-chrome">
+          <div class="window-title-group">
+            <div class="step-num-badge step2" aria-hidden="true">02</div>
+            <div>
+              <span class="step-kicker s2">STEP 02 · 再写进简历</span>
+              <h2 class="window-title" id="resume-window-title">写简历的文案</h2>
+            </div>
+          </div>
+          <button type="button" class="btn btn-primary btn-copy" id="copy-resume-btn">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="9" y="9" width="13" height="13" rx="2" />
+              <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+            </svg>
+            一键复制简历文案
+          </button>
+        </div>
+
+        <div class="window-subbar">
+          <span>保留 5 大核心架构亮点，可将 <strong>XX%</strong> 替换为你的本地实测数据</span>
+          <div class="segment" role="tablist" aria-label="简历文案显示格式">
+            <button type="button" class="segment-btn active" data-resume-mode="rendered">排版预览</button>
+            <button type="button" class="segment-btn" data-resume-mode="markdown">Markdown</button>
+            <button type="button" class="segment-btn" data-resume-mode="plain">纯文本</button>
+          </div>
+        </div>
+
+        <div class="window-body">
+          <div class="copy-surface" id="resume-surface">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+
+        <div class="window-footer">
+          <span id="resume-format-hint">当前复制格式：Markdown（可直接粘贴至简历工具）</span>
+          <button type="button" class="btn btn-copy" id="copy-resume-btn-bottom">
+            复制 Step 02 简历文案
+          </button>
+        </div>
+      </article>
+    </section>
+
+    <footer class="site-footer">
+      <span>PanelSage 开源项目 · 祝每一位认真准备的同学都能拿下心仪 Offer 🎉 欢迎去 <a href="https://github.com/Zhangqs9936/PanelSage" target="_blank" rel="noreferrer">GitHub 点亮 Star ⭐</a></span>
+      <span><a href="#prompt" data-jump="prompt">Step 01 使用提示词</a> · <a href="#resume" data-jump="resume">Step 02 写简历文案</a> · <a href="#gift-map" data-open-gift-map>资料进度地图</a></span>
+    </footer>
+  </main>
+
+  <!-- Opening Modal: Primary Goal = Sincerely Ask for a Star + Share Dev Journey + Wish Offer Success -->
+  <div class="modal-backdrop" id="star-appeal-modal" role="dialog" aria-modal="true" aria-labelledby="star-modal-title">
+    <div class="modal-shell">
+      <div class="modal-dialog">
+        <div class="modal-neon-header">
+          <div class="modal-head-top">
+            <span class="modal-led-pill">
+              <span class="led-bulb yellow"></span>
+              PLEASE LIGHT UP A STAR · PANELSAGE
+            </span>
+            <button type="button" class="modal-close" id="star-modal-close" aria-label="关闭弹窗">×</button>
+          </div>
+
+          <div class="modal-title-row">
+            <div class="modal-star-icon" aria-hidden="true">★</div>
+            <div>
+              <h2 class="modal-title" id="star-modal-title">恳请为我们点亮一颗 Star ⭐</h2>
+              <p class="modal-subtitle">开源不易，你的支持能让 PanelSage 走得更远 ✨</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="modal-body">
+          <p class="modal-greeting">
+            你好呀，欢迎来到 <strong>PanelSage</strong> 👋
+          </p>
+
+          <div class="modal-slim-track">
+            <div class="modal-slim-head">
+              <span>点亮 Star，领取更多实用就业资料</span>
+              <span class="star-count-pill" style="font-size:12px;padding:3px 10px;" data-star-count>★ --</span>
+            </div>
+            <div class="modal-slim-bar" aria-hidden="true">
+              <div class="modal-slim-fill" data-route-fill style="width: 24%;"></div>
+              <div class="modal-slim-dots" id="modal-slim-dots"></div>
+            </div>
+            <div class="modal-slim-foot">
+              <span id="modal-slim-status">4 份实用求职资料已就绪</span>
+              <span id="modal-slim-next">转发分享可加快解锁</span>
+            </div>
+          </div>
+
+          <div class="heart-letter-box">
+            <p>
+              倾注<strong>数月心血</strong>打磨的开源成果，已附赠<strong>二开提示词</strong>与<strong>简历参考文案</strong>，希望能帮你顺利上岸 🚀
+            </p>
+            <div class="star-plea-highlight">
+              ⭐ 如果对你有帮助，恳请花 2 秒点亮一颗 <strong>Star</strong>，一起解锁更多实用就业资料 ❤️
+            </div>
+          </div>
+        </div>
+
+        <div class="modal-footer">
+          <div class="modal-mobile-tip" id="modal-mobile-tip">
+            📱 若在微信/小红书内置浏览器未登录 GitHub，可点下方复制链接用系统浏览器打开
+          </div>
+          <a class="btn-neon-star modal-btn-star" href="https://github.com/Zhangqs9936/PanelSage" target="_blank" rel="noreferrer">
+            ⭐ 马上前往 GitHub 点亮 Star
+          </a>
+          <button type="button" class="px-open-map-btn" style="width:100%;max-width:260px;min-height:40px;" id="modal-claim-btn">
+            🎁 直接领取已解锁资料
+          </button>
+          <button type="button" class="modal-btn-copy-link" id="modal-copy-repo-btn">
+            复制仓库链接（浏览器/电脑打开点 Star）
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Compact Soft-Pixel Gift Progress & Claim Modal -->
+  <div class="gm-backdrop" id="gift-map-modal" role="dialog" aria-modal="true" aria-labelledby="gift-map-title">
+    <div class="gm-window">
+      <div class="gm-head">
+        <div class="gm-head-left">
+          <span aria-hidden="true" style="font-size:18px;">🏆</span>
+          <h2 class="gm-title" id="gift-map-title">实用就业资料 · 进度地图</h2>
+          <span class="gm-pill" id="gm-hud-stars">★ --</span>
+        </div>
+        <button type="button" class="gm-close" id="gift-map-close" aria-label="关闭资料地图">×</button>
+      </div>
+
+      <div class="gm-body" id="gm-body">
+        <div class="px-route-scroll">
+          <div class="px-snake light" data-snake-route="light"></div>
+        </div>
+
+        <div id="gm-burst-slot" style="display:none;margin-top:12px;"></div>
+        <div id="gm-detail-slot"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Fullscreen PDF Preview Zoom Lightbox -->
+  <div class="img-lightbox" id="img-lightbox" role="dialog" aria-modal="true" aria-label="资料预览放大">
+    <div class="img-lightbox-inner">
+      <div class="img-lightbox-head">
+        <span id="img-lightbox-title">PDF 实拍预览</span>
+        <button type="button" class="gm-close" id="img-lightbox-close" aria-label="关闭放大预览">×</button>
+      </div>
+      <div class="img-lightbox-body">
+        <img id="img-lightbox-src" src="" alt="资料预览大图" />
+      </div>
+    </div>
+  </div>
+
+  <!-- Bottom-Right Pixel Coder Agent Floating Promo -->
+  <aside class="ca-float" id="ca-float" aria-label="PanelSage 模拟面试与编程练习入口">
+    <button type="button" class="ca-close-btn" id="ca-close-btn" title="收起练习入口" aria-label="收起练习入口">×</button>
+
+    <a
+      class="ca-card-link"
+      id="ca-card-link"
+      href="../interview/new/"
+      target="_blank"
+      rel="noreferrer"
+    >
+      <span class="ca-hover-tip">&gt; 开始 PanelSage 面试练习 ↗</span>
+
+      <div class="ca-monitor-wrap">
+        <div class="ca-monitor">
+          <div class="ca-bezel-top">
+            <span class="ca-bezel-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+            <span class="ca-bezel-tag">PANELSAGE // PRACTICE</span>
+          </div>
+
+          <div class="ca-screen">
+            <svg class="ca-pixel-svg" viewBox="0 0 76 44" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <defs>
+                <!-- Rich 3D Arcade Gradient for "Coder" (Ice -> Cyan -> Electric Blue -> Neon Violet) -->
+                <linearGradient id="ca-grad-coder" x1="0%" y1="0%" x2="18%" y2="100%" gradientUnits="objectBoundingBox">
+                  <stop offset="0%" stop-color="#f0f9ff" />
+                  <stop offset="28%" stop-color="#22d3ee" />
+                  <stop offset="68%" stop-color="#38bdf8" />
+                  <stop offset="100%" stop-color="#818cf8" />
+                </linearGradient>
+
+                <!-- Rich 3D Arcade Gradient for "Agent" (Cream -> Gold -> Sunset Orange -> Neon Pink) -->
+                <linearGradient id="ca-grad-agent" x1="0%" y1="0%" x2="18%" y2="100%" gradientUnits="objectBoundingBox">
+                  <stop offset="0%" stop-color="#fefce8" />
+                  <stop offset="30%" stop-color="#facc15" />
+                  <stop offset="68%" stop-color="#fb923c" />
+                  <stop offset="100%" stop-color="#f472b6" />
+                </linearGradient>
+
+                <!-- Pixel-Grid Geometry: "Coder" (x=6..48, y=5..17) -->
+                <g id="ca-geom-coder">
+                  <!-- Big C (9x13) -->
+                  <rect x="8" y="5" width="5" height="2" />
+                  <rect x="7" y="6" width="2" height="2" />
+                  <rect x="12" y="6" width="2" height="2" />
+                  <rect x="6" y="7" width="2" height="9" />
+                  <rect x="7" y="15" width="2" height="2" />
+                  <rect x="12" y="15" width="2" height="2" />
+                  <rect x="8" y="16" width="5" height="2" />
+                  <!-- o (7x9) -->
+                  <rect x="17" y="9" width="5" height="2" />
+                  <rect x="16" y="10" width="2" height="7" />
+                  <rect x="21" y="10" width="2" height="7" />
+                  <rect x="17" y="16" width="5" height="2" />
+                  <!-- d (7x12) -->
+                  <rect x="29" y="6" width="2" height="12" />
+                  <rect x="26" y="9" width="4" height="2" />
+                  <rect x="25" y="10" width="2" height="7" />
+                  <rect x="26" y="16" width="4" height="2" />
+                  <!-- e (7x9) -->
+                  <rect x="34" y="9" width="5" height="2" />
+                  <rect x="33" y="10" width="2" height="7" />
+                  <rect x="38" y="10" width="2" height="4" />
+                  <rect x="34" y="12" width="5" height="2" />
+                  <rect x="34" y="16" width="5" height="2" />
+                  <!-- r (6x9) -->
+                  <rect x="42" y="9" width="2" height="9" />
+                  <rect x="44" y="10" width="2" height="2" />
+                  <rect x="45" y="9" width="3" height="2" />
+                </g>
+
+                <!-- Pixel-Grid Geometry: "Agent" (x=22..67, y=21..36, tightly staggered!) -->
+                <g id="ca-geom-agent">
+                  <!-- Big A (9x13) -->
+                  <rect x="24" y="21" width="5" height="2" />
+                  <rect x="23" y="22" width="2" height="3" />
+                  <rect x="28" y="22" width="2" height="3" />
+                  <rect x="22" y="24" width="2" height="10" />
+                  <rect x="29" y="24" width="2" height="10" />
+                  <rect x="23" y="28" width="7" height="2" />
+                  <!-- g (7x12) -->
+                  <rect x="34" y="25" width="5" height="2" />
+                  <rect x="33" y="26" width="2" height="6" />
+                  <rect x="38" y="26" width="2" height="10" />
+                  <rect x="34" y="31" width="5" height="2" />
+                  <rect x="34" y="35" width="5" height="2" />
+                  <!-- e (7x9) -->
+                  <rect x="43" y="25" width="5" height="2" />
+                  <rect x="42" y="26" width="2" height="7" />
+                  <rect x="47" y="26" width="2" height="4" />
+                  <rect x="43" y="28" width="5" height="2" />
+                  <rect x="43" y="32" width="5" height="2" />
+                  <!-- n (7x9) -->
+                  <rect x="51" y="25" width="2" height="9" />
+                  <rect x="53" y="25" width="4" height="2" />
+                  <rect x="56" y="26" width="2" height="8" />
+                  <!-- t (7x11) -->
+                  <rect x="61" y="23" width="2" height="10" />
+                  <rect x="59" y="26" width="6" height="2" />
+                  <rect x="62" y="32" width="4" height="2" />
+                </g>
+              </defs>
+
+              <!-- Ambient decorative pixel blocks / arcade stars -->
+              <g class="ca-pix-spark" fill="#ff2a85">
+                <rect x="62" y="6" width="1" height="5" />
+                <rect x="60" y="8" width="5" height="1" />
+              </g>
+              <g class="ca-pix-spark-2" fill="#22d3ee">
+                <rect x="54" y="13" width="2" height="2" />
+                <rect x="68" y="15" width="1" height="1" fill="#fde047" />
+              </g>
+              <g fill="#4ade80" class="ca-pix-blink">
+                <rect x="6" y="31" width="2" height="2" />
+                <rect x="8" y="33" width="2" height="2" />
+                <rect x="6" y="35" width="2" height="2" />
+                <rect x="11" y="36" width="5" height="2" />
+              </g>
+
+              <!-- 3D Extruded Multi-Layer Pixel "Coder" -->
+              <g class="ca-pix-coder">
+                <use href="#ca-geom-coder" transform="translate(2.5,2.5)" fill="#312e81" />
+                <use href="#ca-geom-coder" transform="translate(1.5,1.5)" fill="#2563eb" />
+                <use href="#ca-geom-coder" transform="translate(0.7,0.7)" fill="#06b6d4" />
+                <use href="#ca-geom-coder" fill="url(#ca-grad-coder)" />
+                <!-- Top specular pixel glints -->
+                <rect x="8" y="5" width="4" height="1" fill="#ffffff" opacity="0.85" />
+                <rect x="17" y="9" width="3" height="1" fill="#ffffff" opacity="0.7" />
+                <rect x="29" y="6" width="2" height="1" fill="#ffffff" opacity="0.7" />
+                <rect x="34" y="9" width="3" height="1" fill="#ffffff" opacity="0.7" />
+              </g>
+
+              <!-- 3D Extruded Multi-Layer Pixel "Agent" -->
+              <g class="ca-pix-agent">
+                <use href="#ca-geom-agent" transform="translate(2.5,2.5)" fill="#581c87" />
+                <use href="#ca-geom-agent" transform="translate(1.5,1.5)" fill="#be185d" />
+                <use href="#ca-geom-agent" transform="translate(0.7,0.7)" fill="#ea580c" />
+                <use href="#ca-geom-agent" fill="url(#ca-grad-agent)" />
+                <!-- Top specular pixel glints -->
+                <rect x="24" y="21" width="4" height="1" fill="#ffffff" opacity="0.88" />
+                <rect x="34" y="25" width="3" height="1" fill="#ffffff" opacity="0.7" />
+                <rect x="43" y="25" width="3" height="1" fill="#ffffff" opacity="0.7" />
+                <rect x="61" y="23" width="2" height="1" fill="#ffffff" opacity="0.7" />
+              </g>
+            </svg>
+
+            <span class="ca-click-ring" aria-hidden="true"></span>
+          </div>
+
+          <!-- Animated Pixel Mouse Cursor -->
+          <svg class="ca-cursor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <path d="M2 1h2v2h2v2h2v2h2v2h2v2h2v2H9v3H7v-3H5v2H3v2H2V1z" fill="#09090b" />
+            <path d="M3 3h1v2h2v2h2v2h2v2h2v1H8v3H7v-3H5v2H4v1H3V3z" fill="#ffffff" />
+          </svg>
+        </div>
+        <div class="ca-stand-neck" aria-hidden="true"></div>
+        <div class="ca-stand-base" aria-hidden="true"></div>
+      </div>
+
+      <!-- Tier 2: White-bg, Black-text, Crisp Outlined Box -->
+      <div class="ca-title-box">
+        Coder Agent
+        <span class="ca-title-sub">PanelSage 面试工作台</span>
+      </div>
+
+      <!-- Tier 3: Bottom Pixel-Font "开始练习" Box -->
+      <div class="ca-new-box">
+        <span class="ca-new-arrow" aria-hidden="true">▶</span>
+        <span class="ca-new-pixel-text">开始练习</span>
+      </div>
+    </a>
+
+    <button type="button" class="ca-mini-dock" id="ca-mini-dock" aria-label="展开 编程练习入口">
+      <span style="color:#22d3ee;">Coder</span>
+      <span>练习</span>
+    </button>
+  </aside>
+
+  <div class="copy-nudge" id="copy-star-nudge" role="region" aria-label="点亮 Star 支持项目">
+    <div class="copy-nudge-head">
+      <div>
+        <p class="copy-nudge-title">✅ 复制成功！觉得有帮助的话</p>
+        <p class="copy-nudge-desc" id="copy-nudge-desc">顺手点一颗 Star，助力解锁下一档求职干货更新 ⭐</p>
+      </div>
+      <button type="button" class="copy-nudge-close" id="copy-nudge-close" aria-label="关闭提示">×</button>
+    </div>
+    <div class="copy-nudge-actions">
+      <a class="copy-nudge-star" href="https://github.com/Zhangqs9936/PanelSage" target="_blank" rel="noreferrer">
+        ⭐ 前往 GitHub 点 Star
+      </a>
+      <button type="button" class="copy-nudge-copy" id="nudge-copy-repo-btn">
+        复制仓库链接
+      </button>
+    </div>
+  </div>
+
+  <div class="toast" id="ob-toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      const RESUME_MARKDOWN = `### PanelSage — 基于 Multi-Agent 与 GraphRAG 的智能面试 Agent
+
+**核心技术栈：** Multi-Agent、GraphRAG、MCP、FastAPI、Redis
+
+**项目描述：** 针对传统面试辅导系统题目与个人项目关联度低、多轮追问能力不足、历史面试经验难以复用等问题，构建基于 Multi-Agent 与 GraphRAG 的个性化面试系统，实现简历驱动的动态备题、项目深挖、在线判题、真实面试复盘及个性化能力提升闭环。
+
+- **Multi-Agent 编排与动态决策：** 将面试流程解耦为规划、出题、追问、评分及终评等独立角色，基于状态机管理阶段流转、追问深度与轮次预算；结合候选人实时回答动态决策追问方向，将评分与追问决策并行执行，通过重复问题检测及确定性状态校验约束 Agent 行为，单轮响应耗时降低 XX%。
+- **GraphRAG 三图架构与双路召回：** 针对传统向量检索难以区分相同技术栈下不同业务场景的问题，构建知识元数据图（MG）、业务场景图（SG）及追问轨迹图（TG）；基于简历项目画像提取场景与知识点锚点，通过双路有界 BFS、跨项目去重、通道配额及 LLM Rerank 实现精准选题，图谱覆盖 23,013 道题目、263 个知识点、56 个业务场景及 29,208 条关系，Recall@K 较传统向量检索提升 XX%。
+- **追问经验沉淀与反馈驱动优化：** 设计基于 Trace Graph 的跨会话经验复用机制，将追问抽象为考察意图、具体问题及触发条件三元组，通过实际采用事件构建有向追问路径，结合曝光次数、命中率及冷节点过滤实现候选治理；保留低样本节点以缓解冷启动问题，降低重复生成开销，历史追问复用率达到 XX%。
+- **Agent Runtime 与可靠性保障：** 基于 Redis Checkpoint 与文件兜底机制实现会话持久化及断点恢复，通过提交幂等校验、会话版本控制避免重复执行与状态冲突；结合 SSE 流式输出、WebSocket 状态同步及节点级 Tracing，实现长轮次 Agent 交互的状态管理与异常定位。
+- **工具执行与 MCP 外部能力扩展：** 基于 MCP Streamable HTTP 接入钉钉闪记等外部服务，实现工具发现、鉴权调用及真实面试材料复盘；构建独立 Docker 判题沙箱，支持四种编程语言，通过参考解随机对拍及性能测试实现确定性判题，将代码正确性判断与 LLM 主观评价解耦。`;
+
+      const RESUME_PLAIN = `PanelSage — 基于 Multi-Agent 与 GraphRAG 的智能面试 Agent
+
+核心技术栈：Multi-Agent、GraphRAG、MCP、FastAPI、Redis
+
+项目描述：针对传统面试辅导系统题目与个人项目关联度低、多轮追问能力不足、历史面试经验难以复用等问题，构建基于 Multi-Agent 与 GraphRAG 的个性化面试系统，实现简历驱动的动态备题、项目深挖、在线判题、真实面试复盘及个性化能力提升闭环。
+
+• Multi-Agent 编排与动态决策：将面试流程解耦为规划、出题、追问、评分及终评等独立角色，基于状态机管理阶段流转、追问深度与轮次预算；结合候选人实时回答动态决策追问方向，将评分与追问决策并行执行，通过重复问题检测及确定性状态校验约束 Agent 行为，单轮响应耗时降低 XX%。
+• GraphRAG 三图架构与双路召回：针对传统向量检索难以区分相同技术栈下不同业务场景的问题，构建知识元数据图（MG）、业务场景图（SG）及追问轨迹图（TG）；基于简历项目画像提取场景与知识点锚点，通过双路有界 BFS、跨项目去重、通道配额及 LLM Rerank 实现精准选题，图谱覆盖 23,013 道题目、263 个知识点、56 个业务场景及 29,208 条关系，Recall@K 较传统向量检索提升 XX%。
+• 追问经验沉淀与反馈驱动优化：设计基于 Trace Graph 的跨会话经验复用机制，将追问抽象为考察意图、具体问题及触发条件三元组，通过实际采用事件构建有向追问路径，结合曝光次数、命中率及冷节点过滤实现候选治理；保留低样本节点以缓解冷启动问题，降低重复生成开销，历史追问复用率达到 XX%。
+• Agent Runtime 与可靠性保障：基于 Redis Checkpoint 与文件兜底机制实现会话持久化及断点恢复，通过提交幂等校验、会话版本控制避免重复执行与状态冲突；结合 SSE 流式输出、WebSocket 状态同步及节点级 Tracing，实现长轮次 Agent 交互的状态管理与异常定位。
+• 工具执行与 MCP 外部能力扩展：基于 MCP Streamable HTTP 接入钉钉闪记等外部服务，实现工具发现、鉴权调用及真实面试材料复盘；构建独立 Docker 判题沙箱，支持四种编程语言，通过参考解随机对拍及性能测试实现确定性判题，将代码正确性判断与 LLM 主观评价解耦。`;
+
+      const RESUME_RENDERED_HTML = `
+        <div class="resume-doc">
+          <h3>PanelSage — 基于 Multi-Agent 与 GraphRAG 的智能面试 Agent</h3>
+          <p><strong>核心技术栈：</strong> Multi-Agent、GraphRAG、MCP、FastAPI、Redis</p>
+          <p><strong>项目描述：</strong> 针对传统面试辅导系统题目与个人项目关联度低、多轮追问能力不足、历史面试经验难以复用等问题，构建基于 Multi-Agent 与 GraphRAG 的个性化面试系统，实现简历驱动的动态备题、项目深挖、在线判题、真实面试复盘及个性化能力提升闭环。</p>
+          <ul>
+            <li><strong>Multi-Agent 编排与动态决策：</strong> 将面试流程解耦为规划、出题、追问、评分及终评等独立角色，基于状态机管理阶段流转、追问深度与轮次预算；结合候选人实时回答动态决策追问方向，将评分与追问决策并行执行，通过重复问题检测及确定性状态校验约束 Agent 行为，单轮响应耗时降低 <span class="xx-pill">XX%</span>。</li>
+            <li><strong>GraphRAG 三图架构与双路召回：</strong> 针对传统向量检索难以区分相同技术栈下不同业务场景的问题，构建知识元数据图（MG）、业务场景图（SG）及追问轨迹图（TG）；基于简历项目画像提取场景与知识点锚点，通过双路有界 BFS、跨项目去重、通道配额及 LLM Rerank 实现精准选题，图谱覆盖 23,013 道题目、263 个知识点、56 个业务场景及 29,208 条关系，Recall@K 较传统向量检索提升 <span class="xx-pill">XX%</span>。</li>
+            <li><strong>追问经验沉淀与反馈驱动优化：</strong> 设计基于 Trace Graph 的跨会话经验复用机制，将追问抽象为考察意图、具体问题及触发条件三元组，通过实际采用事件构建有向追问路径，结合曝光次数、命中率及冷节点过滤实现候选治理；保留低样本节点以缓解冷启动问题，降低重复生成开销，历史追问复用率达到 <span class="xx-pill">XX%</span>。</li>
+            <li><strong>Agent Runtime 与可靠性保障：</strong> 基于 Redis Checkpoint 与文件兜底机制实现会话持久化及断点恢复，通过提交幂等校验、会话版本控制避免重复执行与状态冲突；结合 SSE 流式输出、WebSocket 状态同步及节点级 Tracing，实现长轮次 Agent 交互的状态管理与异常定位。</li>
+            <li><strong>工具执行与 MCP 外部能力扩展：</strong> 基于 MCP Streamable HTTP 接入钉钉闪记等外部服务，实现工具发现、鉴权调用及真实面试材料复盘；构建独立 Docker 判题沙箱，支持四种编程语言，通过参考解随机对拍及性能测试实现确定性判题，将代码正确性判断与 LLM 主观评价解耦。</li>
+          </ul>
+        </div>
+      `;
+
+      const PROJECT_PROMPT = `我正在基于自己 Fork 的开源项目 PanelSage（一个基于 Multi-Agent、GraphRAG 与 MCP 的 AI 技术面试系统）做轻量级二次开发，用来丰富我的个人技术项目实践与求职经历。
+
+请你作为我的资深工程搭档，严格遵守以下开发原则协助我：
+
+【一、核心边界与安全约束（必须严格遵守）】
+1. 绝不破坏主干运行：不要重构或修改 PanelSage 原有的核心面试状态机、GraphRAG 快照加载逻辑、判题沙箱与原有生产部署配置，确保原有主流程（开练、项目深挖、手撕判题、实战复盘、能力报告）100% 正常稳定运行。
+2. 独立分支与低侵入实现：请先指导我从 main 切出独立的功能分支（如 feat/my-extension），新增功能尽量采用独立模块、独立接口/页面或独立脚本实现，改动面小、边界清晰、随时可回滚。
+3. 控制复杂度：额外功能不需要做得特别复杂，优先做到「轻量、完整、可演示、能在面试中讲透技术取舍与验证结果」。
+
+【二、请按以下 4 步带我完成】
+Step 1 · 架构导读：先扫描当前仓库目录，用简洁清晰的方式帮我梳理 Multi-Agent 编排、GraphRAG（MG/SG/TG 三图）、Trace Graph 追问复用、MCP 实战复盘及 Redis Checkpoint 的核心代码入口。
+Step 2 · 轻量功能选型：结合本仓库现有结构，给我推荐 3 个复杂度适中、不侵入主干且有面试加分价值的轻量扩展方案（例如：① 独立的 Agent 单轮耗时与 Token 成本观测面板；② 面试错题本收藏与 Markdown 复盘导出；③ 独立的本地压测/评测脚本，用于真实测出简历中 XX% 的耗时与召回指标），等我选定其中一个后再动手写代码。
+Step 3 · 编码与回归验证：我确认方案后，再开始实现代码；实现完成后，给出具体的本地启动命令、主干功能零回归检查清单，以及新增功能的验收步骤。
+Step 4 · 面试复盘整理：最后帮我总结本次增量改动的实现思路、关键取舍，以及 5 个面试官最可能追问的深度问题与回答要点，方便我结合自己的实测数据完善简历。
+
+请先执行 Step 1 和 Step 2，先不要直接修改任何代码。`;
+
+      // Render prompt
+      document.getElementById("prompt-content").textContent = PROJECT_PROMPT;
+
+      // Resume mode switcher
+      let currentResumeMode = "rendered";
+      const resumeSurface = document.getElementById("resume-surface");
+      const resumeHint = document.getElementById("resume-format-hint");
+
+      function renderResume() {
+        if (currentResumeMode === "rendered") {
+          resumeSurface.innerHTML = RESUME_RENDERED_HTML;
+          resumeHint.textContent = "当前复制格式：Markdown（可直接粘贴至简历或文档工具）";
+        } else if (currentResumeMode === "markdown") {
+          const pre = document.createElement("pre");
+          pre.className = "raw-pre";
+          pre.textContent = RESUME_MARKDOWN;
+          resumeSurface.innerHTML = "";
+          resumeSurface.appendChild(pre);
+          resumeHint.textContent = "当前复制格式：Markdown 原文";
+        } else {
+          const pre = document.createElement("pre");
+          pre.className = "raw-pre";
+          pre.textContent = RESUME_PLAIN;
+          resumeSurface.innerHTML = "";
+          resumeSurface.appendChild(pre);
+          resumeHint.textContent = "当前复制格式：纯文本（适合 Word / 超级简历 / Boss 直聘）";
+        }
+      }
+
+      document.querySelectorAll("[data-resume-mode]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          currentResumeMode = btn.dataset.resumeMode;
+          document.querySelectorAll("[data-resume-mode]").forEach((b) => {
+            b.classList.toggle("active", b === btn);
+          });
+          renderResume();
+        });
+      });
+
+      renderResume();
+
+      // Toast + Clipboard helper
+      let toastTimer = null;
+      const toastEl = document.getElementById("ob-toast");
+      function showToast(msg) {
+        toastEl.textContent = msg;
+        toastEl.classList.add("show");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toastEl.classList.remove("show"), 2200);
+      }
+
+      async function copyText(text, btn, msg) {
+        let ok = false;
+        try {
+          if (navigator.clipboard && window.isSecureContext) {
+            await navigator.clipboard.writeText(text);
+            ok = true;
+          }
+        } catch (_) {
+          ok = false;
+        }
+        if (!ok) {
+          const ta = document.createElement("textarea");
+          ta.value = text;
+          ta.setAttribute("readonly", "");
+          ta.style.position = "fixed";
+          ta.style.top = "-9999px";
+          document.body.appendChild(ta);
+          ta.select();
+          try { ok = document.execCommand("copy"); } catch (_) { ok = false; }
+          document.body.removeChild(ta);
+        }
+        if (ok) {
+          showToast(msg);
+          if (btn) {
+            if (!btn.dataset.origHtml) btn.dataset.origHtml = btn.innerHTML;
+            btn.classList.add("copied");
+            btn.innerHTML = '<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="m5 13 4 4L19 7" stroke-linecap="round" stroke-linejoin="round"/></svg>已复制';
+            clearTimeout(btn._t);
+            btn._t = setTimeout(() => {
+              btn.classList.remove("copied");
+              btn.innerHTML = btn.dataset.origHtml;
+            }, 1800);
+          }
+        } else {
+          showToast("自动复制受限，请手动选中框内文案复制");
+        }
+      }
+
+      const REPO_URL = "https://github.com/Zhangqs9936/PanelSage";
+      const GUIDE_URL = "https://Zhangqs9936.github.io/PanelSage/guide/";
+      const STAR_CACHE_KEY = "panelsage_star_count_cache_v1";
+      const NUDGE_DISMISS_KEY = "panelsage_copy_nudge_dismissed_v1";
+      const DEFAULT_MILESTONES = [
+        {
+          stage: 1, code: "LV.1", target: 25, title: "高频八股精选速查手册", short: "八股速查手册", tag: "84 题 · MD",
+          file: "./gifts/stage01-bagu-cheatsheet.md", fileName: "PanelSage-LV1-高频八股精选速查手册.md", fileType: "md", ready: true, active: true, sizeLabel: "41 KB",
+        },
+        {
+          stage: 2, code: "LV.2", target: 60, title: "项目深挖话术与追问拆解卡", short: "81页深挖拆解卡", tag: "81 页 · PDF",
+          file: "./gifts/stage02-project-deepdive.pdf", fileName: "PanelSage-LV2-81页技术面试项目深挖话术与追问拆解卡.pdf", fileType: "pdf",
+          previewImage: "./previews/lv2-preview.webp", previewCaption: "81 页高清 PDF 实拍预览（封面 + 内页拆解卡）",
+          ready: true, active: true, sizeLabel: "200 KB",
+        },
+        {
+          stage: 3, code: "LV.3", target: 110, title: "23,013+ 真题分类题库精选包", short: "真题分类精选包", tag: "160 题 · MD",
+          file: "./gifts/stage03-question-pack.md", fileName: "PanelSage-LV3-真题分类题库精选包.md", fileType: "md", ready: true, active: true, sizeLabel: "77 KB",
+        },
+        {
+          stage: 4, code: "LV.4", target: 150, title: "AI 面试官 & 复盘 Prompt 实战宝典", short: "AI复盘Prompt宝典", tag: "PDF + MD",
+          file: "./gifts/stage04-ai-prompts.pdf", fileName: "PanelSage-LV4-AI面试官与复盘Prompt实战宝典.pdf", fileType: "pdf",
+          previewFile: "./gifts/stage04-ai-prompts.md", previewFileName: "PanelSage-LV4-AI面试官与复盘Prompt实战宝典.md",
+          previewImage: "./previews/lv4-preview.webp", previewCaption: "34 页典藏版 PDF 实拍预览（封面 + 面试急救速查表）",
+          ready: true, active: true, sizeLabel: "2.6 MB PDF",
+        },
+        {
+          stage: 5, code: "LV.5", target: 250, giftTier: "small", title: "PanelSage 全链路架构深挖 50 问 & 面试官连环拷打逐字稿", short: "本项目拷打50问", tag: "小礼包 · 定制秘籍",
+          desc: "专为把 PanelSage 写进简历的同学定制！围绕 Multi-Agent 状态机、GraphRAG 三图检索、Docker 判题沙箱、SSE/WS 断点恢复与 MCP 实战复盘，拆解 50 道面试官高频连环深挖题与高分逐字作答模板，阶段性小礼包福利。",
+          file: "./gifts/stage05-panelsage-deepdive-50.pdf", fileName: "PanelSage-LV5-全链路架构深挖50问与面试官连环拷打逐字稿.pdf", fileType: "pdf", ready: false, active: false, sizeLabel: "定制小礼包筹备中",
+        },
+        {
+          stage: 6, code: "LV.6", target: 320, title: "PanelSage 分岗位差异化二开方案 & 真实压测采数指南", short: "本项目二开方案", tag: "定制筹备中",
+          desc: "面向后端、AI Agent 与全栈不同投递方向，提供 PanelSage 防撞车差异化二开模块清单、架构演进讲法与本地压测采数指引，帮你轻松做出独一无二的简历亮点。",
+          file: "./gifts/stage06-panelsage-customization-guide.md", fileName: "PanelSage-LV6-分岗位差异化二开方案与压测采数指南.md", fileType: "md", ready: false, active: false, sizeLabel: "定制筹备中",
+        },
+        {
+          stage: 7, code: "LV.7", target: 400, title: "大厂简历量化改写 & 终面反问谈薪避坑全攻略", short: "简历谈薪攻略", tag: "筹备中",
+          desc: "从项目成果量化表达、HR 终面高频杀招到多 Offer 博弈谈薪话术，一站式拿下更高总包。",
+          file: "./gifts/stage07-resume-salary-guide.md", fileName: "PanelSage-LV7-大厂简历量化改写与终面谈薪避坑全攻略.md", fileType: "md", ready: false, active: false, sizeLabel: "筹备中",
+        },
+        {
+          stage: 8, code: "LV.8", target: 600, giftTier: "mega", title: "企业级神秘重磅项目（完整源码 + 架构实战）", short: "企业级神秘项目", tag: "终极大礼包 · 敬请期待",
+          desc: "终极社区重磅福利！达成 600 Stars 解锁作者压箱底的企业级神秘重磅开源项目，包含完整可运行工程源码、架构设计文档与简历深度包装方案。",
+          file: "", fileName: "PanelSage-LV8-企业级神秘重磅项目.md", fileType: "md", ready: false, active: false, sizeLabel: "终极神秘大礼包",
+        },
+      ];
+
+      let MILESTONES = DEFAULT_MILESTONES.slice();
+      let currentStars = null;
+      let selectedStage = 1;
+      let shareChannel = "xhs";
+      let currentGiftMd = "";
+      let burstTimer = null;
+      let pendingCelebrate = false;
+
+      function getActiveMilestones() {
+        const list = MILESTONES.filter((m) => m.active !== false);
+        return list.length ? list : MILESTONES.slice(0, 4);
+      }
+
+      function getFutureMilestones() {
+        return MILESTONES.filter((m) => m.active === false);
+      }
+
+      function pixelLockSvg(color, hole) {
+        return `<svg class="px-node-icon" viewBox="0 0 16 16" aria-hidden="true">
+          <rect x="5" y="2" width="6" height="2" fill="${color}"/>
+          <rect x="4" y="4" width="2" height="3" fill="${color}"/>
+          <rect x="10" y="4" width="2" height="3" fill="${color}"/>
+          <rect x="3" y="7" width="10" height="7" fill="${color}"/>
+          <rect x="7" y="9" width="2" height="3" fill="${hole}"/>
+        </svg>`;
+      }
+
+      function pixelChestOpenSvg() {
+        return `<svg class="px-node-icon" viewBox="0 0 16 16" aria-hidden="true">
+          <rect x="3" y="3" width="10" height="3" fill="#fde047"/>
+          <rect x="2" y="6" width="12" height="8" fill="#052e16"/>
+          <rect x="3" y="7" width="10" height="6" fill="#4ade80"/>
+          <rect x="6" y="8" width="4" height="3" fill="#fde047"/>
+        </svg>`;
+      }
+
+      function pixelSmallGiftSvg() {
+        return `<svg class="px-node-icon" viewBox="0 0 16 16" aria-hidden="true">
+          <rect x="5" y="2" width="2" height="2" fill="#fde047"/>
+          <rect x="9" y="2" width="2" height="2" fill="#fde047"/>
+          <rect x="7" y="3" width="2" height="2" fill="#f59e0b"/>
+          <rect x="3" y="5" width="10" height="3" fill="#fb923c"/>
+          <rect x="3" y="7" width="10" height="1" fill="#c2410c"/>
+          <rect x="4" y="8" width="8" height="6" fill="#f97316"/>
+          <rect x="4" y="13" width="8" height="1" fill="#9a3412"/>
+          <rect x="7" y="5" width="2" height="9" fill="#fde047"/>
+          <rect x="4" y="10" width="8" height="2" fill="#fde047"/>
+          <rect x="7" y="10" width="2" height="2" fill="#fef9c3"/>
+        </svg>`;
+      }
+
+      function pixelMegaGiftSvg() {
+        return `<svg class="px-node-icon" viewBox="0 0 20 20" aria-hidden="true">
+          <rect x="2" y="1" width="1" height="3" fill="#fef08a"/>
+          <rect x="1" y="2" width="3" height="1" fill="#fef08a"/>
+          <rect x="17" y="1" width="1" height="3" fill="#67e8f9"/>
+          <rect x="16" y="2" width="3" height="1" fill="#67e8f9"/>
+          <rect x="6" y="2" width="3" height="1" fill="#fde047"/>
+          <rect x="11" y="2" width="3" height="1" fill="#fde047"/>
+          <rect x="5" y="3" width="4" height="2" fill="#fde047"/>
+          <rect x="11" y="3" width="4" height="2" fill="#fde047"/>
+          <rect x="6" y="4" width="2" height="1" fill="#f59e0b"/>
+          <rect x="12" y="4" width="2" height="1" fill="#f59e0b"/>
+          <rect x="9" y="3" width="2" height="3" fill="#fef9c3"/>
+          <rect x="2" y="6" width="16" height="3" fill="#f43f5e"/>
+          <rect x="2" y="6" width="16" height="1" fill="#fda4af"/>
+          <rect x="2" y="9" width="16" height="1" fill="#881337"/>
+          <rect x="3" y="10" width="14" height="8" fill="#e11d48"/>
+          <rect x="3" y="10" width="1" height="7" fill="#fb7185"/>
+          <rect x="15" y="10" width="2" height="8" fill="#9f1239"/>
+          <rect x="3" y="17" width="14" height="1" fill="#881337"/>
+          <rect x="9" y="6" width="2" height="12" fill="#fde047"/>
+          <rect x="3" y="13" width="14" height="2" fill="#fde047"/>
+          <rect x="8" y="12" width="4" height="4" fill="#f59e0b"/>
+          <rect x="9" y="13" width="2" height="2" fill="#fef9c3"/>
+        </svg>`;
+      }
+
+      function escapeHtml(str) {
+        return String(str)
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;");
+      }
+
+      function renderSimpleMarkdown(md) {
+        const lines = String(md || "").replace(/\r\n?/g, "\n").split("\n");
+        let html = "", inCode = false, inList = false, inTable = false;
+        const fmt = (s) =>
+          escapeHtml(s)
+            .replace(/`([^`]+)`/g, "<code>$1</code>")
+            .replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>")
+            .replace(/(https?:\/\/[^\s<)]+)/g, '<a href="$1" target="_blank" rel="noreferrer" style="color:#2563eb;text-decoration:underline;">$1</a>');
+        const closeList = () => { if (inList) { html += "</ul>"; inList = false; } };
+        const closeTable = () => { if (inTable) { html += "</tbody></table>"; inTable = false; } };
+        for (const line of lines) {
+          if (line.startsWith("```")) {
+            closeList(); closeTable();
+            html += inCode ? "</code></pre>" : "<pre><code>";
+            inCode = !inCode;
+            continue;
+          }
+          if (inCode) { html += escapeHtml(line) + "\n"; continue; }
+          const t = line.trim();
+          if (!t) { closeList(); closeTable(); continue; }
+          if (/^---+$/.test(t)) { closeList(); closeTable(); html += "<hr>"; continue; }
+          if (t.startsWith("|") && t.endsWith("|")) {
+            closeList();
+            const cells = t.slice(1, -1).split("|").map((c) => c.trim());
+            if (cells.every((c) => /^:?-+:?$/.test(c))) continue;
+            if (!inTable) {
+              inTable = true;
+              html += "<table><thead><tr>" + cells.map((c) => `<th>${fmt(c)}</th>`).join("") + "</tr></thead><tbody>";
+            } else {
+              html += "<tr>" + cells.map((c) => `<td>${fmt(c)}</td>`).join("") + "</tr>";
+            }
+            continue;
+          } else {
+            closeTable();
+          }
+          if (t.startsWith("### ")) { closeList(); html += `<h3>${fmt(t.slice(4))}</h3>`; continue; }
+          if (t.startsWith("## ")) { closeList(); html += `<h2>${fmt(t.slice(3))}</h2>`; continue; }
+          if (t.startsWith("# ")) { closeList(); html += `<h1>${fmt(t.slice(2))}</h1>`; continue; }
+          if (t.startsWith("> ")) { closeList(); html += `<blockquote>${fmt(t.slice(2))}</blockquote>`; continue; }
+          if (/^[-*]\s+/.test(t) || /^\d+\.\s+/.test(t)) {
+            if (!inList) { html += "<ul>"; inList = true; }
+            html += `<li>${fmt(t.replace(/^([-*]|\d+\.)\s+/, ""))}</li>`;
+            continue;
+          }
+          closeList();
+          html += `<p>${fmt(t)}</p>`;
+        }
+        if (inCode) html += "</code></pre>";
+        closeList(); closeTable();
+        return html;
+      }
+
+      function getProgressPct(stars) {
+        const active = getActiveMilestones();
+        if (stars === null || stars === undefined || stars <= 0) return 0;
+        const n = active.length;
+        if (n <= 1) return stars >= active[0].target ? 100 : 0;
+        for (let i = 0; i < n; i++) {
+          if (stars <= active[i].target) {
+            if (i === 0) return Math.round((stars / active[0].target) * 16);
+            const prev = active[i - 1].target;
+            const seg = 100 / (n - 1);
+            return Math.round((i - 1) * seg + ((stars - prev) / (active[i].target - prev)) * seg);
+          }
+        }
+        return 100;
+      }
+
+      function getShareText(channel) {
+        if (channel === "dy") {
+          return "真别再往简历里塞传统翻译器 Demo 或花钱买的烂大街项目了，去 GitHub 搜 PanelSage，企业级贴近真实业务还能落地跑通的开源项目，面试比付费项目更亮眼更靠谱，点够 Star 作者还送一整套求职资料";
+        }
+        if (channel === "group") {
+          return `给正在找工作的同学安利个开源项目 PanelSage：不是传统翻译器那种玩具 Demo，而是企业级、贴近真实业务场景且能落地的 AI 模拟面试系统，比很多花钱买的项目在面试里更亮眼更靠谱，点够 Star 还能解锁全套求职资料与终极项目：${REPO_URL}`;
+        }
+        return [
+          "秋招/春招简历别再塞传统翻译器 Demo 或花钱买的撞车项目了！",
+          "最近在 GitHub 发现一个开源的企业级 AI 模拟面试项目 PanelSage，贴近真实业务场景而且能直接跑通落地（Multi-Agent 追问 + GraphRAG 题库 + 在线判题 + 录音复盘），比很多付费项目在面试里更亮眼、更扛深挖。",
+          "自己跑通做点轻量二开写进简历靠谱多了，去 GitHub 搜 PanelSage 点颗 Star 还能解锁一整套实用求职资料～",
+          "#程序员求职 #简历项目 #秋招 #春招 #GitHub开源",
+        ].join("\n");
+      }
+
+      function renderShareCard() {
+        const box = document.getElementById("share-preview-text");
+        if (box) box.textContent = getShareText(shareChannel);
+        document.querySelectorAll("[data-share-ch]").forEach((btn) => {
+          btn.classList.toggle("active", btn.dataset.shareCh === shareChannel);
+        });
+      }
+
+      document.querySelectorAll("[data-share-ch]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          shareChannel = btn.dataset.shareCh;
+          renderShareCard();
+        });
+      });
+
+      const copyShareBtn = document.getElementById("copy-share-btn");
+      if (copyShareBtn) {
+        copyShareBtn.addEventListener("click", function () {
+          copyText(getShareText(shareChannel), this, "✓ 已复制！快去小红书 / 评论区推荐给更多找工作的同学吧");
+        });
+      }
+
+      const jumpShareBtn = document.getElementById("jump-share-btn");
+      const shareBoostSection = document.getElementById("share-boost");
+      if (jumpShareBtn && shareBoostSection) {
+        jumpShareBtn.addEventListener("click", () => {
+          shareBoostSection.scrollIntoView({ behavior: "smooth", block: "center" });
+          shareBoostSection.classList.add("share-highlight");
+          setTimeout(() => shareBoostSection.classList.remove("share-highlight"), 1800);
+        });
+      }
+
+      const giftModal = document.getElementById("gift-map-modal");
+      const burstSlot = document.getElementById("gm-burst-slot");
+      const detailSlot = document.getElementById("gm-detail-slot");
+
+      function playClaimBurst(m, onDone) {
+        if (!burstSlot || !detailSlot) { onDone(); return; }
+        detailSlot.style.display = "none";
+        burstSlot.style.display = "";
+        burstSlot.innerHTML = `
+          <div class="gm-burst">
+            <div class="gm-burst-particles" id="gm-particles"></div>
+            <div class="gm-burst-icon">🎁</div>
+            <div class="gm-burst-title">GET! ${escapeHtml(m.code)} 领取成功</div>
+            <p class="gm-burst-sub">已为你打开「${escapeHtml(m.short)}」</p>
+          </div>
+        `;
+        const holder = document.getElementById("gm-particles");
+        const colors = ["#fde047", "#4ade80", "#38bdf8", "#fb7185", "#a78bfa", "#ffffff"];
+        for (let i = 0; i < 18; i++) {
+          const dot = document.createElement("span");
+          dot.className = "gm-particle";
+          const a = (Math.PI * 2 * i) / 18 + (Math.random() - 0.5) * 0.25;
+          const dist = 56 + Math.random() * 96;
+          dot.style.background = colors[i % colors.length];
+          dot.style.setProperty("--dx", `${Math.round(Math.cos(a) * dist)}px`);
+          dot.style.setProperty("--dy", `${Math.round(Math.sin(a) * dist)}px`);
+          dot.style.setProperty("--rot", `${Math.round((Math.random() - 0.5) * 280)}deg`);
+          holder.appendChild(dot);
+        }
+        clearTimeout(burstTimer);
+        burstTimer = setTimeout(() => {
+          burstSlot.style.display = "none";
+          detailSlot.style.display = "";
+          onDone();
+        }, 720);
+      }
+
+      function renderDetailPanel(stageNum) {
+        if (!detailSlot) return;
+        const m = MILESTONES.find((x) => x.stage === stageNum) || MILESTONES[0];
+        if (!m) return;
+        selectedStage = m.stage;
+        const isPdf = m.fileType === "pdf";
+        const previewSrc = isPdf ? m.previewFile : m.file;
+
+        if (currentStars === null) {
+          detailSlot.innerHTML = `
+            <div class="gm-detail">
+              <div class="gm-detail-title">${escapeHtml(m.code)} · ${escapeHtml(m.title)}</div>
+              <div class="gm-detail-meta">正在同步实时 Star 进度…</div>
+            </div>
+          `;
+          return;
+        }
+
+        const unlocked = currentStars >= m.target;
+        const remain = Math.max(0, m.target - currentStars);
+
+        const lv2Target = (MILESTONES.find((x) => x.stage === 2) || {}).target || 60;
+        const lv4Target = (MILESTONES.find((x) => x.stage === 4) || {}).target || 150;
+        const teaserHtml = m.previewImage
+          ? `
+            <div class="gm-teaser-box">
+              <div class="gm-teaser-head">
+                <span>${escapeHtml(m.previewCaption || "PDF 实拍预览（封面 + 内页）")}</span>
+                <span style="color:#2563eb;">点击放大</span>
+              </div>
+              <button type="button" class="pdf-teaser-img-btn" data-zoom-img="${m.previewImage}" data-zoom-title="${escapeHtml(m.code + " · " + m.title)}">
+                <img src="${m.previewImage}" alt="${escapeHtml(m.title)} 预览" />
+              </button>
+            </div>
+          `
+          : `
+            <div class="gm-teaser-box">
+              <div class="gm-teaser-head">
+                <span>后面还有精美 PDF 待解锁（点击放大实拍预览）</span>
+              </div>
+              <div class="gm-teaser-grid">
+                <button type="button" class="gm-teaser-mini" data-zoom-img="./previews/lv2-preview.webp" data-zoom-title="LV.2（${lv2Target}★）· 81页项目深挖话术与追问拆解卡">
+                  <img src="./previews/lv2-preview.webp" alt="LV.2 81页项目深挖PDF预览" loading="lazy" />
+                  <span>LV.2 · 81页深挖拆解卡（${lv2Target}★）</span>
+                </button>
+                <button type="button" class="gm-teaser-mini" data-zoom-img="./previews/lv4-preview.webp" data-zoom-title="LV.4（${lv4Target}★）· AI面试官与复盘Prompt实战宝典">
+                  <img src="./previews/lv4-preview.webp" alt="LV.4 AI复盘Prompt宝典PDF预览" loading="lazy" />
+                  <span>LV.4 · Prompt实战宝典（${lv4Target}★）</span>
+                </button>
+              </div>
+            </div>
+          `;
+
+        if (unlocked && m.ready) {
+          detailSlot.innerHTML = `
+            <div class="gm-detail unlocked">
+              <span class="px-status-box claimable">✓ 可领取</span>
+              <div class="gm-detail-title">${escapeHtml(m.code)} · ${escapeHtml(m.title)}</div>
+              <div class="gm-detail-meta">${escapeHtml(m.tag)} · ${escapeHtml(m.sizeLabel)}</div>
+              <div class="gm-detail-actions">
+                <a class="gm-btn-download" href="${m.file}" download="${escapeHtml(m.fileName || "panelsage-gift")}">
+                  ⬇ 立即下载${isPdf ? " PDF" : " Markdown"}
+                </a>
+                ${isPdf ? `<a class="gm-btn-secondary" href="${m.file}" target="_blank" rel="noreferrer">在线打开 PDF</a>` : ""}
+                ${previewSrc ? `<button type="button" class="gm-btn-secondary" id="gm-toggle-preview">在线预览</button>` : ""}
+                ${previewSrc ? `<button type="button" class="gm-btn-secondary" id="gm-copy-md">复制全文</button>` : ""}
+              </div>
+              <div id="gm-preview-slot"></div>
+              ${teaserHtml}
+            </div>
+          `;
+          currentGiftMd = "";
+          if (previewSrc) {
+            const pSlot = document.getElementById("gm-preview-slot");
+            const pBtn = document.getElementById("gm-toggle-preview");
+            const cBtn = document.getElementById("gm-copy-md");
+            const loadMd = async () => {
+              if (currentGiftMd) return currentGiftMd;
+              const res = await fetch(previewSrc);
+              if (!res.ok) throw new Error("load");
+              currentGiftMd = await res.text();
+              return currentGiftMd;
+            };
+            if (pBtn && pSlot) {
+              pBtn.addEventListener("click", async () => {
+                if (pSlot.innerHTML) { pSlot.innerHTML = ""; pBtn.textContent = "在线预览"; return; }
+                pSlot.innerHTML = `<div class="gm-preview">加载中…</div>`;
+                pBtn.textContent = "收起预览";
+                try {
+                  const md = await loadMd();
+                  pSlot.innerHTML = `<div class="gm-preview">${renderSimpleMarkdown(md)}</div>`;
+                } catch (_) {
+                  pSlot.innerHTML = `<div class="gm-preview">请点击上方「立即下载」查看。</div>`;
+                }
+              });
+            }
+            if (cBtn) {
+              cBtn.addEventListener("click", async function () {
+                try {
+                  const md = await loadMd();
+                  copyText(md, this, "✓ 已复制全文");
+                } catch (_) {
+                  showToast("请点击下载查看");
+                }
+              });
+            }
+          }
+        } else {
+          const tier = m.giftTier || (m.stage === 5 ? "small" : m.stage === 8 ? "mega" : "");
+          const lockedBadge = unlocked
+            ? `<span class="px-status-box gift-small">⏳ 已达标 · 正在打包上线</span>`
+            : tier === "mega"
+              ? `<span class="px-status-box gift-mega">🎁 终极大礼包 · 还差 ${remain}★</span>`
+              : tier === "small"
+                ? `<span class="px-status-box gift-small">🎁 小礼包福利 · 还差 ${remain}★</span>`
+                : `<span class="px-status-box locked">🔒 不可领取 · 还差 ${remain}★</span>`;
+          detailSlot.innerHTML = `
+            <div class="gm-detail">
+              ${lockedBadge}
+              <div class="gm-detail-title">${escapeHtml(m.code)} · ${escapeHtml(m.title)}</div>
+              <div class="gm-detail-meta">达成 ${m.target} Stars 自动开放（${escapeHtml(m.tag)}）</div>
+              ${m.desc ? `<div class="gm-detail-desc">${escapeHtml(m.desc)}</div>` : ""}
+              <div class="gm-detail-actions">
+                <a class="btn btn-primary" href="${REPO_URL}" target="_blank" rel="noreferrer">⭐ 去 GitHub 点 Star</a>
+                <button type="button" class="gm-btn-secondary" id="gm-copy-share">📋 复制分享文案加速</button>
+              </div>
+              ${teaserHtml}
+            </div>
+          `;
+          const cs = document.getElementById("gm-copy-share");
+          if (cs) {
+            cs.addEventListener("click", function () {
+              copyText(getShareText(shareChannel), this, "✓ 已复制分享文案，去小红书/技术群分享加速吧");
+            });
+          }
+        }
+        bindZoomButtons(detailSlot);
+        renderRoutes(currentStars);
+      }
+
+      function openGiftModal(stageNum, celebrate) {
+        if (typeof stageNum === "number" && MILESTONES.some((m) => m.stage === stageNum)) {
+          selectedStage = stageNum;
+        } else {
+          const firstOpen = currentStars === null ? null : MILESTONES.find((m) => currentStars >= m.target);
+          selectedStage = firstOpen ? firstOpen.stage : MILESTONES[0].stage;
+        }
+        const m = MILESTONES.find((x) => x.stage === selectedStage) || MILESTONES[0];
+        clearTimeout(burstTimer);
+        if (burstSlot) burstSlot.style.display = "none";
+        if (detailSlot) detailSlot.style.display = "";
+        renderRoutes(currentStars);
+        giftModal.classList.add("open");
+        document.body.style.overflow = "hidden";
+        if (celebrate && currentStars !== null && currentStars >= m.target && m.ready) {
+          pendingCelebrate = false;
+          playClaimBurst(m, () => renderDetailPanel(m.stage));
+        } else {
+          pendingCelebrate = Boolean(celebrate && currentStars === null);
+          renderDetailPanel(m.stage);
+        }
+      }
+
+      function closeGiftModal() {
+        clearTimeout(burstTimer);
+        giftModal.classList.remove("open");
+        if (!document.getElementById("star-appeal-modal").classList.contains("open")) {
+          document.body.style.overflow = "";
+        }
+      }
+
+      function getRowProgressPct(rowItems, prevEnd, stars) {
+        if (stars === null || stars === undefined || stars <= prevEnd) return 0;
+        const lastTarget = rowItems[rowItems.length - 1].target;
+        if (stars >= lastTarget) return 100;
+        const n = rowItems.length;
+        for (let i = 0; i < n; i++) {
+          if (stars <= rowItems[i].target) {
+            const p = i === 0 ? prevEnd : rowItems[i - 1].target;
+            const seg = 100 / n;
+            return Math.round(i * seg + ((stars - p) / (rowItems[i].target - p)) * seg);
+          }
+        }
+        return 100;
+      }
+
+      function renderRoutes(stars) {
+        const row1 = MILESTONES.slice(0, 4);
+        const row2Asc = MILESTONES.slice(4, 8);
+        // S-curve: Row 2 runs Right -> Left (LV.5 on right under LV.4, snaking left to LV.8!)
+        const row2Visual = row2Asc.slice().reverse();
+        const nextMs = stars === null ? MILESTONES[0] : (MILESTONES.find((m) => stars < m.target) || MILESTONES[MILESTONES.length - 1]);
+
+        const row1Pct = Math.max(stars === null ? 16 : 4, Math.min(100, getRowProgressPct(row1, 0, stars)));
+        const row1Max = row1[row1.length - 1]?.target || 150;
+        const row2Pct = row2Asc.length ? Math.max(0, Math.min(100, getRowProgressPct(row2Asc, row1Max, stars))) : 0;
+
+        document.querySelectorAll("[data-route-fill]").forEach((el) => {
+          el.style.width = `${row1Pct}%`;
+        });
+
+        const slimDots = document.getElementById("modal-slim-dots");
+        if (slimDots) {
+          slimDots.innerHTML = row1.map((m, idx) => {
+            const done = stars !== null && stars >= m.target;
+            const left = Math.round(((idx + 0.5) / row1.length) * 100);
+            return `<span class="modal-slim-dot ${done ? "done" : ""}" style="left:${left}%;"></span>`;
+          }).join("");
+        }
+
+        function buildNode(m, isLight, isCompact) {
+          const unlocked = stars !== null && stars >= m.target;
+          const isNext = !unlocked && m.target === nextMs.target;
+          const remain = stars !== null ? Math.max(0, m.target - stars) : m.target;
+          const tier = m.giftTier || (m.stage === 5 ? "small" : m.stage === 8 ? "mega" : "");
+          const tierClass = tier === "mega" ? "gift-mega" : tier === "small" ? "gift-small" : "";
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = `px-route-node ${isCompact ? "compact" : ""} ${tierClass} ${unlocked ? "unlocked" : isNext ? "next" : ""} ${m.stage === selectedStage ? "selected" : ""}`;
+          const icon = tier === "mega"
+            ? pixelMegaGiftSvg()
+            : tier === "small"
+              ? pixelSmallGiftSvg()
+              : unlocked
+                ? pixelChestOpenSvg()
+                : pixelLockSvg(isNext ? "#0f172a" : (isLight ? "#64748b" : "#94a3b8"), isNext ? "#fde047" : (isLight ? "#f8fafc" : "#0f172a"));
+          const box = unlocked
+            ? `<span class="px-status-box claimable">${m.ready ? "可领取" : "筹备中"}</span>`
+            : tier === "mega"
+              ? `<span class="px-status-box gift-mega">终极大礼包</span>`
+              : tier === "small"
+                ? `<span class="px-status-box gift-small">小礼包</span>`
+                : `<span class="px-status-box locked">${isCompact ? `${m.target}★` : `差 ${remain}★`}</span>`;
+          btn.innerHTML = `
+            <span class="px-node-top">${m.code} · ${m.target}★</span>
+            <span class="px-node-badge">${icon}</span>
+            <span class="px-node-name">${m.short}</span>
+            ${box}
+          `;
+          btn.addEventListener("click", () => {
+            if (!unlocked) {
+              btn.classList.remove("locked-shake");
+              void btn.offsetWidth;
+              btn.classList.add("locked-shake");
+            }
+            if (modal && modal.classList.contains("open")) closeModal();
+            openGiftModal(m.stage, unlocked);
+          });
+          return btn;
+        }
+
+        document.querySelectorAll("[data-snake-route]").forEach((snake) => {
+          const isLight = snake.dataset.snakeRoute === "light";
+          snake.innerHTML = "";
+
+          const topRow = document.createElement("div");
+          topRow.className = "px-snake-row row-top";
+          topRow.innerHTML = `
+            <div class="px-route-rail" aria-hidden="true">
+              <div class="px-route-fill" style="width:${row1Pct}%;"></div>
+            </div>
+            ${row2Visual.length ? `<div class="px-s-uturn ${stars !== null && stars >= row1Max ? "active" : ""}" aria-hidden="true"></div>` : ""}
+          `;
+          row1.forEach((m) => topRow.appendChild(buildNode(m, isLight, false)));
+          snake.appendChild(topRow);
+
+          if (row2Visual.length) {
+            const bottomRow = document.createElement("div");
+            bottomRow.className = "px-snake-row row-bottom";
+            bottomRow.innerHTML = `
+              <div class="px-route-rail" aria-hidden="true">
+                <div class="px-route-fill rtl" style="width:${row2Pct}%;"></div>
+              </div>
+            `;
+            row2Visual.forEach((m) => bottomRow.appendChild(buildNode(m, isLight, true)));
+            snake.appendChild(bottomRow);
+          }
+        });
+      }
+
+      renderRoutes(null);
+      renderShareCard();
+
+      let currentMilestoneText = "解锁更多实用就业资料";
+      function renderStarProgress(stars) {
+        currentStars = stars;
+        const active = getActiveMilestones();
+        const ms = active.find((m) => stars < m.target) || active[active.length - 1];
+        const remain = Math.max(0, ms.target - stars);
+        const unlockedCount = active.filter((m) => stars >= m.target).length;
+        currentMilestoneText = `还差 ${remain}★ 解锁「${ms.short}」`;
+
+        renderRoutes(stars);
+        renderShareCard();
+
+        document.querySelectorAll("[data-star-count]").forEach((el) => {
+          el.textContent = `★ ${stars}`;
+        });
+        document.querySelectorAll("[data-star-goal]").forEach((el) => {
+          el.textContent = remain > 0
+            ? `已开放 ${unlockedCount}/${active.length} 份 · 下一关「${ms.short}」还差 ${remain}★`
+            : `前 ${active.length} 份实用就业资料已全部开放，点击即可下载`;
+        });
+        const hudStars = document.getElementById("gm-hud-stars");
+        if (hudStars) hudStars.textContent = `★ ${stars} · ${unlockedCount}/${active.length}`;
+
+        const slimStatus = document.getElementById("modal-slim-status");
+        const slimNext = document.getElementById("modal-slim-next");
+        if (slimStatus) slimStatus.textContent = `已开放 ${unlockedCount}/${active.length} 份资料`;
+        if (slimNext) slimNext.textContent = remain > 0 ? `下一关 ${ms.short} 差 ${remain}★` : `全部可领取`;
+
+        const shareSub = document.getElementById("share-card-sub");
+        if (shareSub && remain > 0) {
+          shareSub.textContent = `当前 ${stars}★，再差 ${remain}★ 解锁「${ms.short}」· 发小红书/评论区安利给找工作的同学（已去外链防吞评）`;
+        }
+
+        const nudgeDesc = document.getElementById("copy-nudge-desc");
+        if (nudgeDesc) {
+          nudgeDesc.textContent = `当前 ${stars}★，顺手点颗 Star，${currentMilestoneText} ✨`;
+        }
+
+        if (giftModal && giftModal.classList.contains("open")) {
+          const targetM = MILESTONES.find((x) => x.stage === selectedStage) || MILESTONES[0];
+          if (pendingCelebrate && targetM && stars >= targetM.target && targetM.ready) {
+            pendingCelebrate = false;
+            playClaimBurst(targetM, () => renderDetailPanel(targetM.stage));
+          } else {
+            pendingCelebrate = false;
+            renderDetailPanel(selectedStage);
+          }
+        }
+      }
+
+      async function loadMilestonesConfig() {
+        try {
+          const res = await fetch("./milestones.json");
+          if (!res.ok) return;
+          const data = await res.json();
+          if (Array.isArray(data.milestones) && data.milestones.length) {
+            MILESTONES = data.milestones;
+            if (currentStars !== null) renderStarProgress(currentStars);
+            else { renderRoutes(null); renderShareCard(); }
+          }
+        } catch (_) { /* keep inline fallback */ }
+      }
+
+      async function loadLiveStars() {
+        try {
+          const cached = JSON.parse(sessionStorage.getItem(STAR_CACHE_KEY) || "null");
+          if (cached && typeof cached.stars === "number" && Date.now() - cached.ts < 5 * 60 * 1000) {
+            renderStarProgress(cached.stars);
+            return;
+          }
+        } catch (_) { /* ignore */ }
+
+        try {
+          const res = await fetch("https://api.github.com/repos/Zhangqs9936/PanelSage", {
+            headers: { Accept: "application/vnd.github+json" },
+          });
+          if (!res.ok) throw new Error("github api");
+          const data = await res.json();
+          if (typeof data.stargazers_count === "number") {
+            renderStarProgress(data.stargazers_count);
+            try {
+              sessionStorage.setItem(STAR_CACHE_KEY, JSON.stringify({ stars: data.stargazers_count, ts: Date.now() }));
+            } catch (_) { /* ignore */ }
+            return;
+          }
+        } catch (_) {
+          document.querySelectorAll("[data-star-count]").forEach((el) => {
+            el.textContent = "⭐ GitHub 开源";
+          });
+        }
+      }
+      loadMilestonesConfig().then(loadLiveStars);
+
+      // Detect mobile / in-app browsers (WeChat, Xiaohongshu, Douyin, QQ, Weibo)
+      const ua = navigator.userAgent || "";
+      const isInAppBrowser = /MicroMessenger|xhs|Xiaohongshu|BytedanceWebview|aweme|QQ\/|Weibo/i.test(ua);
+      const isMobile = /Android|iPhone|iPad|iPod|Mobile/i.test(ua);
+      const mobileTipEl = document.getElementById("modal-mobile-tip");
+      if (mobileTipEl && (isInAppBrowser || isMobile)) {
+        mobileTipEl.classList.add("show");
+      }
+
+      const copyNudgeEl = document.getElementById("copy-star-nudge");
+      const copyNudgeCloseEl = document.getElementById("copy-nudge-close");
+      let nudgeShownThisVisit = false;
+      try {
+        nudgeShownThisVisit = sessionStorage.getItem(NUDGE_DISMISS_KEY) === "1";
+      } catch (_) { /* ignore */ }
+
+      function showCopyNudge() {
+        if (!copyNudgeEl || nudgeShownThisVisit) return;
+        copyNudgeEl.classList.add("show");
+      }
+
+      if (copyNudgeCloseEl && copyNudgeEl) {
+        copyNudgeCloseEl.addEventListener("click", () => {
+          copyNudgeEl.classList.remove("show");
+          nudgeShownThisVisit = true;
+          try { sessionStorage.setItem(NUDGE_DISMISS_KEY, "1"); } catch (_) { /* ignore */ }
+        });
+      }
+
+      function handleCopyRepoLink(btn) {
+        copyText(REPO_URL, btn, "✓ 已复制 GitHub 仓库链接，可在浏览器或电脑打开点 Star");
+      }
+      const modalCopyRepoBtn = document.getElementById("modal-copy-repo-btn");
+      if (modalCopyRepoBtn) {
+        modalCopyRepoBtn.addEventListener("click", function () { handleCopyRepoLink(this); });
+      }
+      const nudgeCopyRepoBtn = document.getElementById("nudge-copy-repo-btn");
+      if (nudgeCopyRepoBtn) {
+        nudgeCopyRepoBtn.addEventListener("click", function () { handleCopyRepoLink(this); });
+      }
+
+      function handleCopyPrompt(btn) {
+        copyText(PROJECT_PROMPT, btn, "✓ 已复制 Step 01「使用项目的提示词」，可直接发给 AI 助手");
+        showCopyNudge();
+      }
+
+      function handleCopyResume(btn) {
+        const text = currentResumeMode === "plain" ? RESUME_PLAIN : RESUME_MARKDOWN;
+        copyText(text, btn, "✓ 已复制 Step 02「写简历的文案」，可直接粘贴使用");
+        showCopyNudge();
+      }
+
+      document.getElementById("copy-prompt-btn").addEventListener("click", function () { handleCopyPrompt(this); });
+      document.getElementById("copy-prompt-btn-bottom").addEventListener("click", function () { handleCopyPrompt(this); });
+      document.getElementById("copy-resume-btn").addEventListener("click", function () { handleCopyResume(this); });
+      document.getElementById("copy-resume-btn-bottom").addEventListener("click", function () { handleCopyResume(this); });
+
+      // Highlight focused window on jump
+      function focusWindow(id) {
+        document.querySelectorAll(".copy-window").forEach((el) => {
+          el.classList.toggle("focused", el.id === id);
+        });
+      }
+
+      document.querySelectorAll("[data-jump]").forEach((link) => {
+        link.addEventListener("click", () => {
+          focusWindow(link.dataset.jump);
+        });
+      });
+
+      if (window.location.hash === "#prompt") {
+        focusWindow("prompt");
+      } else if (window.location.hash === "#resume") {
+        focusWindow("resume");
+      }
+
+      // Opening Star Appeal Modal
+      const modal = document.getElementById("star-appeal-modal");
+      function openModal() {
+        modal.classList.add("open");
+        document.body.style.overflow = "hidden";
+      }
+      function closeModal() {
+        modal.classList.remove("open");
+        document.body.style.overflow = "";
+      }
+
+      document.getElementById("open-star-modal-btn").addEventListener("click", openModal);
+      document.getElementById("star-modal-close").addEventListener("click", closeModal);
+
+      // Gift map & direct claim bindings
+      document.querySelectorAll("[data-open-gift-map]").forEach((el) => {
+        el.addEventListener("click", (e) => {
+          e.preventDefault();
+          if (modal.classList.contains("open")) closeModal();
+          openGiftModal();
+        });
+      });
+      document.querySelectorAll("[data-claim-now]").forEach((el) => {
+        el.addEventListener("click", (e) => {
+          e.preventDefault();
+          if (modal.classList.contains("open")) closeModal();
+          openGiftModal(undefined, true);
+        });
+      });
+      const modalClaimBtn = document.getElementById("modal-claim-btn");
+      if (modalClaimBtn) {
+        modalClaimBtn.addEventListener("click", () => {
+          closeModal();
+          openGiftModal(undefined, true);
+        });
+      }
+      document.getElementById("gift-map-close").addEventListener("click", closeGiftModal);
+      giftModal.addEventListener("click", (e) => {
+        if (e.target === giftModal) closeGiftModal();
+      });
+
+      const imgLightbox = document.getElementById("img-lightbox");
+      const imgLightboxSrc = document.getElementById("img-lightbox-src");
+      const imgLightboxTitle = document.getElementById("img-lightbox-title");
+
+      function openZoom(src, title) {
+        if (!imgLightbox || !imgLightboxSrc) return;
+        imgLightboxSrc.src = src;
+        if (imgLightboxTitle) imgLightboxTitle.textContent = title || "PDF 实拍预览";
+        imgLightbox.classList.add("open");
+      }
+
+      function closeZoom() {
+        if (imgLightbox) imgLightbox.classList.remove("open");
+      }
+
+      function bindZoomButtons(root) {
+        (root || document).querySelectorAll("[data-zoom-img]").forEach((btn) => {
+          if (btn.dataset.zoomBound) return;
+          btn.dataset.zoomBound = "1";
+          btn.addEventListener("click", () => openZoom(btn.dataset.zoomImg, btn.dataset.zoomTitle));
+        });
+      }
+      bindZoomButtons(document);
+
+      const zoomCloseBtn = document.getElementById("img-lightbox-close");
+      if (zoomCloseBtn) zoomCloseBtn.addEventListener("click", closeZoom);
+      if (imgLightbox) {
+        imgLightbox.addEventListener("click", (e) => {
+          if (e.target === imgLightbox) closeZoom();
+        });
+      }
+
+      window.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") {
+          if (imgLightbox && imgLightbox.classList.contains("open")) closeZoom();
+          else if (giftModal.classList.contains("open")) closeGiftModal();
+          else if (modal.classList.contains("open")) closeModal();
+        }
+      });
+
+      // Deep-link #gift-1..#gift-4 or #gift-map skips opening modal (zero double-popup!)
+      const giftHash = window.location.hash.match(/^#gift-(\d+)$/);
+      if (giftHash) {
+        openGiftModal(Number(giftHash[1]), true);
+      } else if (window.location.hash === "#gift-map") {
+        openGiftModal();
+      } else {
+        openModal();
+      }
+
+      // Pixel Code Agent Floating Widget Interactions (collapse + tactile click burst)
+      const caFloat = document.getElementById("ca-float");
+      const caCloseBtn = document.getElementById("ca-close-btn");
+      const caMiniDock = document.getElementById("ca-mini-dock");
+      const caCardLink = document.getElementById("ca-card-link");
+
+      if (caCloseBtn && caMiniDock && caFloat) {
+        caCloseBtn.addEventListener("click", (e) => {
+          e.preventDefault();
+          e.stopPropagation();
+          caFloat.classList.add("collapsed");
+        });
+        caMiniDock.addEventListener("click", () => {
+          caFloat.classList.remove("collapsed");
+        });
+      }
+
+      if (caCardLink) {
+        caCardLink.addEventListener("mousedown", (e) => {
+          const rect = caCardLink.getBoundingClientRect();
+          const ring = document.createElement("span");
+          ring.className = "ca-burst-ring";
+          ring.style.left = (e.clientX - rect.left) + "px";
+          ring.style.top = (e.clientY - rect.top) + "px";
+          caCardLink.appendChild(ring);
+          setTimeout(() => ring.remove(), 500);
+        });
+      }
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,5 @@
+#!/bin/sh
+set -eu
+cd /home/ubuntu/panelsage
+/usr/bin/docker compose exec -T nginx nginx -t
+/usr/bin/docker compose exec -T nginx nginx -s reload

@@ -1,0 +1,67 @@
+flowchart TB
+    subgraph APPLICATION["应用命令接口 · Application Command Interfaces"]
+        direction LR
+        CREATE["_plan_session_background<br/>后台会话规划任务<br/>在独立数据库会话中完成题单创建并保存状态"]
+        COMMAND["_submit_answer_command<br/>run_operation · _advance<br/>答题命令处理器<br/>协调幂等提交、引擎推进和数据库写入"]
+        CODE["_submit_code<br/>代码提交处理器<br/>串联确定性判题、模型点评和会话推进"]
+    end
+    subgraph COMPOSITION["引擎组合模块 · Engine Composition"]
+        direction LR
+        ENGINE["InterviewEngine<br/>面试引擎<br/>组织各模块并维护统一的状态推进接口"]
+        RET["RetrievalMixin<br/>检索编排模块<br/>汇集岗位题、项目题和追问素材"]
+        PLAN["PlanningMixin · BaguMixin<br/>题单规划与选题模块<br/>分配题量，筛选题目并补齐题单"]
+        RUN["RuntimeMixin · ContextMixin<br/>面试运行与上下文模块<br/>准备角色上下文，执行问答并推进轮次"]
+        REPORT["ReportMixin<br/>报告生成模块<br/>汇总逐轮作答并校验最终评分与报告"]
+        GUARD["guards · constants<br/>约束校验与常量<br/>统一去重、空答评分和执行预算规则"]
+    end
+    subgraph RETRIEVAL["检索模块 · Retrieval Modules"]
+        direction LR
+        KR["knowledge_retrieval<br/>b_lane_query · recall_boost<br/>题库检索模块<br/>按岗位、技术与场景组织候选题召回"]
+        GR["GraphRetrievalRuntime<br/>图检索运行时<br/>协调快照、检索起点、双路召回和重排"]
+        RESOLVER["GraphSeedResolver<br/>图检索起点解析器<br/>将项目原文映射到图中的场景与知识点"]
+        BFS["GraphRetriever · GraphIndex<br/>图检索器与图索引<br/>执行有界遍历、去重及通道配额选择"]
+        RANK["graph_reranker<br/>候选重排器<br/>按项目和岗位相关性重排同一候选集"]
+        CHAIN["project_cross<br/>项目追问链生成模块<br/>根据项目与召回素材生成条件式追问候选"]
+        TG["TraceGraphStore<br/>追问轨迹图存储<br/>保存节点并按锚点召回，记录实际采用顺序"]
+    end
+    subgraph ROLES["模型角色契约 · Model Role Contracts"]
+        direction LR
+        PLANNING["ROUTER_SYSTEM<br/>PLANNER_SYSTEM<br/>题量分配与题单规划契约<br/>按岗位、项目和预算组织题单"]
+        ASK["ASK_QUESTION_SYSTEM<br/>ASK_QUESTION_STREAM_SYSTEM<br/>REFERENCE_ANSWER_SYSTEM<br/>提问与参考回答契约<br/>将题签组织为实际问题并补充参考回答"]
+        FOLLOW["FOLLOW_UP_SYSTEM<br/>追问决策契约<br/>判断回答缺口，提出追问及来源依据"]
+        SCORE["SCORE_SYSTEM<br/>逐轮评分契约<br/>依据当前回答独立生成评分与反馈"]
+        FINAL["FINAL_REPORT_SYSTEM<br/>终评报告契约<br/>汇总真实问答与逐轮评分形成报告"]
+    end
+    subgraph PORTS["模型与存储适配 · Model and Storage Adapters"]
+        direction LR
+        LLM["LlmPort<br/>OpenAiLlm · StreamingLlm<br/>模型接口与适配器<br/>提供结构化、并行和流式模型调用"]
+        SNAP["graph_snapshot.read_snapshot<br/>MG / SG ZIP · JSONL<br/>图快照读取器<br/>校验并读取 MG / SG 发布快照"]
+        STATE["InterviewState · PerQuestion<br/>面试状态与逐题状态<br/>承载题单、对话、轮次和评分数据"]
+        PERSIST["InterviewSession.state_json<br/>会话状态字段<br/>将引擎状态序列化保存到数据库"]
+        TGFILE["data/tg_graph.json<br/>追问轨迹图文件<br/>保存追问节点、曝光与实际采用关系"]
+    end
+    CREATE -->|"create"| ENGINE
+    COMMAND -->|"handle_intro / handle_answer"| ENGINE
+    CODE -->|"handle_coding"| ENGINE
+    ENGINE --- RET & PLAN & RUN & REPORT
+    PLAN & RUN & REPORT --> GUARD
+    RET -->|"retrieve / search_questions"| KR
+    RET -->|"retrieve_projects"| GR
+    RET -.->|"_select_b_lane_query"| KR
+    GR -->|"resolve"| RESOLVER
+    GR -->|"project_retrieve / bagu_retrieve"| BFS
+    GR -->|"rerank"| RANK
+    RET -->|"build_project_chains"| CHAIN
+    RET -->|"retrieve / ingest_chain"| TG
+    RUN -->|"record_trigger"| TG
+    PLAN --> PLANNING
+    RUN --> ASK & FOLLOW & SCORE
+    REPORT --> FINAL
+    FOLLOW & SCORE -->|"chat_json_many"| LLM
+    PLANNING & ASK & FINAL --> LLM
+    RESOLVER & RANK & CHAIN -->|"chat_json"| LLM
+    GR -->|"_load_cached / read_snapshot"| SNAP
+    TG --> TGFILE
+    ENGINE <-->|"state"| STATE
+    COMMAND -->|"_save_state"| PERSIST
+    CREATE -->|"_save_state"| PERSIST

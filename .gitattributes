@@ -1,0 +1,8 @@
+# Binary publications must not be treated as text patches or line-ending input.
+*.pdf binary
+
+# Bash and systemd entry points must work after a Windows checkout as well.
+*.sh text eol=lf
+deploy/ops/panelsage-backup text eol=lf
+deploy/ops/panelsage-healthcheck text eol=lf
+deploy/ops/renew-hook text eol=lf

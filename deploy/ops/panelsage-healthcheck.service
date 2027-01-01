@@ -1,0 +1,8 @@
+[Unit]
+Description=PanelSage HTTPS and storage health check
+After=docker.service network-online.target
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/sbin/panelsage-healthcheck
+TimeoutStartSec=60
